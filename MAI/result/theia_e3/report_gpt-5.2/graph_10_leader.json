@@ -1,0 +1,1970 @@
+{
+  "graph_name": "graph_10",
+  "assessment": {
+    "attack_story": "On host 128.55.12.110, a trojanized/masqueraded “Firefox” bundle executed from /home/admin/Downloads/firefox/firefox and established repeated HTTP communications to external infrastructure 146.153.68.151:80 (netflows 80370C6E-42AD-9299-4497-500000000040 and 80370C6E-7BAD-9299-4497-500000000040). During execution it performed discovery/collection by reading /etc/passwd and /etc/group and generated entropy (/dev/urandom), consistent with implant initialization and staging. That initial binary also dropped additional payloads: it wrote /home/admin/profile (file 0100D00F-5EC5-0600-0000-0000697C471C) and /home/admin/clean (file 0100D00F-44C5-0600-0000-00006E15B00E), both of which were then executed as separate subjects. The ‘crashreporter’ component from the same Downloads tree executed and performed host fingerprinting (machine-id, CPU online state) and socket messaging activity, suggesting a multi-process implant architecture.\n\nFollow-on payload /home/admin/profile established its own HTTP C2 channel to 161.116.88.72:80 (netflow 80370C6E-64B2-A174-5848-500000000040), fingerprinted the system, accessed /var/log and wrote to a suspicious log-like path (/var/log/xdev), indicating defense evasion and possible staging. /home/admin/clean similarly profiled the host, accessed sensitive directories (/root, /etc, /usr, /usr/share, /), read /etc/passwd, opened /root/Documents, and repeatedly sent data over HTTP to 161.116.88.72:80 (netflow 80370C6E-AAB0-A174-5848-500000000040), consistent with collection plus exfiltration/C2 tasking. Both /home/admin/profile and /home/admin/clean show strong anti-forensics: they were deleted after execution (multiple “(deleted)” subject nodes), and the activity pattern suggests the attacker ran cleanup utilities after staging/exfil. One privileged action is present: /usr/bin/sudo executed /sbin/sysctl and modified /proc/sys/vm/dirty_ratio, suggesting either attacker tuning for performance/exfil stability or a system-change action under elevated privileges. Overall, the campaign looks like: (1) initial execution of a trojanized Firefox bundle, (2) host fingerprinting and C2 to 146.153.68.151:80, (3) dropper writes and launches second-stage tools (/home/admin/profile and /home/admin/clean), (4) second-stage C2/exfil to 161.116.88.72:80 with discovery/collection, (5) defense evasion via log-path masquerading and self-deletion/cleanup.",
+    "phase_assignments": [
+      {
+        "node_uuid": "6918A92B-0000-0000-0000-000000000020",
+        "phase": "Reconnaissance",
+        "evidence": "/home/admin/clean reads /sys/devices/system/cpu/online to profile host; tied to netflow 80370C6E-AAB0-A174-5848-500000000040 (161.116.88.72:80) suggesting profiling before/alongside C2."
+      },
+      {
+        "node_uuid": "FC1F9E30-0000-0000-0000-000000000020",
+        "phase": "Reconnaissance",
+        "evidence": "/home/admin/profile reads /sys/devices/system/cpu/online to fingerprint system, then receives HTTP data from 161.116.88.72:80 via related netflow 80370C6E-64B2-A174-5848-500000000040."
+      },
+      {
+        "node_uuid": "2F142B1F-0000-0000-0000-000000000020",
+        "phase": "Reconnaissance",
+        "evidence": "crashreporter reads /var/lib/dbus/machine-id (stable host ID) and initiates network activity; related to parent /home/admin/Downloads/firefox/firefox (2E142B1F...)."
+      },
+      {
+        "node_uuid": "A213041F-0000-0000-0000-000000000020",
+        "phase": "Reconnaissance",
+        "evidence": "crashreporter fingerprinting (machine-id, CPU online) followed by socket comms; related_ioc points to /home/admin/Downloads/firefox/firefox as launcher."
+      },
+      {
+        "node_uuid": "E913141F-0000-0000-0000-000000000020",
+        "phase": "Reconnaissance",
+        "evidence": "crashreporter reads host identifiers (machine-id, CPU online) and performs network connect/send operations (staging beacon identity)."
+      },
+      {
+        "node_uuid": "81169128-0000-0000-0000-000000000020",
+        "phase": "Reconnaissance",
+        "evidence": "crashreporter performs host fingerprinting then initiates outbound socket activity and clones processes; consistent with recon + setup for C2."
+      },
+      {
+        "node_uuid": "5818FF2A-0000-0000-0000-000000000020",
+        "phase": "Reconnaissance",
+        "evidence": "Masqueraded Firefox reads /etc/passwd and /etc/group (account/group enumeration) and connects outbound to 146.153.68.151:80 (related netflow 80370C6E-42AD-9299-4497-500000000040)."
+      },
+      {
+        "node_uuid": "5318F12A-0000-0000-0000-000000000020",
+        "phase": "Reconnaissance",
+        "evidence": "Masqueraded Firefox reads /etc/passwd (account discovery) then sends traffic to 146.153.68.151:80 via 80370C6E-42AD-9299-4497-500000000040."
+      },
+      {
+        "node_uuid": "EB1F2430-0000-0000-0000-000000000020",
+        "phase": "Reconnaissance",
+        "evidence": "Masqueraded Firefox reads /etc/passwd then sends data to 146.153.68.151:80 via 80370C6E-7BAD-9299-4497-500000000040 (discovery feeding outbound channel)."
+      },
+      {
+        "node_uuid": "6D18C82B-0000-0000-0000-000000000020",
+        "phase": "Reconnaissance",
+        "evidence": "Deleted /home/admin/clean reads /etc/passwd then sends data to 161.116.88.72:80 via 80370C6E-AAB0-A174-5848-500000000040 (account discovery likely exfiltrated)."
+      },
+      {
+        "node_uuid": "29202531-0000-0000-0000-000000000020",
+        "phase": "Reconnaissance",
+        "evidence": "Deleted /home/admin/profile reads /etc/passwd then sends outbound traffic to 161.116.88.72:80 via 80370C6E-64B2-A174-5848-500000000040."
+      },
+      {
+        "node_uuid": "0100D00F-5EC5-0600-0000-0000697C471C",
+        "phase": "Weaponization",
+        "evidence": "File /home/admin/profile written by /home/admin/Downloads/firefox/firefox then executed; indicates staging a second-stage payload authored/dropped by initial binary."
+      },
+      {
+        "node_uuid": "0100D00F-44C5-0600-0000-00006E15B00E",
+        "phase": "Weaponization",
+        "evidence": "File /home/admin/clean written by /home/admin/Downloads/firefox/firefox then executed; indicates dropped tool/payload prepared for later actions/cleanup."
+      },
+      {
+        "node_uuid": "80370C6E-42AD-9299-4497-500000000040",
+        "phase": "Delivery",
+        "evidence": "Outbound HTTP session from suspicious /home/admin/Downloads/firefox/firefox to 146.153.68.151:80 with send/recv; consistent with payload retrieval/initial delivery channel."
+      },
+      {
+        "node_uuid": "80370C6E-7BAD-9299-4497-500000000040",
+        "phase": "Delivery",
+        "evidence": "Repeated HTTP communications 128.55.12.110:44411->146.153.68.151:80 via /home/admin/Downloads/firefox/firefox; consistent with downloading tasks/payloads (C2 used as delivery)."
+      },
+      {
+        "node_uuid": "4E18B22A-0000-0000-0000-000000000020",
+        "phase": "Exploitation",
+        "evidence": "Execution of suspicious Downloads firefox that spawns children and initiates C2; exploitation vector not explicit, but this is the first clear on-host execution event indicating compromise activation."
+      },
+      {
+        "node_uuid": "4F18B22A-0000-0000-0000-000000000020",
+        "phase": "Exploitation",
+        "evidence": "Firefox binary executed from Downloads participates in outbound HTTP; shows initial code execution in user context."
+      },
+      {
+        "node_uuid": "F71F9730-0000-0000-0000-000000000020",
+        "phase": "Exploitation",
+        "evidence": "Executed /home/admin/Downloads/firefox/firefox, wrote /home/admin/profile, cloned itself, and sent HTTP to 146.153.68.151:80 (related netflow 80370C6E-7BAD-9299-4497-500000000040)."
+      },
+      {
+        "node_uuid": "1920A530-0000-0000-0000-000000000020",
+        "phase": "Exploitation",
+        "evidence": "Masqueraded firefox in Downloads initiates outbound TCP to 146.153.68.151:80 and clones; confirms active execution of attacker-controlled binary."
+      },
+      {
+        "node_uuid": "EF1F3230-0000-0000-0000-000000000020",
+        "phase": "Exploitation",
+        "evidence": "Executed /home/admin/Downloads/firefox/firefox and initiated outbound HTTP to 146.153.68.151:80 (node 80370C6E-7BAD-...)."
+      },
+      {
+        "node_uuid": "EE1F3230-0000-0000-0000-000000000020",
+        "phase": "Exploitation",
+        "evidence": "Downloads firefox initiated outbound HTTP to 146.153.68.151:80 from 128.55.12.110:44411; confirms activation."
+      },
+      {
+        "node_uuid": "FA1F9E30-0000-0000-0000-000000000020",
+        "phase": "Exploitation",
+        "evidence": "Suspicious Downloads firefox wrote to a faux /dev file, cloned child, and connected to 146.153.68.151:80; suggests active malicious runtime behavior post-execution."
+      },
+      {
+        "node_uuid": "C21F0F30-0000-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Downloads firefox exchanges send/recv over HTTP with 146.153.68.151:80 via 80370C6E-7BAD-... while spawning child processes."
+      },
+      {
+        "node_uuid": "C31F0F30-0000-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Trojanized Downloads firefox associated with inbound HTTP recvfrom from 146.153.68.151:80 (via 80370C6E-7BAD-...), consistent with tasking/payload retrieval."
+      },
+      {
+        "node_uuid": "6B18B82B-0000-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Downloads firefox establishes outbound HTTP to 146.153.68.151:80 and clones; typical C2 beaconing behavior."
+      },
+      {
+        "node_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+        "phase": "Command & Control",
+        "evidence": "Netflow shows /home/admin/clean HTTP send/recv to 161.116.88.72:80; second-stage C2/exfil channel."
+      },
+      {
+        "node_uuid": "80370C6E-64B2-A174-5848-500000000040",
+        "phase": "Command & Control",
+        "evidence": "Netflow shows /home/admin/profile HTTP send/recv to 161.116.88.72:80; second-stage C2 channel."
+      },
+      {
+        "node_uuid": "6818A92B-0000-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "/home/admin/clean forks many processes and establishes bidirectional HTTP to 161.116.88.72:80 via 80370C6E-AAB0-...."
+      },
+      {
+        "node_uuid": "FB1F9E30-0000-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "/home/admin/profile executes, forks, uses /dev/urandom, and establishes HTTP comms to 161.116.88.72:80 via 80370C6E-64B2-...."
+      },
+      {
+        "node_uuid": "32220A33-0000-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Deleted /home/admin/profile cloned and sent outbound traffic to 161.116.88.72:80 (45668->80) via 80370C6E-64B2-..., suggests beacon/exfil then cleanup."
+      },
+      {
+        "node_uuid": "26200C31-0000-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Deleted /home/admin/profile wrote /var/log/xdev and sent HTTP to 161.116.88.72:80 (via 80370C6E-64B2-...)."
+      },
+      {
+        "node_uuid": "78188B2C-0000-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Deleted /home/admin/clean initiated outbound HTTP to 161.116.88.72:80 via 80370C6E-AAB0-...."
+      },
+      {
+        "node_uuid": "7F18A52C-0000-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Deleted /home/admin/clean outbound connection 45226->161.116.88.72:80 via related netflow 80370C6E-AAB0-...."
+      },
+      {
+        "node_uuid": "7D18A12C-0000-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "/home/admin/clean opened /root/Documents and sent data to 161.116.88.72:80 (45226->80) via 80370C6E-AAB0-..., consistent with collection/exfil of sensitive docs."
+      },
+      {
+        "node_uuid": "79188C2C-0000-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "Deleted /home/admin/clean accessed /root and initiated outbound HTTP to 161.116.88.72:80 via 80370C6E-AAB0-..., indicates operating on privileged data then reporting/exfil."
+      },
+      {
+        "node_uuid": "8318AC2C-0000-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "Deleted /home/admin/clean accessed /etc and sent outbound traffic to 161.116.88.72:80 (system config access + external transfer)."
+      },
+      {
+        "node_uuid": "8018A52C-0000-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "Deleted /home/admin/clean accessed filesystem root (/) and sent outbound traffic to 161.116.88.72:80; broad system access suggests searching/staging for data."
+      },
+      {
+        "node_uuid": "CE186C2D-0000-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "Deleted /home/admin/clean opened filesystem root and sent outbound traffic to 161.116.88.72:80 (possible staging/exfil)."
+      },
+      {
+        "node_uuid": "D1187E2D-0000-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "Deleted /home/admin/clean accessed /usr and performed cloning while maintaining C2 to 161.116.88.72:80; indicates operating across system directories (potential tool deployment/staging)."
+      },
+      {
+        "node_uuid": "D618C22D-0000-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "Deleted /home/admin/clean cloned itself and accessed /usr/share, consistent with staging or interacting with system resources prior to cleanup."
+      },
+      {
+        "node_uuid": "D241214E-0000-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "sudo executed /sbin/sysctl and wrote /proc/sys/vm/dirty_ratio (system configuration change). This is the closest evidence of a lasting system modification, though not definitive persistence."
+      },
+      {
+        "node_uuid": "0100D00F-0100-0A00-0000-0000486B1212",
+        "phase": "Actions on Objectives",
+        "evidence": "File node /root opened by deleted /home/admin/clean (79188C2C...), indicating attempted access to root-owned data."
+      },
+      {
+        "node_uuid": "0100D00F-1D12-1E00-0000-00009F8F0C12",
+        "phase": "Installation",
+        "evidence": "/var/log/xdev opened/written by /home/admin/profile (deleted) via 26200C31..., suggests creation of a stealth artifact that could support persistence or state storage."
+      },
+      {
+        "node_uuid": "1B20AF30-0000-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "Deleted /home/admin/profile accessed /var/log and sent traffic to 161.116.88.72:80 via 80370C6E-64B2-..., consistent with log inspection/tampering paired with external reporting."
+      },
+      {
+        "node_uuid": "1A20AE30-0000-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "Deleted /home/admin/profile while maintaining outbound HTTP to 161.116.88.72:80 (anti-forensics/cleanup aligned with end objectives)."
+      },
+      {
+        "node_uuid": "CD186B2D-0000-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Deleted /home/admin/clean sendto to 161.116.88.72:80 then cloned another process; typical C2 loop plus process management."
+      },
+      {
+        "node_uuid": "7E18A32C-0000-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Deleted /home/admin/clean outbound HTTP to 161.116.88.72:80 followed by cleanup; aligns with ongoing C2."
+      },
+      {
+        "node_uuid": "D0187D2D-0000-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Deleted /home/admin/clean outbound HTTP to 161.116.88.72:80 consistent with beaconing/exfil with defense evasion."
+      },
+      {
+        "node_uuid": "8718032D-0000-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Deleted /home/admin/clean outbound HTTP to 161.116.88.72:80 with clone action; suggests replicated beacon process."
+      },
+      {
+        "node_uuid": "7B18A02C-0000-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Deleted /home/admin/clean outbound send HTTP/80 to 161.116.88.72:80; repeated C2 evidence."
+      },
+      {
+        "node_uuid": "8118AB2C-0000-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Deleted /home/admin/clean outbound HTTP connection 45226->161.116.88.72:80; consistent with C2/exfil."
+      },
+      {
+        "node_uuid": "D518C12D-0000-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Deleted /home/admin/clean opened outbound HTTP to 161.116.88.72:80; confirms continued channel use."
+      },
+      {
+        "node_uuid": "32142B1F-0000-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Masqueraded crashreporter executed from Downloads performed sendmsg/recvmsg associated with a netflow edge (FEFFFFFF-... LOCAL:0->NA:0) and cloned; suggests covert comms/IPC used for C2 coordination."
+      },
+      {
+        "node_uuid": "EC13141F-0000-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "crashreporter exchanged messages over unresolved endpoint (LOCAL:0->NA:0) and cloned; indicates coordination channel even if destination unresolved."
+      },
+      {
+        "node_uuid": "84169128-0000-0000-0000-000000000020",
+        "phase": "Exploitation",
+        "evidence": "Executed crashreporter from Downloads and spawned cloned process; indicates execution of suspicious component (activation step)."
+      },
+      {
+        "node_uuid": "A513041F-0000-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "crashreporter cloned and exchanged messages tied to (LOCAL:0->NA:0), consistent with C2-style IPC/network interaction from masqueraded binary."
+      }
+    ],
+    "missing_phases": [
+      {
+        "phase": "Reconnaissance",
+        "hypothesis": "External recon (targeting, scanning, credential harvesting off-host) is not visible in this host-centric telemetry; we only see on-host fingerprinting and account enumeration."
+      },
+      {
+        "phase": "Weaponization",
+        "hypothesis": "We infer payload staging because Downloads firefox writes /home/admin/profile and /home/admin/clean, but we lack the original source artifact (e.g., downloaded archive, email attachment) and hashes to prove pre-compromise weaponization steps."
+      },
+      {
+        "phase": "Delivery",
+        "hypothesis": "No explicit initial ingress vector is shown (no browser download event, package install logs, email artifacts). Delivery is inferred via outbound HTTP to 146.153.68.151:80 and subsequent dropped files."
+      },
+      {
+        "phase": "Installation",
+        "hypothesis": "Persistence mechanisms are not clearly evidenced (no cron/systemd/rc modifications shown). Deletion of binaries suggests ephemeral execution; sysctl change and /var/log/xdev write may be operational tuning or stealth state, but persistence remains unproven."
+      }
+    ],
+    "follow_up_requests": [
+      {
+        "phase": "Delivery",
+        "node_uuid": "80370C6E-7BAD-9299-4497-500000000040",
+        "reason": "Confirm whether HTTP responses contained payload bytes (file carve from proxy/pcap, content-type/user-agent) and whether 146.153.68.151 served stage-2 artifacts (map to dropped /home/admin/profile and /home/admin/clean)."
+      },
+      {
+        "phase": "Weaponization",
+        "node_uuid": "0100D00F-5EC5-0600-0000-0000697C471C",
+        "reason": "Recover /home/admin/profile contents (from disk, backups, EDR file cache) and compute hash/strings to determine functionality (implant vs script) and link to C2 161.116.88.72:80 (80370C6E-64B2-...)."
+      },
+      {
+        "phase": "Weaponization",
+        "node_uuid": "0100D00F-44C5-0600-0000-00006E15B00E",
+        "reason": "Recover /home/admin/clean contents and confirm whether it is a wiper/cleanup utility, exfil helper, or loader; validate tie to repeated deleted clean subjects and netflow 80370C6E-AAB0-...."
+      },
+      {
+        "phase": "Command & Control",
+        "node_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+        "reason": "Inspect HTTP metadata and volume to assess exfiltration (bytes out vs in), periodicity (beacon intervals), and any domain/SNI indicators; determine if 161.116.88.72 is dedicated C2."
+      },
+      {
+        "phase": "Command & Control",
+        "node_uuid": "80370C6E-64B2-A174-5848-500000000040",
+        "reason": "Correlate /home/admin/profile activity timeline with /var/log/xdev writes (0100D00F-1D12-...) to determine whether data was staged locally before sending to 161.116.88.72."
+      },
+      {
+        "phase": "Installation",
+        "node_uuid": "D241214E-0000-0000-0000-000000000020",
+        "reason": "Validate why sysctl vm.dirty_ratio was changed: check sudo logs/auth.log, command line arguments, timestamps, and whether value was reverted. Determine if change supports sustained exfil/performance or indicates privileged persistence attempt."
+      },
+      {
+        "phase": "Installation",
+        "node_uuid": "0100D00F-1D12-1E00-0000-00009F8F0C12",
+        "reason": "Determine whether /var/log/xdev is used as persistence/state (e.g., contains config, encrypted blobs, cron hints). Check file ownership/permissions, timestamps, and whether referenced by any startup mechanisms."
+      },
+      {
+        "phase": "Actions on Objectives",
+        "node_uuid": "7D18A12C-0000-0000-0000-000000000020",
+        "reason": "Validate what in /root/Documents was accessed and exfiltrated: enumerate file open events, sizes, and correlate with outbound byte counts on 80370C6E-AAB0-...."
+      },
+      {
+        "phase": "Command & Control",
+        "node_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+        "reason": "Resolve what LOCAL:0->NA:0 represents (missing netflow enrichment). Determine actual remote endpoint(s) for crashreporter IPC/networking by checking socket telemetry, DNS logs, and process network tables."
+      }
+    ],
+    "false_iocs": []
+  },
+  "final_iocs": [
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "7D18A12C-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "/home/admin/clean (later deleted) opened /root/Documents and transmitted data over HTTP to 161.116.88.72:80 (from 128.55.12.110:45226), consistent with document collection and exfiltration.",
+      "reason": "Actions on Objectives",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "78188B2C-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted binary/process '/home/admin/clean' initiated an outbound HTTP connection to 161.116.88.72:80 from 128.55.12.110:45226.",
+      "reason": "Command and Control (C2) / Exfiltration",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "7F18A52C-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted executable /home/admin/clean initiated an outbound connection from 128.55.12.110:45226 to 161.116.88.72:80 (HTTP), indicating active C2 or data transfer.",
+      "reason": "Command and Control / Exfiltration (execution of a deleted subject that initiates outbound HTTP traffic, consistent with a malware client contacting an external server)",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "1B20AF30-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "A deleted subject (/home/admin/profile) accessed /var/log and sent network traffic to 161.116.88.72:80, consistent with post-activity log inspection/cleanup and external communications from an ephemeral process context.",
+      "reason": "Defense Evasion",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "79188C2C-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted executable `/home/admin/clean` accessed `/root` and initiated an outbound HTTP connection to 161.116.88.72:80 (netflow 128.55.12.110:45226->161.116.88.72:80).",
+      "reason": "Actions on Objectives (Defense Evasion / C2) — the deleted process `/home/admin/clean` opened a sensitive directory (`/root`) and sent data to an external HTTP endpoint, consistent with a cleanup/stealth utility performing post-action removal and/or outbound reporting.",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "FB1F9E30-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile",
+      "confidence": null,
+      "source": "leader",
+      "event": "Executed /home/admin/profile, forked multiple child processes, and established HTTP communication to 161.116.88.72:80 while accessing /dev/urandom (likely for session keys/identifiers).",
+      "reason": "Command and Control (C2) / Execution",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "8318AC2C-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted process '/home/admin/clean' accessed /etc and sent outbound traffic to 161.116.88.72:80 from 128.55.12.110:45226.",
+      "reason": "Command and Control / Exfiltration (the process initiates an outbound socket send to an external IP over HTTP, consistent with beaconing, tasking, or data exfil; surrounding activity indicates staging/masquerade rather than benign admin work).",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "32220A33-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted /home/admin/profile process cloned itself/another subject and sent outbound traffic to 161.116.88.72:80 from 128.55.12.110:45668, suggesting C2 beacons or data exfil over HTTP followed by artifact removal.",
+      "reason": "Command and Control (C2) / Exfiltration (data staging + outbound HTTP) — the deleted subject \"/home/admin/profile\" initiated an outbound connection to an external IP over port 80 and performed a clone action consistent with copying/staging content prior to transfer or cleanup.",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "D618C22D-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "A subject executing as /home/admin/clean (later deleted) cloned itself and accessed /usr/share, consistent with a staged tool that ran then removed its on-disk footprint.",
+      "reason": "Defense Evasion / Covering Tracks (process artifact removed after activity)",
+      "related_ioc_uuid": "0100D00F-C400-1C00-0000-000048D2040E",
+      "related_ioc_label": "/usr/share"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "CD186B2D-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted process /home/admin/clean initiated an outbound connection (sendto) from 128.55.12.110:45226 to 161.116.88.72:80 and then spawned/cloned another process.",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "7E18A32C-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted process/artifact \"/home/admin/clean\" initiated outbound HTTP traffic to 161.116.88.72:80 from 128.55.12.110:45226, consistent with a C2 beacon or exfil channel followed by cleanup.",
+      "reason": "Command and Control (C2) / Defense Evasion",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "1A20AE30-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted the admin user’s profile while maintaining outbound HTTP communication to 161.116.88.72:80.",
+      "reason": "Defense Evasion / Anti-Forensics (artifact removal) + Command and Control (outbound HTTP)",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "D0187D2D-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted executable '/home/admin/clean' initiated an outbound HTTP connection to 161.116.88.72:80 (from 128.55.12.110:45226), consistent with C2 beaconing or data exfiltration followed by cleanup.",
+      "reason": "Command and Control / Exfiltration (outbound HTTP send) with Defense Evasion (process self-deletion/cleanup)",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "32142B1F-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/crashreporter",
+      "confidence": null,
+      "source": "leader",
+      "event": "Masqueraded 'crashreporter' executed from /home/admin/Downloads/firefox and performed sendmsg/recvmsg activity associated with a netflow connection, then cloned to create a new process.",
+      "reason": "Command and Control (C2) / Defense Evasion — a binary named like a legitimate Firefox component executes and uses inter-process messaging tied to a netflow edge, consistent with covert communications and masquerading from a user Downloads path.",
+      "related_ioc_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+      "related_ioc_label": "LOCAL:0->NA:0"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "8018A52C-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Process /home/admin/clean (deleted) cloned itself, accessed filesystem root (/), and sent outbound traffic to 161.116.88.72:80 from 128.55.12.110:45226.",
+      "reason": "Command and Control (C2) / Exfiltration Prep — the subject process initiates outbound network communication to a public IP over HTTP (port 80), consistent with beaconing or data staging/transfer after execution; cloning and interacting with the filesystem root suggests process replication and broad host interaction rather than a benign single-purpose utility.",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "8718032D-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted process /home/admin/clean initiated outbound HTTP communication (128.55.12.110:45226 -> 161.116.88.72:80) and performed a clone action consistent with process replication/evasion.",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "EC13141F-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/crashreporter",
+      "confidence": null,
+      "source": "leader",
+      "event": "A binary named '/home/admin/Downloads/firefox/crashreporter' executed and cloned a child process, then exchanged messages over a netflow session to an unresolved external endpoint (LOCAL:0->NA:0).",
+      "reason": "Defense Evasion / Execution (masquerading as a legitimate Firefox component and spawning via clone; suspicious IPC with an unknown remote endpoint)",
+      "related_ioc_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+      "related_ioc_label": "LOCAL:0->NA:0"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "7B18A02C-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted subject “/home/admin/clean” initiated an outbound network send (HTTP/80) from 128.55.12.110:45226 to 161.116.88.72:80, consistent with C2 communications and subsequent cleanup/anti-forensics.",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "5818FF2A-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious binary masquerading as Firefox read /etc/passwd and /etc/group and initiated an outbound HTTP connection to 146.153.68.151:80.",
+      "reason": "Discovery (Credential/User Enumeration) + Collection/Exfiltration preparation",
+      "related_ioc_uuid": "80370C6E-42AD-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:44354->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "8118AB2C-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted executable /home/admin/clean initiated an outbound HTTP connection (128.55.12.110:45226 -> 161.116.88.72:80), consistent with C2 or data exfiltration.",
+      "reason": "Command and Control (C2) / Exfiltration: this subject performed an outbound network send to an external IP over HTTP (port 80), consistent with beaconing or data transfer to attacker infrastructure; the binary itself is already deleted, suggesting cleanup/anti-forensics after network activity.",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "FC1F9E30-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile",
+      "confidence": null,
+      "source": "leader",
+      "event": "Process /home/admin/profile cloned, read /sys/devices/system/cpu/online to fingerprint the system, then received data over HTTP from 161.116.88.72:80.",
+      "reason": "Discovery (system profiling) / Command-and-Control (inbound staging) — the subject reads CPU topology information and receives network data, consistent with an active process profiling the host and/or ingesting remote instructions or payload.",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "6918A92B-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean",
+      "confidence": null,
+      "source": "leader",
+      "event": "Process /home/admin/clean clones, reads /sys/devices/system/cpu/online to profile the host, and is associated with receiving HTTP traffic from 161.116.88.72:80.",
+      "reason": "Reconnaissance (host profiling) / Command-and-Control (network contact): the subject reads CPU topology information and is associated with inbound HTTP traffic, consistent with malware checking sandbox/VM characteristics and/or maintaining a C2 channel.",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "26200C31-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted executable /home/admin/profile wrote to /var/log/xdev and sent HTTP traffic to 161.116.88.72:80.",
+      "reason": "Command and Control (C2) / Defense Evasion — the deleted subject executed, wrote to a suspicious log-like file path, and communicated outbound over HTTP to an external IP, consistent with a running implant attempting to blend into logs and beacon/exfiltrate.",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "84169128-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/crashreporter",
+      "confidence": null,
+      "source": "leader",
+      "event": "Executed a Firefox-named binary from a user Downloads path and spawned a cloned process, indicating likely masquerading or trojanized crash reporter activity with IPC/network interaction.",
+      "reason": "Execution (masquerading/sideloading) / Defense Evasion",
+      "related_ioc_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+      "related_ioc_label": "LOCAL:0->NA:0"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "D518C12D-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted binary/process /home/admin/clean opened an outbound HTTP connection to 161.116.88.72:80 (from 128.55.12.110:45226), indicating C2-like network activity.",
+      "reason": "Command and Control (C2) / Exfiltration: this deleted executable/process (/home/admin/clean) initiated outbound network communication to an external IP over HTTP (port 80), consistent with a beacon, tasking channel, or data staging/exfil over web traffic.",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "A513041F-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/crashreporter",
+      "confidence": null,
+      "source": "leader",
+      "event": "Executed /home/admin/Downloads/firefox/crashreporter, which cloned itself and exchanged messages tied to a netflow channel (LOCAL:0->NA:0), indicating coordinated execution and likely C2-style IPC/network interaction from a masqueraded binary.",
+      "reason": "Command and Control (C2) / Execution — a suspicious binary running from a user Downloads path performed inter-process/message-based communication consistent with coordinating activity or relaying data, and also performed process cloning (fork/spawn) behavior to create additional execution context.",
+      "related_ioc_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+      "related_ioc_label": "LOCAL:0->NA:0"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "D1187E2D-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted executable /home/admin/clean initiated outbound HTTP traffic to 161.116.88.72:80 and performed process cloning while accessing /usr.",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "CE186C2D-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted process /home/admin/clean opened the filesystem root and sent outbound traffic from 128.55.12.110:45226 to 161.116.88.72:80.",
+      "reason": "Command and Control (C2) / Exfiltration: the subject process establishes outbound network communication to an external IP over HTTP (port 80), consistent with beaconing, tasking, or data staging over a common protocol.",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "6D18C82B-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted process `/home/admin/clean` read `/etc/passwd` and sent data to 161.116.88.72:80 over HTTP.",
+      "reason": "Discovery (Credential/Account Enumeration) + Exfiltration (data sent out over HTTP) — the deleted subject `/home/admin/clean` accessed `/etc/passwd` (open/read) and then performed an outbound `sendto` to an external IP, consistent with local account discovery followed by remote transmission.",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "2F142B1F-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/crashreporter",
+      "confidence": null,
+      "source": "leader",
+      "event": "crashreporter (spawned from a Firefox binary in Downloads) reads /var/lib/dbus/machine-id and initiates local network send/connect activity, consistent with host fingerprinting and outbound communications from a trojanized browser bundle.",
+      "reason": "Command and Control (C2) / Discovery (host fingerprinting): the process establishes network communications while reading stable host identifiers (machine-id) and CPU state, consistent with beaconing plus system profiling prior to tasking.",
+      "related_ioc_uuid": "2E142B1F-0000-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "6818A92B-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean",
+      "confidence": null,
+      "source": "leader",
+      "event": "Executed /home/admin/clean, forked into many processes, and established outbound HTTP traffic to 161.116.88.72:80 with bidirectional send/receive.",
+      "reason": "Command and Control (C2) - the process /home/admin/clean establishes an outbound TCP connection and exchanges data with an external IP over HTTP (port 80), consistent with beaconing/C2 traffic rather than normal local-only execution.",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "A213041F-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/crashreporter",
+      "confidence": null,
+      "source": "leader",
+      "event": "crashreporter spawned by a user-space Firefox binary fingerprinted the host (machine-id, CPU online state) and initiated network communication via sockets.",
+      "reason": "Discovery (host fingerprinting) + Command and Control (network communication): crashreporter reads stable host identifiers (/var/lib/dbus/machine-id) and system CPU state, then performs outbound socket activity (connect/sendto/sendmsg) consistent with reporting/telemetry or covert beaconing.",
+      "related_ioc_uuid": "A113041F-0000-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "E913141F-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/crashreporter",
+      "confidence": null,
+      "source": "leader",
+      "event": "Execution of /home/admin/Downloads/firefox/crashreporter which reads host identifiers (/var/lib/dbus/machine-id, /sys/devices/system/cpu/online), forks additional instances, and performs network connect/send operations.",
+      "reason": "Command and Control / Discovery (fingerprinting) — the crashreporter process, launched from a user Downloads directory, performs local host fingerprinting (machine-id, CPU online state) and initiates network socket activity (connect/send) consistent with staging outbound communications rather than normal crash UI-only behavior.",
+      "related_ioc_uuid": "E813141F-0000-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "29202531-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted process /home/admin/profile read /etc/passwd and sent outbound traffic to 161.116.88.72:80.",
+      "reason": "Discovery (Credential/Account Discovery) + Exfiltration (suspected): this deleted process accessed /etc/passwd (local account enumeration) and then sent data over an outbound HTTP connection, consistent with staging/forwarding discovery results.",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "4E18B22A-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "A suspicious Firefox binary executed from /home/admin/Downloads/firefox/firefox spawned multiple child processes, read entropy from /dev/urandom, and initiated outbound HTTP traffic to 146.153.68.151:80.",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "80370C6E-42AD-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:44354->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "0100D00F-0100-0A00-0000-0000486B1212",
+      "node_type": "file",
+      "label": "/root",
+      "confidence": null,
+      "source": "leader",
+      "event": "A suspicious (later-deleted) process opened the /root directory, indicating attempted access to root-owned data or preparation for privileged persistence.",
+      "reason": "Defense Evasion / Privilege Escalation (access to /root indicates attempt to operate in the superuser’s home and potentially read/modify sensitive root-owned artifacts; the actor process was later deleted, suggesting anti-forensics)",
+      "related_ioc_uuid": "79188C2C-0000-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/clean (deleted)"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "80370C6E-42AD-9299-4497-500000000040",
+      "node_type": "netflow",
+      "label": "128.55.12.110:44354->146.153.68.151:80",
+      "confidence": null,
+      "source": "leader",
+      "event": "A binary at /home/admin/Downloads/firefox/firefox initiated and used an outbound HTTP connection from 128.55.12.110:44354 to 146.153.68.151:80 (connect + send/receive), indicative of C2 or staged download activity.",
+      "reason": "Command and Control (C2) / Delivery - outbound HTTP session from a suspicious, user-space binary masquerading as Firefox in a Downloads path to an external IP over port 80, consistent with beaconing or payload retrieval rather than normal browser installation behavior.",
+      "related_ioc_uuid": "4E18B22A-0000-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "node_type": "netflow",
+      "label": "128.55.12.110:45226->161.116.88.72:80",
+      "confidence": null,
+      "source": "leader",
+      "event": "/home/admin/clean established an outbound HTTP connection to 161.116.88.72:80 and exchanged data (send/recv), consistent with C2 communications over TCP/80.",
+      "reason": "Command & Control (C2) — an on-host executable (/home/admin/clean) initiates an outbound TCP/80 session to an external IP (161.116.88.72) and performs repeated send/receive actions, consistent with HTTP-based beaconing and/or tasking rather than normal client browsing.",
+      "related_ioc_uuid": "6818A92B-0000-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/clean"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "node_type": "netflow",
+      "label": "128.55.12.110:45668->161.116.88.72:80",
+      "confidence": null,
+      "source": "leader",
+      "event": "Process /home/admin/profile opened and used an outbound HTTP (TCP/80) session from 128.55.12.110:45668 to 161.116.88.72:80, sending data and receiving responses consistent with C2 communications and/or exfiltration over HTTP.",
+      "reason": "Command and Control: /home/admin/profile establishes and uses an outbound TCP connection to an external IP over port 80 (HTTP), with bidirectional traffic (send/recv). Use of common web port with repeated send activity is consistent with HTTP-based beaconing/polling, tasking, or covert data transfer under the guise of normal web traffic.",
+      "related_ioc_uuid": "FB1F9E30-0000-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/profile"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "0100D00F-1D12-1E00-0000-00009F8F0C12",
+      "node_type": "file",
+      "label": "/var/log/xdev",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted executable /home/admin/profile opened and wrote data into /var/log/xdev, creating/modifying a stealthy log-like file likely used for attacker state, configuration, or staging as part of installation.",
+      "reason": "Installation (write to a log-path file likely used as attacker state/persistence marker while masquerading as a benign log artifact)",
+      "related_ioc_uuid": "26200C31-0000-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/profile (deleted)"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "0100D00F-5EC5-0600-0000-0000697C471C",
+      "node_type": "file",
+      "label": "/home/admin/profile",
+      "confidence": null,
+      "source": "leader",
+      "event": "The file /home/admin/profile was dropped (written) by /home/admin/Downloads/firefox/firefox and then executed as a process, indicating a staged payload prepared for later actions (likely a loader/implant) masquerading as a benign user profile file.",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "F71F9730-0000-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "4F18B22A-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "A Firefox binary executed from a user Downloads directory and (directly or via its spawned process) participated in outbound HTTP communication to an external IP, consistent with a trojanized browser being used for C2/beaconing.",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "80370C6E-42AD-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:44354->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "5318F12A-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Process masquerading as Firefox read /etc/passwd and sent outbound traffic to 146.153.68.151:80.",
+      "reason": "Discovery (Credential/Account Discovery) + Command & Control (outbound HTTP): the process read /etc/passwd (local account enumeration) and initiated an external network sendto over port 80, consistent with host discovery followed by beaconing/exfil.",
+      "related_ioc_uuid": "80370C6E-42AD-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:44354->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "81169128-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/crashreporter",
+      "confidence": null,
+      "source": "leader",
+      "event": "Masqueraded 'crashreporter' executed from /home/admin/Downloads/firefox/ performed host fingerprinting by reading /var/lib/dbus/machine-id and /sys/devices/system/cpu/online, then initiated network communications (connect/sendto/sendmsg) and spawned additional instances via clone.",
+      "reason": "Discovery (host fingerprinting) + Command and Control (network beaconing) — the process reads stable host identifiers (/var/lib/dbus/machine-id, CPU online state) and performs outbound socket activity (connect/sendto/sendmsg). Running from a user Downloads directory under a Firefox-looking path is atypical for a legitimate system crash reporter and is consistent with masquerading.",
+      "related_ioc_uuid": "80169128-0000-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "0100D00F-44C5-0600-0000-00006E15B00E",
+      "node_type": "file",
+      "label": "/home/admin/clean",
+      "confidence": null,
+      "source": "leader",
+      "event": "A payload at /home/admin/clean was dropped by /home/admin/Downloads/firefox/firefox and then executed as /home/admin/clean, indicating staged tooling execution.",
+      "reason": "Weaponization (payload staging). /home/admin/clean is created (written) by a user-space process masquerading as a browser binary and then executed, consistent with staging and launching a purpose-built secondary utility (cleanup/wiper/log scrubber) prepared for later defense evasion/impact.",
+      "related_ioc_uuid": "64189C2B-0000-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "64189C2B-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "A suspicious Firefox binary executed from a Downloads directory wrote a marker file (/home/admin/clean) and initiated outbound HTTP traffic to 146.153.68.151:80.",
+      "reason": "Execution / Command-and-Control (C2)",
+      "related_ioc_uuid": "80370C6E-42AD-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:44354->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "F71F9730-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Executed /home/admin/Downloads/firefox/firefox, wrote to /home/admin/profile, cloned itself, and sent HTTP traffic to 146.153.68.151:80.",
+      "reason": "Execution (Trojanized browser used as an initial execution vehicle to modify local state and beacon over HTTP)",
+      "related_ioc_uuid": "80370C6E-7BAD-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:44411->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "6B18B82B-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Masquerading 'firefox' binary in Downloads establishes outbound HTTP connection from 128.55.12.110:44354 to 146.153.68.151:80 and performs process cloning activity.",
+      "reason": "Command and Control (C2) / Exfiltration (Outbound HTTP) — the process at a non-standard path (/home/admin/Downloads/firefox/firefox) initiates an outbound connection to an external IP over TCP/80, consistent with a trojanized app or masquerading binary phoning home or moving data.",
+      "related_ioc_uuid": "80370C6E-42AD-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:44354->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "80370C6E-7BAD-9299-4497-500000000040",
+      "node_type": "netflow",
+      "label": "128.55.12.110:44411->146.153.68.151:80",
+      "confidence": null,
+      "source": "leader",
+      "event": "A non-standard Firefox-named binary running from /home/admin/Downloads established and repeatedly exchanged HTTP traffic from 128.55.12.110:44411 to 146.153.68.151:80, consistent with retrieval/delivery of malicious content over web.",
+      "reason": "Delivery — repeated HTTP transactions from a suspicious userland executable (/home/admin/Downloads/firefox/firefox) to an external host suggest the remote server is delivering follow-on content (stage-2/payload or tasking) over port 80, masquerading as normal web browsing.",
+      "related_ioc_uuid": "C21F0F30-0000-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "83169128-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/crashreporter",
+      "confidence": null,
+      "source": "leader",
+      "event": "Executed a user-space binary masquerading as Firefox \"crashreporter\" which spawned a child process, interacted with X11 session artifacts, and initiated suspicious local socket network activity consistent with C2 or IPC abuse.",
+      "reason": "Command and Control (C2) / Defense Evasion",
+      "related_ioc_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+      "related_ioc_label": "LOCAL:0->NA:0"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "EE1F3230-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Executable masquerading as Firefox (/home/admin/Downloads/firefox/firefox) initiated outbound HTTP connection to 146.153.68.151:80 from 128.55.12.110:44411, consistent with C2/beaconing activity.",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "80370C6E-7BAD-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:44411->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "1920A530-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Masqueraded 'firefox' executable in Downloads initiates outbound TCP connection to 146.153.68.151:80 and performs a process clone.",
+      "reason": "Command and Control / Initial Access (masquerading): A userland executable named 'firefox' running from /home/admin/Downloads is atypical for legitimate Firefox and shows outbound network activity, consistent with a trojanized browser used to establish external communications.",
+      "related_ioc_uuid": "80370C6E-7BAD-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:44411->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "EB1F2430-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Masqueraded 'firefox' binary in Downloads reads /etc/passwd and sends data to 146.153.68.151:80",
+      "reason": "Collection (credential/user enumeration) with possible Command-and-Control/Exfiltration over HTTP",
+      "related_ioc_uuid": "80370C6E-7BAD-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:44411->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "FA1F9E30-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "A suspicious binary named 'firefox' executed from /home/admin/Downloads, cloned a child process, wrote to a faux device file under /dev/, and made an outbound HTTP connection to 146.153.68.151:80.",
+      "reason": "Execution (masquerading) / Command-and-Control (outbound beaconing over HTTP)",
+      "related_ioc_uuid": "80370C6E-7BAD-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:44411->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "C31F0F30-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Trojanized /home/admin/Downloads/firefox/firefox spawns a child process (EVENT_CLONE) and is associated with inbound HTTP traffic (EVENT_RECVFROM) from 146.153.68.151:80 to 128.55.12.110:44411, consistent with C2/payload retrieval activity.",
+      "reason": "Command and Control (Execution): A suspicious binary running from a user Downloads path performs process cloning (fork/clone) consistent with launching child activity, and is temporally associated with network receive activity over HTTP—behavior often seen when a trojanized “firefox” establishes/maintains C2 or pulls follow-on payloads.",
+      "related_ioc_uuid": "80370C6E-7BAD-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:44411->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "EF1F3230-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Executed /home/admin/Downloads/firefox/firefox and initiated an outbound HTTP connection to 146.153.68.151:80 from 128.55.12.110:44411.",
+      "reason": "Command and Control (Outbound network beaconing from a non-standard Firefox binary in Downloads to an external HTTP endpoint; behavior consistent with a trojanized/portable browser used as a C2 client or downloader).",
+      "related_ioc_uuid": "80370C6E-7BAD-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:44411->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "C21F0F30-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious Firefox binary executed from Downloads spawned multiple child processes, read entropy from /dev/urandom, and exchanged network traffic with 146.153.68.151 over HTTP (port 80).",
+      "reason": "Command and Control (C2) / Execution",
+      "related_ioc_uuid": "80370C6E-7BAD-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:44411->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "0100D00F-E31A-2E00-0000-0000926A5538",
+      "node_type": "file",
+      "label": "/root/Documents",
+      "confidence": null,
+      "source": "leader",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "D241214E-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/usr/bin/sudo",
+      "confidence": null,
+      "source": "leader",
+      "event": "/usr/bin/sudo executed /sbin/sysctl and wrote to /proc/sys/vm/dirty_ratio, changing a kernel VM dirty-page threshold under elevated privileges.",
+      "reason": "Installation — privileged system configuration change to influence host behavior beyond a single process lifetime (kernel VM tunable written via /proc), consistent with installing a runtime “environment shaping” setting that can support later stages (e.g., long-running tools, throughput, evasion/impact).",
+      "related_ioc_uuid": "0100D00F-AA00-1C00-0000-0000488A1C0C",
+      "related_ioc_label": "/sbin/sysctl"
+    }
+  ],
+  "follow_up_investigations": [
+    {
+      "ioc": {
+        "graph_name": "graph_10",
+        "node_uuid": "80370C6E-7BAD-9299-4497-500000000040",
+        "node_type": "netflow",
+        "label": "128.55.12.110:44411->146.153.68.151:80",
+        "confidence": null,
+        "source": "leader",
+        "event": "128.55.12.110 initiated HTTP traffic (port 80) to 146.153.68.151 with repeated send/receive activity via /home/admin/Downloads/firefox/firefox.",
+        "reason": "Command and Control (C2) / Exfiltration over Web (HTTP) — the host establishes and maintains repeated HTTP communications to an external IP from a non-standard local ephemeral port, with multiple send/receive events tied to an unusual Firefox binary running from a Downloads path (likely masqueraded or userland dropper using a browser name).",
+        "related_ioc_uuid": "C21F0F30-0000-0000-0000-000000000020",
+        "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+      },
+      "story": {
+        "reason": "Delivery — repeated HTTP transactions from a suspicious userland executable (/home/admin/Downloads/firefox/firefox) to an external host suggest the remote server is delivering follow-on content (stage-2/payload or tasking) over port 80, masquerading as normal web browsing.",
+        "event": "A non-standard Firefox-named binary running from /home/admin/Downloads established and repeatedly exchanged HTTP traffic from 128.55.12.110:44411 to 146.153.68.151:80, consistent with retrieval/delivery of malicious content over web.",
+        "story": "This netflow captures an outbound HTTP connection from 128.55.12.110 (ephemeral port 44411) to 146.153.68.151:80 with repeated send/receive behavior. The activity is directly attributed (via neighboring event edges) to a process labeled /home/admin/Downloads/firefox/firefox, which is highly anomalous for a legitimate browser install path on Linux and is a common masquerading tactic for droppers and loaders.\n\nThe repeated send/receive pattern over plain HTTP indicates more than a single page fetch: it is consistent with staged delivery (multiple objects, redirects, chunked transfers) or a loader pulling down a second-stage artifact. This aligns with the leader guidance to verify whether HTTP responses carried payload bytes and whether 146.153.68.151 served artifacts that later correspond to files dropped under /home/admin (e.g., /home/admin/profile and /home/admin/clean).\n\nWhile this traffic could also support C2, the emphasis on “Delivery” fits best here because the observable behavior is the initial acquisition channel: an unusual executable initiating web traffic to an external IP and sustaining exchanges likely to retrieve or bootstrap additional malicious components. The next analytical step is to pivot from this flow to any HTTP metadata (URI paths, content-type, response sizes, user-agent strings) and to subsequent local file writes/execution that would confirm a delivered payload.",
+        "related_ioc_uuid": "C21F0F30-0000-0000-0000-000000000020",
+        "related_ioc_label": "/home/admin/Downloads/firefox/firefox",
+        "new_clues": [
+          {
+            "node_uuid": "C21F0F30-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/home/admin/Downloads/firefox/firefox",
+            "reason": "Process attribution for the HTTP netflow; its Downloads path + browser masquerade strongly suggests a dropper/loader responsible for retrieving delivered content from 146.153.68.151."
+          },
+          {
+            "node_uuid": "C31F0F30-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/home/admin/Downloads/firefox/firefox",
+            "reason": "Duplicate subject node instance; may represent the same binary under different telemetry contexts (spawn/exec vs network). Pivoting can reveal parent process, command-line, hashes, or subsequent file writes tied to delivered payloads."
+          },
+          {
+            "node_uuid": "EB1F2430-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/home/admin/Downloads/firefox/firefox",
+            "reason": "Another subject neighbor for the same executable; checking its adjacent edges can surface additional sockets, DNS, or file events that confirm payload retrieval (e.g., HTTP object download followed by file create)."
+          },
+          {
+            "node_uuid": "EE1F3230-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/home/admin/Downloads/firefox/firefox",
+            "reason": "Pivot target to find any correlated RECEIVE events with notable byte counts (large inbound transfers) that would indicate the server delivered a stage-2 artifact rather than simple beaconing."
+          },
+          {
+            "node_uuid": "EF1F3230-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/home/admin/Downloads/firefox/firefox",
+            "reason": "Use as a pivot to enumerate additional outbound destinations/ports; if this same binary talks to multiple external IPs, it strengthens the case for malicious delivery infrastructure rather than routine browsing."
+          },
+          {
+            "node_uuid": "F71F9730-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/home/admin/Downloads/firefox/firefox",
+            "reason": "Pivot to look for downstream execution or file-write events following the HTTP session window (e.g., creation of /home/admin/profile or /home/admin/clean) to validate that HTTP responses contained a delivered payload."
+          },
+          {
+            "node_uuid": "FA1F9E30-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/home/admin/Downloads/firefox/firefox",
+            "reason": "Another telemetry representation of the same subject; useful to query for command-line/user-agent indicators (e.g., curl-like UA, custom UA) that often accompany malicious web delivery over port 80."
+          },
+          {
+            "node_uuid": "1920A530-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/home/admin/Downloads/firefox/firefox",
+            "reason": "Pivot candidate to locate parent-child process lineage; identifying how this binary was launched (e.g., from a script, archive extraction, or user execution) helps confirm the delivery chain leading to the HTTP fetch."
+          }
+        ],
+        "confidence": 0.74
+      },
+      "new_clues": [
+        {
+          "node_uuid": "C21F0F30-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/home/admin/Downloads/firefox/firefox",
+          "reason": "Process attribution for the HTTP netflow; its Downloads path + browser masquerade strongly suggests a dropper/loader responsible for retrieving delivered content from 146.153.68.151."
+        },
+        {
+          "node_uuid": "C31F0F30-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/home/admin/Downloads/firefox/firefox",
+          "reason": "Duplicate subject node instance; may represent the same binary under different telemetry contexts (spawn/exec vs network). Pivoting can reveal parent process, command-line, hashes, or subsequent file writes tied to delivered payloads."
+        },
+        {
+          "node_uuid": "EB1F2430-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/home/admin/Downloads/firefox/firefox",
+          "reason": "Another subject neighbor for the same executable; checking its adjacent edges can surface additional sockets, DNS, or file events that confirm payload retrieval (e.g., HTTP object download followed by file create)."
+        },
+        {
+          "node_uuid": "EE1F3230-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/home/admin/Downloads/firefox/firefox",
+          "reason": "Pivot target to find any correlated RECEIVE events with notable byte counts (large inbound transfers) that would indicate the server delivered a stage-2 artifact rather than simple beaconing."
+        },
+        {
+          "node_uuid": "EF1F3230-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/home/admin/Downloads/firefox/firefox",
+          "reason": "Use as a pivot to enumerate additional outbound destinations/ports; if this same binary talks to multiple external IPs, it strengthens the case for malicious delivery infrastructure rather than routine browsing."
+        },
+        {
+          "node_uuid": "F71F9730-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/home/admin/Downloads/firefox/firefox",
+          "reason": "Pivot to look for downstream execution or file-write events following the HTTP session window (e.g., creation of /home/admin/profile or /home/admin/clean) to validate that HTTP responses contained a delivered payload."
+        },
+        {
+          "node_uuid": "FA1F9E30-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/home/admin/Downloads/firefox/firefox",
+          "reason": "Another telemetry representation of the same subject; useful to query for command-line/user-agent indicators (e.g., curl-like UA, custom UA) that often accompany malicious web delivery over port 80."
+        },
+        {
+          "node_uuid": "1920A530-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/home/admin/Downloads/firefox/firefox",
+          "reason": "Pivot candidate to locate parent-child process lineage; identifying how this binary was launched (e.g., from a script, archive extraction, or user execution) helps confirm the delivery chain leading to the HTTP fetch."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_10",
+        "node_uuid": "0100D00F-5EC5-0600-0000-0000697C471C",
+        "node_type": "file",
+        "label": "/home/admin/profile",
+        "confidence": null,
+        "source": "leader",
+        "event": "/home/admin/profile was written by /home/admin/Downloads/firefox/firefox and then executed (process launched), consistent with a dropped/masqueraded payload execution.",
+        "reason": "Execution (malicious script/binary launched from a user home path after being written by another process)",
+        "related_ioc_uuid": "F71F9730-0000-0000-0000-000000000020",
+        "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+      },
+      "story": {
+        "reason": "Weaponization",
+        "event": "The file /home/admin/profile was dropped (written) by /home/admin/Downloads/firefox/firefox and then executed as a process, indicating a staged payload prepared for later actions (likely a loader/implant) masquerading as a benign user profile file.",
+        "story": "This IOC is the on-disk payload at /home/admin/profile. Telemetry shows it was created/modified via an open+write sequence by the process /home/admin/Downloads/firefox/firefox, and shortly thereafter it was executed (process launched) from the same path. That chain (write → execute) strongly indicates the upstream program is acting as a dropper/installer that materializes a secondary component and then runs it.\n\nThe chosen name and location (/home/admin/profile) are consistent with masquerading and operator tradecraft: it blends into a home directory, resembles a configuration file name, and avoids system paths that may require elevated privileges or attract attention. Executing directly from this location suggests the attacker is weaponizing the victim host by delivering a runnable payload, which is the core of the Weaponization stage for this node: transforming a downloaded/initial binary into a deployed, executable component.\n\nLeader guidance highlights recovery and static analysis of /home/admin/profile. That is critical here because determining whether it is a script (e.g., sh/python), an ELF loader, or a packed implant will clarify downstream objectives (persistence, credential theft, discovery) and can provide direct linkage to suspected C2 infrastructure (e.g., hardcoded URL/Host header or beacon path to 161.116.88.72:80).",
+        "related_ioc_uuid": "F71F9730-0000-0000-0000-000000000020",
+        "related_ioc_label": "/home/admin/Downloads/firefox/firefox",
+        "new_clues": [
+          {
+            "node_uuid": "FB1F9E30-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "subject::/home/admin/profile",
+            "reason": "This is the process identity created when /home/admin/profile was executed; pivoting from it should reveal child processes, network connections (potential C2), and any follow-on file writes/persistence tied to the dropped payload."
+          },
+          {
+            "node_uuid": "F71F9730-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "subject::/home/admin/Downloads/firefox/firefox",
+            "reason": "Upstream dropper responsible for writing /home/admin/profile; pivot to its other writes/download activity to identify additional staged components, config files, or scripts that complete weaponization."
+          },
+          {
+            "node_uuid": "0100D00F-5EC5-0600-0000-0000697C471C",
+            "graph_name": "graph_10",
+            "label": "file::/home/admin/profile",
+            "reason": "Recover this file’s contents (disk/backup/EDR cache) and extract hashes/strings; any embedded domains/IPs, URLs, or user-agent strings can directly link to suspected C2 (e.g., 161.116.88.72:80) and confirm implant vs. script behavior."
+          }
+        ],
+        "confidence": 0.78
+      },
+      "new_clues": [
+        {
+          "node_uuid": "FB1F9E30-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "subject::/home/admin/profile",
+          "reason": "This is the process identity created when /home/admin/profile was executed; pivoting from it should reveal child processes, network connections (potential C2), and any follow-on file writes/persistence tied to the dropped payload."
+        },
+        {
+          "node_uuid": "F71F9730-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "subject::/home/admin/Downloads/firefox/firefox",
+          "reason": "Upstream dropper responsible for writing /home/admin/profile; pivot to its other writes/download activity to identify additional staged components, config files, or scripts that complete weaponization."
+        },
+        {
+          "node_uuid": "0100D00F-5EC5-0600-0000-0000697C471C",
+          "graph_name": "graph_10",
+          "label": "file::/home/admin/profile",
+          "reason": "Recover this file’s contents (disk/backup/EDR cache) and extract hashes/strings; any embedded domains/IPs, URLs, or user-agent strings can directly link to suspected C2 (e.g., 161.116.88.72:80) and confirm implant vs. script behavior."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_10",
+        "node_uuid": "0100D00F-44C5-0600-0000-00006E15B00E",
+        "node_type": "file",
+        "label": "/home/admin/clean",
+        "confidence": null,
+        "source": "leader",
+        "event": "A binary/script at /home/admin/clean was written by /home/admin/Downloads/firefox/firefox and then executed, consistent with running a cleanup tool to remove traces after prior activity.",
+        "reason": "Defense Evasion / Impact (evidence cleanup). The file is executed after being written by another process, and its name/location (/home/admin/clean) strongly suggests a cleanup utility or script used to remove artifacts/logs.",
+        "related_ioc_uuid": "64189C2B-0000-0000-0000-000000000020",
+        "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+      },
+      "story": {
+        "reason": "Weaponization (payload staging). /home/admin/clean is created (written) by a user-space process masquerading as a browser binary and then executed, consistent with staging and launching a purpose-built secondary utility (cleanup/wiper/log scrubber) prepared for later defense evasion/impact.",
+        "event": "A payload at /home/admin/clean was dropped by /home/admin/Downloads/firefox/firefox and then executed as /home/admin/clean, indicating staged tooling execution.",
+        "story": "This IOC is the file /home/admin/clean. The graph shows it is first written via an EVENT_OPEN/WRITE chain where the writing subject is /home/admin/Downloads/firefox/firefox. Immediately after being written, the same path is executed (EVENT_EXECUTE) by a subject also labeled /home/admin/clean, indicating the dropped file becomes an active program/script.\n\nThe behavior matches a classic staged-tool pattern: an initial process (here, a suspicious “firefox” located under Downloads rather than a system path) creates a secondary executable/script in a simple, operator-friendly location (/home/admin/clean). The name “clean” strongly suggests the payload’s purpose is artifact removal (log/file wiping), but at this phase the concrete evidence is that it is being prepared and launched. That aligns best with Weaponization: the attacker is assembling and deploying a helper component to support subsequent actions (defense evasion/impact) rather than merely performing reconnaissance or initial access.\n\nThe direct linkage between the fake/relocated browser process and the execution of the dropped tool is the key malicious indicator. Legitimate Firefox normally would not drop and execute a binary named /home/admin/clean. This makes /home/admin/clean highly likely to be attacker-provided tooling (cleanup utility, wiper, or trace-removal script), and its execution suggests it may have begun modifying/deleting artifacts, potentially tied to later “deleted clean subjects” and any concurrent suspicious netflows.",
+        "related_ioc_uuid": "64189C2B-0000-0000-0000-000000000020",
+        "related_ioc_label": "/home/admin/Downloads/firefox/firefox",
+        "new_clues": [
+          {
+            "node_uuid": "6818A92B-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "subject::/home/admin/clean",
+            "reason": "This is the executing subject for the dropped /home/admin/clean payload; its subsequent file ops (delete/truncate/chmod) will confirm whether the tool is a wiper/cleanup utility and what artifacts it targeted."
+          },
+          {
+            "node_uuid": "64189C2B-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "subject::/home/admin/Downloads/firefox/firefox",
+            "reason": "Upstream dropper/writer process for /home/admin/clean; investigate its parent process, command-line, and any network activity to determine how the payload was obtained and whether it correlates with the netflow series referenced by leadership."
+          },
+          {
+            "node_uuid": "0100D00F-44C5-0600-0000-00006E15B00E",
+            "graph_name": "graph_10",
+            "label": "file::/home/admin/clean",
+            "reason": "Recover content/metadata (hash, file type, strings, shebang, timestamps). Determining whether it contains shredding commands (rm/shred), log truncation, history clearing, or embedded C2/exfil code will validate if it is cleanup/wiper vs loader/exfil helper."
+          }
+        ],
+        "confidence": 0.73
+      },
+      "new_clues": [
+        {
+          "node_uuid": "6818A92B-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "subject::/home/admin/clean",
+          "reason": "This is the executing subject for the dropped /home/admin/clean payload; its subsequent file ops (delete/truncate/chmod) will confirm whether the tool is a wiper/cleanup utility and what artifacts it targeted."
+        },
+        {
+          "node_uuid": "64189C2B-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "subject::/home/admin/Downloads/firefox/firefox",
+          "reason": "Upstream dropper/writer process for /home/admin/clean; investigate its parent process, command-line, and any network activity to determine how the payload was obtained and whether it correlates with the netflow series referenced by leadership."
+        },
+        {
+          "node_uuid": "0100D00F-44C5-0600-0000-00006E15B00E",
+          "graph_name": "graph_10",
+          "label": "file::/home/admin/clean",
+          "reason": "Recover content/metadata (hash, file type, strings, shebang, timestamps). Determining whether it contains shredding commands (rm/shred), log truncation, history clearing, or embedded C2/exfil code will validate if it is cleanup/wiper vs loader/exfil helper."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_10",
+        "node_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+        "node_type": "netflow",
+        "label": "128.55.12.110:45226->161.116.88.72:80",
+        "confidence": null,
+        "source": "leader",
+        "event": "Process /home/admin/clean initiated an outbound HTTP connection from 128.55.12.110:45226 to 161.116.88.72:80 and exchanged network data (send/recv).",
+        "reason": "Command-and-Control (C2) / Exfiltration over HTTP — an on-host process (/home/admin/clean) establishes an outbound TCP/80 session to an external IP and then performs send/receive actions, consistent with HTTP-based beaconing or data transfer.",
+        "related_ioc_uuid": "6818A92B-0000-0000-0000-000000000020",
+        "related_ioc_label": "/home/admin/clean"
+      },
+      "story": {
+        "reason": "Command & Control (C2) — an on-host executable (/home/admin/clean) initiates an outbound TCP/80 session to an external IP (161.116.88.72) and performs repeated send/receive actions, consistent with HTTP-based beaconing and/or tasking rather than normal client browsing.",
+        "event": "/home/admin/clean established an outbound HTTP connection to 161.116.88.72:80 and exchanged data (send/recv), consistent with C2 communications over TCP/80.",
+        "story": "This IOC captures a concrete network action: the process `/home/admin/clean` opened an outbound connection from `128.55.12.110:45226` to `161.116.88.72:80` and then performed both `SENDTO` and `RECVFROM` operations. Using destination port 80 is a common technique for blending command-and-control traffic with legitimate web traffic and bypassing restrictive egress controls.\n\nThe neighbor/temporal relationships show the traffic is tightly bound to the suspected malicious binary rather than to a browser or system updater: `EVENT_CONNECT` followed by `EVENT_SENDTO` and `EVENT_RECVFROM` attributed to the same subject. The presence of many “`/home/admin/clean (deleted)`” subject instances associated with send events suggests repeated executions or rapid process turnover (e.g., short-lived beacons, self-deleting/updating behavior, or re-spawned workers) while continuing to communicate with the same external endpoint—patterns frequently seen in lightweight HTTP beaconing.\n\nGiven the confirmed IOC status and the explicit send/receive after connect, the most plausible interpretation is that `/home/admin/clean` is maintaining C2 over cleartext HTTP: it beacons out (small outbound request), receives instructions or configuration (inbound response), and may periodically repeat. To assess whether this is also exfiltration, the next step is to compare bytes-out vs bytes-in for the flow(s), look for repeated periodic connections to the same IP, and extract any HTTP indicators (Host header/domain, URI patterns, user-agent) from adjacent HTTP/packet/conn metadata nodes if present.",
+        "related_ioc_uuid": "6818A92B-0000-0000-0000-000000000020",
+        "related_ioc_label": "/home/admin/clean",
+        "new_clues": [
+          {
+            "node_uuid": "6818A92B-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/home/admin/clean",
+            "reason": "Direct parent process for this netflow; pivot to its process tree, execution arguments, file hashes, and any other outbound connections to confirm beaconing periodicity and whether it contacted additional C2/exfil endpoints."
+          },
+          {
+            "node_uuid": "6918A92B-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/home/admin/clean",
+            "reason": "A second subject node with the same label suggests multiple executions/instances; compare start/stop times and network events per instance to identify recurring beacon intervals or staged behavior (e.g., downloader vs beacon)."
+          },
+          {
+            "node_uuid": "6D18C82B-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/home/admin/clean (deleted)",
+            "reason": "Deleted subject instances tied to repeated SENDTO events can indicate short-lived beacon processes or self-deleting/updating behavior; pivot to any file delete/unlink events and subsequent re-creation to determine persistence/evastion."
+          }
+        ],
+        "confidence": 0.78
+      },
+      "new_clues": [
+        {
+          "node_uuid": "6818A92B-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/home/admin/clean",
+          "reason": "Direct parent process for this netflow; pivot to its process tree, execution arguments, file hashes, and any other outbound connections to confirm beaconing periodicity and whether it contacted additional C2/exfil endpoints."
+        },
+        {
+          "node_uuid": "6918A92B-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/home/admin/clean",
+          "reason": "A second subject node with the same label suggests multiple executions/instances; compare start/stop times and network events per instance to identify recurring beacon intervals or staged behavior (e.g., downloader vs beacon)."
+        },
+        {
+          "node_uuid": "6D18C82B-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/home/admin/clean (deleted)",
+          "reason": "Deleted subject instances tied to repeated SENDTO events can indicate short-lived beacon processes or self-deleting/updating behavior; pivot to any file delete/unlink events and subsequent re-creation to determine persistence/evastion."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_10",
+        "node_uuid": "80370C6E-64B2-A174-5848-500000000040",
+        "node_type": "netflow",
+        "label": "128.55.12.110:45668->161.116.88.72:80",
+        "confidence": null,
+        "source": "leader",
+        "event": "Process /home/admin/profile initiated an outbound connection from 128.55.12.110:45668 to 161.116.88.72:80 and exchanged traffic (send/recv), consistent with HTTP-based C2 or exfil over port 80.",
+        "reason": "Command and Control (C2) / Exfiltration (HTTP-based): an interactive local subject repeatedly establishes and uses an outbound TCP/80 session to an external IP, consistent with HTTP C2 polling or data transfer over a common port.",
+        "related_ioc_uuid": "FB1F9E30-0000-0000-0000-000000000020",
+        "related_ioc_label": "/home/admin/profile"
+      },
+      "story": {
+        "reason": "Command and Control: /home/admin/profile establishes and uses an outbound TCP connection to an external IP over port 80 (HTTP), with bidirectional traffic (send/recv). Use of common web port with repeated send activity is consistent with HTTP-based beaconing/polling, tasking, or covert data transfer under the guise of normal web traffic.",
+        "event": "Process /home/admin/profile opened and used an outbound HTTP (TCP/80) session from 128.55.12.110:45668 to 161.116.88.72:80, sending data and receiving responses consistent with C2 communications and/or exfiltration over HTTP.",
+        "story": "This IOC captures a concrete network control channel: the local process \"/home/admin/profile\" (a userland binary/script path that is atypical for legitimate system networking daemons) initiates an outbound connection from the internal host 128.55.12.110 to external host 161.116.88.72 over TCP/80. The netflow node is not just a connect attempt; it is linked to EVENT_SENDTO and EVENT_RECVFROM edges, indicating the session was actively used for two-way communications.\n\nOperationally, this fits the Command & Control phase because the process establishes an egress channel on a permissive port (80) and exchanges traffic, which is a common technique to blend C2 into normal web patterns. The neighbors show multiple instances of the same subject labeled \"/home/admin/profile (deleted)\" performing EVENT_SENDTO, implying the executable may have been removed after launch (anti-forensic cleanup) while its running instance continued communicating. That combination—external HTTP traffic plus a deleted-on-disk process image—strengthens the interpretation that this is malicious C2 and/or HTTP-based exfil.\n\nPer the leader guidance, this netflow should be correlated with any file staging activity (e.g., writes under /var/log/xdev) occurring shortly before bursts of EVENT_SENDTO on this flow. If /var/log/xdev content is prepared locally and then transmitted during this session, it would confirm a pipeline of: local staging -> outbound transfer over HTTP, with 161.116.88.72 functioning as the C2/exfil endpoint.",
+        "related_ioc_uuid": "FB1F9E30-0000-0000-0000-000000000020",
+        "related_ioc_label": "/home/admin/profile",
+        "new_clues": [
+          {
+            "node_uuid": "FB1F9E30-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/home/admin/profile",
+            "reason": "Direct parent subject for the netflow; pivot to its process lineage, command-line, and file I/O to determine what data was prepared before being sent to 161.116.88.72 and whether it was acting as an implant/beacon."
+          },
+          {
+            "node_uuid": "FC1F9E30-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/home/admin/profile",
+            "reason": "Another instance of the same subject label; may represent a different PID/execution epoch. Comparing its adjacent events can reveal repeated beacon cycles or re-execution persistence tied to the same remote endpoint."
+          },
+          {
+            "node_uuid": "1A20AE30-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/home/admin/profile (deleted)",
+            "reason": "Indicates the on-disk image was deleted while still generating network send events; this is suspicious for malware attempting to evade disk forensics while keeping an active C2 channel."
+          },
+          {
+            "node_uuid": "1B20AF30-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/home/admin/profile (deleted)",
+            "reason": "Additional deleted subject instance associated with EVENT_SENDTO; pivoting may show whether multiple deleted executions contributed to the same C2/exfil flow (e.g., retries, upgrades, or parallel threads)."
+          },
+          {
+            "node_uuid": "26200C31-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/home/admin/profile (deleted)",
+            "reason": "Repeated deleted subject nodes suggest multiple exec/delete cycles; checking temporal proximity to network sends can indicate periodic beaconing (C2) versus one-time bulk transfer (exfil)."
+          },
+          {
+            "node_uuid": "29202531-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/home/admin/profile (deleted)",
+            "reason": "If this instance aligns with a larger or more frequent EVENT_SENDTO pattern, it may mark the main exfil window; use it to anchor timeline correlation with any /var/log/xdev writes mentioned in leader guidance."
+          },
+          {
+            "node_uuid": "32220A33-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/home/admin/profile (deleted)",
+            "reason": "Another active-but-deleted subject instance; pivoting can reveal whether the process was replaced/updated (common in C2 stages) while continuing to communicate with the same external IP."
+          }
+        ],
+        "confidence": 0.78
+      },
+      "new_clues": [
+        {
+          "node_uuid": "FB1F9E30-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/home/admin/profile",
+          "reason": "Direct parent subject for the netflow; pivot to its process lineage, command-line, and file I/O to determine what data was prepared before being sent to 161.116.88.72 and whether it was acting as an implant/beacon."
+        },
+        {
+          "node_uuid": "FC1F9E30-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/home/admin/profile",
+          "reason": "Another instance of the same subject label; may represent a different PID/execution epoch. Comparing its adjacent events can reveal repeated beacon cycles or re-execution persistence tied to the same remote endpoint."
+        },
+        {
+          "node_uuid": "1A20AE30-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/home/admin/profile (deleted)",
+          "reason": "Indicates the on-disk image was deleted while still generating network send events; this is suspicious for malware attempting to evade disk forensics while keeping an active C2 channel."
+        },
+        {
+          "node_uuid": "1B20AF30-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/home/admin/profile (deleted)",
+          "reason": "Additional deleted subject instance associated with EVENT_SENDTO; pivoting may show whether multiple deleted executions contributed to the same C2/exfil flow (e.g., retries, upgrades, or parallel threads)."
+        },
+        {
+          "node_uuid": "26200C31-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/home/admin/profile (deleted)",
+          "reason": "Repeated deleted subject nodes suggest multiple exec/delete cycles; checking temporal proximity to network sends can indicate periodic beaconing (C2) versus one-time bulk transfer (exfil)."
+        },
+        {
+          "node_uuid": "29202531-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/home/admin/profile (deleted)",
+          "reason": "If this instance aligns with a larger or more frequent EVENT_SENDTO pattern, it may mark the main exfil window; use it to anchor timeline correlation with any /var/log/xdev writes mentioned in leader guidance."
+        },
+        {
+          "node_uuid": "32220A33-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/home/admin/profile (deleted)",
+          "reason": "Another active-but-deleted subject instance; pivoting can reveal whether the process was replaced/updated (common in C2 stages) while continuing to communicate with the same external IP."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_10",
+        "node_uuid": "D241214E-0000-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/usr/bin/sudo",
+        "confidence": null,
+        "source": "leader",
+        "event": "sudo executed /sbin/sysctl and wrote to /proc/sys/vm/dirty_ratio, changing a kernel VM parameter under elevated privileges.",
+        "reason": "Privilege Escalation — /usr/bin/sudo is being used to run a privileged system utility (sysctl) and modify a kernel tunable via /proc/sys, indicating an attempt to change host behavior with elevated rights.",
+        "related_ioc_uuid": "0100D00F-AA00-1C00-0000-0000488A1C0C",
+        "related_ioc_label": "/sbin/sysctl"
+      },
+      "story": {
+        "reason": "Installation — privileged system configuration change to influence host behavior beyond a single process lifetime (kernel VM tunable written via /proc), consistent with installing a runtime “environment shaping” setting that can support later stages (e.g., long-running tools, throughput, evasion/impact).",
+        "event": "/usr/bin/sudo executed /sbin/sysctl and wrote to /proc/sys/vm/dirty_ratio, changing a kernel VM dirty-page threshold under elevated privileges.",
+        "story": "This IOC is the privileged execution context (/usr/bin/sudo) used to run sysctl and directly modify /proc/sys/vm/dirty_ratio. The graph shows sudo executing /sbin/sysctl and then performing an EVENT_WRITE to /proc/sys/vm/dirty_ratio, which is the kernel interface for a live VM tunable. Because /proc/sys writes immediately alter kernel behavior and persist until reboot (and may be made persistent via config files), this is more than a transient command—it's a host-level configuration change.\n\nChanging vm.dirty_ratio affects how much memory can fill with “dirty” (not-yet-flushed) pages before the kernel forces writeback. Attackers may tune this to increase write throughput/burstiness (helping fast staging/exfil packaging, large file operations, encryption/wiping impact), reduce apparent disk I/O during short windows, or stabilize performance for tooling that generates heavy writes. The telemetry does not show a revert action, and no evidence here indicates it was immediately restored, making it more aligned with an Installation-style environment modification than a one-off admin task.\n\nThe execution chain is interactive: sudo writes to /dev/pts/2 and has a cloned shell (/bin/bash -> EVENT_CLONE), suggesting a user-driven session rather than a background system service. That combination (interactive TTY + privileged sysctl + kernel param change) is a classic pattern for hands-on-keyboard post-compromise actions that prepare the host for subsequent operations.",
+        "related_ioc_uuid": "0100D00F-AA00-1C00-0000-0000488A1C0C",
+        "related_ioc_label": "/sbin/sysctl",
+        "new_clues": [
+          {
+            "node_uuid": "03000000-4820-0000-0000-000000000000",
+            "graph_name": "graph_10",
+            "label": "/proc/sys/vm/dirty_ratio",
+            "reason": "Directly written by sudo; investigate whether other VM/proc tunables were modified nearby in time and whether the value was later reverted (would distinguish benign tuning vs attacker environment shaping)."
+          },
+          {
+            "node_uuid": "0B000000-0500-0000-0000-000000000000",
+            "graph_name": "graph_10",
+            "label": "/dev/pts/2",
+            "reason": "TTY involvement indicates interactive operator activity; correlating this session’s timestamps/user with auth.log/sudo logs can validate who ran sysctl, the exact argv, and whether the change was part of a broader sequence of privileged commands."
+          },
+          {
+            "node_uuid": "D141214E-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/bin/bash",
+            "reason": "Upstream interactive shell that cloned into the sudo context; likely parent process for the sudo invocation. Checking its other child processes can reveal follow-on installation/persistence actions executed in the same session."
+          },
+          {
+            "node_uuid": "03000000-B8B1-0100-0000-000000000000",
+            "graph_name": "graph_10",
+            "label": "/proc/16850/fd",
+            "reason": "Sudo opened /proc/<pid>/fd, which can indicate inspection of another process’ file descriptors (situational awareness or manipulation). Pivoting on PID 16850 may expose what process was being examined during the privileged session."
+          },
+          {
+            "node_uuid": "0100D00F-E379-1800-0000-000091CF3724",
+            "graph_name": "graph_10",
+            "label": "/etc/passwd",
+            "reason": "Opened during the sudo/sysctl activity window; could be benign NSS lookup, but in attacker sessions it can also accompany account discovery or preparation for user/privilege modifications—worth correlating with any account/persistence changes."
+          }
+        ],
+        "confidence": 0.74
+      },
+      "new_clues": [
+        {
+          "node_uuid": "03000000-4820-0000-0000-000000000000",
+          "graph_name": "graph_10",
+          "label": "/proc/sys/vm/dirty_ratio",
+          "reason": "Directly written by sudo; investigate whether other VM/proc tunables were modified nearby in time and whether the value was later reverted (would distinguish benign tuning vs attacker environment shaping)."
+        },
+        {
+          "node_uuid": "0B000000-0500-0000-0000-000000000000",
+          "graph_name": "graph_10",
+          "label": "/dev/pts/2",
+          "reason": "TTY involvement indicates interactive operator activity; correlating this session’s timestamps/user with auth.log/sudo logs can validate who ran sysctl, the exact argv, and whether the change was part of a broader sequence of privileged commands."
+        },
+        {
+          "node_uuid": "D141214E-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/bin/bash",
+          "reason": "Upstream interactive shell that cloned into the sudo context; likely parent process for the sudo invocation. Checking its other child processes can reveal follow-on installation/persistence actions executed in the same session."
+        },
+        {
+          "node_uuid": "03000000-B8B1-0100-0000-000000000000",
+          "graph_name": "graph_10",
+          "label": "/proc/16850/fd",
+          "reason": "Sudo opened /proc/<pid>/fd, which can indicate inspection of another process’ file descriptors (situational awareness or manipulation). Pivoting on PID 16850 may expose what process was being examined during the privileged session."
+        },
+        {
+          "node_uuid": "0100D00F-E379-1800-0000-000091CF3724",
+          "graph_name": "graph_10",
+          "label": "/etc/passwd",
+          "reason": "Opened during the sudo/sysctl activity window; could be benign NSS lookup, but in attacker sessions it can also accompany account discovery or preparation for user/privilege modifications—worth correlating with any account/persistence changes."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_10",
+        "node_uuid": "0100D00F-1D12-1E00-0000-00009F8F0C12",
+        "node_type": "file",
+        "label": "/var/log/xdev",
+        "confidence": null,
+        "source": "leader",
+        "event": "A process running as /home/admin/profile (later deleted) opened and wrote to /var/log/xdev, suggesting creation or modification of a suspicious ‘log-like’ file for stealth/persistence or staging.",
+        "reason": "Defense Evasion (log tampering / masquerading as a log file)",
+        "related_ioc_uuid": "26200C31-0000-0000-0000-000000000020",
+        "related_ioc_label": "/home/admin/profile (deleted)"
+      },
+      "story": {
+        "reason": "Installation (write to a log-path file likely used as attacker state/persistence marker while masquerading as a benign log artifact)",
+        "event": "Deleted executable /home/admin/profile opened and wrote data into /var/log/xdev, creating/modifying a stealthy log-like file likely used for attacker state, configuration, or staging as part of installation.",
+        "story": "The file IOC /var/log/xdev is directly implicated in malicious installation activity because it was opened and written by a process executing as /home/admin/profile, which was later deleted. Writing into /var/log is a common stealth tactic: defenders and tooling expect frequent writes there, so malicious state can be hidden in plain sight while blending into normal system noise.\n\nThis pattern suggests /var/log/xdev is not a legitimate system log but an attacker-controlled artifact used during installation—potentially to store configuration (C2 endpoints, keys), execution state (timestamps, host identifiers), or payload staging (compressed/encrypted blob). The fact that the writer binary was deleted strengthens the interpretation that the attacker attempted to remove the primary installer while leaving behind a durable on-disk component in a trusted directory path. In the kill chain, this aligns with Installation because the action establishes or updates an on-host resource that can support continued execution (state/persistence coordination), even if the initial dropper disappears.",
+        "related_ioc_uuid": "26200C31-0000-0000-0000-000000000020",
+        "related_ioc_label": "/home/admin/profile (deleted)",
+        "new_clues": [
+          {
+            "node_uuid": "0100D00F-1D12-1E00-0000-00009F8F0C12",
+            "graph_name": "graph_10",
+            "label": "File metadata/content for /var/log/xdev (owner/group, permissions, size, timestamps, magic bytes/entropy)",
+            "reason": "To validate installation use: attacker state files often have unusual permissions/ownership for /var/log, anomalous timestamps, high entropy (encrypted blob), or non-log headers indicating it is not a real log."
+          },
+          {
+            "node_uuid": "26200C31-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "Process execution lineage and command-line for /home/admin/profile (deleted)",
+            "reason": "To confirm installation behavior: identify whether the writer is an installer/dropper, whether it references /var/log/xdev explicitly, and what other files/paths it touches to establish persistence."
+          },
+          {
+            "node_uuid": "0100D00F-1D12-1E00-0000-00009F8F0C12",
+            "graph_name": "graph_10",
+            "label": "Any subsequent subjects reading /var/log/xdev (EVENT_READ / EVENT_OPEN without write)",
+            "reason": "If other processes later read xdev, it indicates xdev is a state/config file consumed for re-execution—strong evidence of persistence/installation rather than incidental logging."
+          },
+          {
+            "node_uuid": "0100D00F-1D12-1E00-0000-00009F8F0C12",
+            "graph_name": "graph_10",
+            "label": "Any links from /var/log/xdev to startup mechanisms (cron/systemd/rc.local/profile scripts) via file references",
+            "reason": "Leader guidance: if xdev is referenced by cron jobs, systemd services, or shell init scripts, it strongly indicates persistence where a launcher reads/writes xdev as a marker or config."
+          }
+        ],
+        "confidence": 0.71
+      },
+      "new_clues": [
+        {
+          "node_uuid": "0100D00F-1D12-1E00-0000-00009F8F0C12",
+          "graph_name": "graph_10",
+          "label": "File metadata/content for /var/log/xdev (owner/group, permissions, size, timestamps, magic bytes/entropy)",
+          "reason": "To validate installation use: attacker state files often have unusual permissions/ownership for /var/log, anomalous timestamps, high entropy (encrypted blob), or non-log headers indicating it is not a real log."
+        },
+        {
+          "node_uuid": "26200C31-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "Process execution lineage and command-line for /home/admin/profile (deleted)",
+          "reason": "To confirm installation behavior: identify whether the writer is an installer/dropper, whether it references /var/log/xdev explicitly, and what other files/paths it touches to establish persistence."
+        },
+        {
+          "node_uuid": "0100D00F-1D12-1E00-0000-00009F8F0C12",
+          "graph_name": "graph_10",
+          "label": "Any subsequent subjects reading /var/log/xdev (EVENT_READ / EVENT_OPEN without write)",
+          "reason": "If other processes later read xdev, it indicates xdev is a state/config file consumed for re-execution—strong evidence of persistence/installation rather than incidental logging."
+        },
+        {
+          "node_uuid": "0100D00F-1D12-1E00-0000-00009F8F0C12",
+          "graph_name": "graph_10",
+          "label": "Any links from /var/log/xdev to startup mechanisms (cron/systemd/rc.local/profile scripts) via file references",
+          "reason": "Leader guidance: if xdev is referenced by cron jobs, systemd services, or shell init scripts, it strongly indicates persistence where a launcher reads/writes xdev as a marker or config."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_10",
+        "node_uuid": "7D18A12C-0000-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/home/admin/clean (deleted)",
+        "confidence": null,
+        "source": "leader",
+        "event": "Process /home/admin/clean (later deleted) opened /root/Documents and sent data to 161.116.88.72:80 from 128.55.12.110:45226.",
+        "reason": "Command and Control / Exfiltration (The process \"/home/admin/clean\" initiated an outbound network send to an external IP over HTTP, consistent with C2 beaconing or data exfil; the binary being deleted further suggests cleanup/anti-forensics around the activity.)",
+        "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+        "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+      },
+      "story": {
+        "reason": "Actions on Objectives",
+        "event": "/home/admin/clean (later deleted) opened /root/Documents and transmitted data over HTTP to 161.116.88.72:80 (from 128.55.12.110:45226), consistent with document collection and exfiltration.",
+        "story": "The subject process \"/home/admin/clean\" (notably later deleted, suggesting anti-forensics) performed two key behaviors that align with end-stage attacker activity: it accessed sensitive local data and then sent network traffic to an external host.\n\nSpecifically, the process opened the directory \"/root/Documents\" (EVENT_OPEN). Immediately/within the same activity window, it performed an outbound send (EVENT_SENDTO) via the netflow 128.55.12.110:45226 -> 161.116.88.72:80. The combination of privileged-path document access (under /root) followed by external HTTP egress is strongly indicative of staging/collection and exfiltration. Because the binary was deleted afterwards, this also supports intent to conceal tooling used for data theft.\n\nPer leader guidance, to validate what was accessed and exfiltrated, the next step is to enumerate the concrete file open/read events under /root/Documents (filenames, byte counts, read offsets) and correlate them to the outbound byte totals and timing in the referenced netflow. If the sum of bytes read from files in /root/Documents approximates bytes sent to 161.116.88.72:80, that would strongly validate successful exfiltration as the primary objective action for this IOC.",
+        "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+        "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80",
+        "new_clues": [
+          {
+            "node_uuid": "0100D00F-E31A-2E00-0000-0000926A5538",
+            "graph_name": "graph_10",
+            "label": "/root/Documents",
+            "reason": "Enumerate child file OPEN/READ events beneath this directory (filenames and bytes read) to determine exactly what content /home/admin/clean accessed prior to the outbound send."
+          },
+          {
+            "node_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+            "graph_name": "graph_10",
+            "label": "128.55.12.110:45226->161.116.88.72:80",
+            "reason": "Correlate netflow byte counts, duration, and packet timing with file read sizes from /root/Documents to validate that the outbound HTTP traffic carried exfiltrated document data (not just beaconing)."
+          },
+          {
+            "node_uuid": "6818A92B-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/home/admin/clean",
+            "reason": "Compare the deleted instance (/home/admin/clean (deleted)) with this subject node for additional adjacent events (EXECVE, OPEN of specific files, WRITE to temp archives) that may show staging (e.g., tar/zip creation) before exfiltration."
+          }
+        ],
+        "confidence": 0.8
+      },
+      "new_clues": [
+        {
+          "node_uuid": "0100D00F-E31A-2E00-0000-0000926A5538",
+          "graph_name": "graph_10",
+          "label": "/root/Documents",
+          "reason": "Enumerate child file OPEN/READ events beneath this directory (filenames and bytes read) to determine exactly what content /home/admin/clean accessed prior to the outbound send."
+        },
+        {
+          "node_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+          "graph_name": "graph_10",
+          "label": "128.55.12.110:45226->161.116.88.72:80",
+          "reason": "Correlate netflow byte counts, duration, and packet timing with file read sizes from /root/Documents to validate that the outbound HTTP traffic carried exfiltrated document data (not just beaconing)."
+        },
+        {
+          "node_uuid": "6818A92B-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/home/admin/clean",
+          "reason": "Compare the deleted instance (/home/admin/clean (deleted)) with this subject node for additional adjacent events (EXECVE, OPEN of specific files, WRITE to temp archives) that may show staging (e.g., tar/zip creation) before exfiltration."
+        }
+      ]
+    }
+  ],
+  "follow_up_clues": [
+    {
+      "alert": {
+        "graph_name": "graph_10",
+        "node_uuid": "03000000-4820-0000-0000-000000000000",
+        "node_type": "file",
+        "label": "/proc/sys/vm/dirty_ratio",
+        "predicted_class": "file::/proc/sys/vm/dirty_ratio",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "graph_10 shows additional /bin/bash EVENT_OPEN and EVENT_READ edges to /proc/sys/vm/dirty_ratio, whereas the benign reference (graph_9) only shows sudo open/write. This is consistent with an interactive shell reading the current value before/after a sudo write."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Target node /proc/sys/vm/dirty_ratio has EVENT_OPEN->/usr/bin/sudo and (per suspicious-behavior summary) sudo performs EVENT_WRITE, matching the benign reference pattern (graph_9: sudo open/write).",
+          "Presence of /bin/bash EVENT_OPEN and EVENT_READ indicates inspection of the tunable via shell, which commonly accompanies legitimate sysctl/proc tuning.",
+          "No edges indicate persistence mechanisms, unusual executables, or bulk modification behavior—only bash and sudo are involved."
+        ],
+        "red_flags": [
+          "Writing /proc/sys/vm/dirty_ratio can be used for performance manipulation, but in this node’s observed neighborhood there is no corroborating attacker activity (no unusual subjects, no persistence-related file touches, no lateral movement indicators)."
+        ],
+        "confidence": 0.66,
+        "notes": "This looks like routine VM dirty_ratio tuning/inspection via shell + sudo. If other nearby /proc/sys/vm/* nodes were modified in a cluster or values were rapidly toggled, that could raise suspicion, but that behavior is not evidenced on this node’s edges alone."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_10",
+        "node_uuid": "0B000000-0500-0000-0000-000000000000",
+        "node_type": "file",
+        "label": "/dev/pts/2",
+        "predicted_class": "file::/dev/pts/2",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "graph_10 shows /dev/pts/2 being opened/read/written by interactive-session processes (subject::/usr/sbin/sshd, subject::/bin/bash, subject::/usr/bin/gnome-terminal, plus subject::/usr/bin/sudo and subject::/bin/dash writes), whereas the benign reference graph_5 shows subject::/sbin/init opening and writing /dev/pts/2.",
+            "The difference is attributable to environment/session context (interactive SSH + terminal emulator) rather than inherently suspicious TTY misuse."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "/dev/pts/2 has expected PTY interactions: EVENT_OPEN and EVENT_READ from subject::/usr/sbin/sshd (*63) and subject::/bin/bash, consistent with an SSH session attached to a pseudo-terminal.",
+          "Terminal emulator involvement (EVENT_OPEN/READ with subject::/usr/bin/gnome-terminal) is consistent with local interactive activity using a PTY.",
+          "Writes originating from shells and privilege escalation tooling are normal for a PTY: {subject::/bin/bash *49, subject::/bin/dash *6, subject::/usr/bin/sudo *4} -> EVENT_WRITE to /dev/pts/2 reflects output to the controlling terminal."
+        ],
+        "red_flags": [
+          "None specific to /dev/pts/* access itself. PTY read/write/open by sshd/bash/sudo is common and not an attack indicator without additional context (e.g., unexpected binary writing to TTY, credential prompts harvesting, or correlated malicious commands)."
+        ],
+        "confidence": 0.72,
+        "notes": "This node is a TTY endpoint; its interactions mainly indicate an interactive session (SSH and/or local terminal). To assess maliciousness you’d need to pivot to what commands were executed (e.g., sudo/sysctl argv) rather than treat /dev/pts/2 activity alone as anomalous."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_10",
+        "node_uuid": "D141214E-0000-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/bin/bash",
+        "predicted_class": "subject::/bin/bash",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "unavailable",
+          "behavioral_differences": [
+            "FAISS most-similar node could not be retrieved (search unavailable), so no embedding-based neighbor comparison was possible."
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "graph_10 /bin/bash shows EVENT_CLONE -> subject::/usr/bin/sudo and file::/usr/bin/sudo -> EVENT_EXECUTE, whereas the reference /bin/bash shows execution of /bin/ls and multiple bash clones; sudo usage is a normal interactive-shell action even if not present in the single reference sample.",
+            "graph_10 /bin/bash has additional authentication/privilege-related file opens/reads (e.g., /etc/sudoers, /etc/pam.d/*, /lib/*/security/pam_*.so), which are consistent with launching sudo from a shell.",
+            "graph_10 includes netlink traffic (EVENT_SENDTO/RECVMSG to NETLINK) not shown in the reference; netlink usage can be normal for session/process/accounting updates around login/utmp and networking state."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Interactive shell spawning privilege escalation tool: EVENT_CLONE -> subject::/usr/bin/sudo and file::/usr/bin/sudo -> EVENT_EXECUTE (typical administrative workflow).",
+          "Access patterns align with sudo/PAM configuration reads rather than persistence: EVENT_OPEN/EVENT_READ of /etc/sudoers, /etc/sudoers.d/*, /etc/pam.d/sudo, /etc/pam.d/common-*, and pam modules (pam_env.so, pam_unix.so, pam_deny.so, pam_permit.so, pam_cap.so).",
+          "Name service and environment resolution typical of login shells/privileged commands: reads of /etc/nsswitch.conf, /etc/passwd, /etc/group, /etc/hosts, resolv.conf, locale files, ld.so.cache.",
+          "Presence of subject::/usr/sbin/sshd -> EVENT_CLONE into this /bin/bash is consistent with an SSH interactive session."
+        ],
+        "red_flags": [
+          "No direct indicators of malicious follow-on from this bash node: no execution of unusual binaries, no writes to sensitive persistence locations, no outbound IP connections (only LOCAL and NETLINK observed)."
+        ],
+        "confidence": 0.74,
+        "notes": "This /bin/bash appears to be an SSH-launched interactive shell that invoked sudo; the observed file and netlink activity is consistent with normal sudo/PAM and system resolution behavior. If investigating suspected compromise, pivot to the child subject::/usr/bin/sudo and any subsequent execs/writes from that elevated context."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_10",
+        "node_uuid": "03000000-B8B1-0100-0000-000000000000",
+        "node_type": "file",
+        "label": "/proc/16850/fd",
+        "predicted_class": "file::/proc/16850/fd",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [
+            "FAISS search unavailable, so no nearest-neighbor behavioral comparison could be performed."
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 2,
+          "matches_found": 1,
+          "differences": [
+            "Target node: /proc/16850/fd has EVENT_OPEN -> subject::/usr/bin/sudo (privileged session context).",
+            "Benign reference (graph_3): /proc/16850/fd has EVENT_OPEN -> subject::/usr/sbin/console-kit-daemon (system daemon context).",
+            "Difference is the opener process (sudo vs console-kit-daemon); both are plausible legitimate openers of /proc/<pid>/fd depending on the session/activity."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Observed behavior is limited to a single edge: /proc/16850/fd --EVENT_OPEN--> /usr/bin/sudo.",
+          "A benign label-matched peer shows the same file path being opened in benign telemetry: /proc/16850/fd --EVENT_OPEN--> /usr/sbin/console-kit-daemon (graph_3).",
+          "No additional suspicious operations are present for this node (e.g., writes, unlink, exec chains, repeated scanning across many /proc/*/fd entries)."
+        ],
+        "red_flags": [
+          "None from this node alone; opening /proc/<pid>/fd can be used for process inspection, but this alert contains only a single open with no corroborating malicious follow-on activity."
+        ],
+        "confidence": 0.62,
+        "notes": "Treat as a low-signal clue: /usr/bin/sudo opening /proc/<pid>/fd can occur during legitimate troubleshooting or tooling run under sudo. Escalate only if pivoting on PID 16850 or the sudo session shows broader /proc enumeration, credential access, or suspicious child processes/commands."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_10",
+        "node_uuid": "0100D00F-E379-1800-0000-000091CF3724",
+        "node_type": "file",
+        "label": "/etc/passwd",
+        "predicted_class": "file::/etc/passwd",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "unavailable",
+          "behavioral_differences": [
+            "FAISS search unavailable, so no embedding-based nearest-neighbor behavioral delta could be computed."
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "graph_10 shows EVENT_OPEN/EVENT_READ primarily by common interactive/system processes (sshd, sudo, bash, cron, fluxbox, firefox, thunderbird, pulseaudio), which aligns with the benign reference graph_3.",
+            "graph_10 has fewer total distinct openers than graph_3 (missing several benign utilities like getent/groups/find/logrotate), which is a volume/scope difference rather than an anomalous pattern.",
+            "Presence of reads by /home/admin/clean (deleted) and /home/admin/profile (deleted) is not, by itself, indicative of passwd modification—only open/read activity is shown, with no write/rename-like behavior provided."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Only EVENT_OPEN and EVENT_READ edges are observed for /etc/passwd (no write/modify events shown).",
+          "High-frequency access by typical daemons/UI apps matches benign baseline: graph_10 includes EVENT_OPEN by /usr/sbin/sshd (128), /usr/bin/fluxbox (146), /home/admin/Downloads/firefox/firefox (975), /usr/lib/pulseaudio/pulse/gconf-helper (129), /usr/bin/pulseaudio (129), /usr/sbin/cron (11), /usr/lib/thunderbird/thunderbird (59); reference graph_3 shows the same general set with higher counts (e.g., sshd 337, fluxbox 535, firefox 3105, pulseaudio helpers 484+).",
+          "Privilege/interactive context also matches benign baseline: EVENT_OPEN by /usr/bin/sudo (5) and /bin/bash (33) is consistent with the reference (/usr/bin/sudo 9, /bin/bash 39)."
+        ],
+        "red_flags": [
+          "None directly supported by the provided edges: no indication of /etc/passwd being written, replaced, or followed by account/persistence file edits (e.g., /etc/shadow, /etc/sudoers) in this node’s behavior."
+        ],
+        "confidence": 0.74,
+        "notes": "Reading /etc/passwd is extremely common (NSS/account lookup) across many benign processes; absent any write/replace events or correlated persistence/account-change artifacts, this node is best assessed as benign in isolation."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_10",
+        "node_uuid": "0100D00F-E31A-2E00-0000-0000926A5538",
+        "node_type": "file",
+        "label": "/root/Documents",
+        "predicted_class": "file::/root/Documents",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "unavailable",
+          "behavioral_differences": [
+            "FAISS most-similar benign node could not be retrieved (missing dependencies/embeddings), so no similarity-based behavioral baseline is available."
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 0,
+          "differences": [
+            "No label-matched benign reference nodes for `/root/Documents` were available, so we cannot confirm this access pattern is common/expected in benign graphs."
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "The directory node `/root/Documents` has an outgoing `EVENT_OPEN` edge to the subject `/home/admin/clean (deleted)`.",
+          "The accessing subject is marked deleted (`/home/admin/clean (deleted)`), which commonly indicates an ephemeral/removed executable consistent with attacker tradecraft to reduce on-disk artifacts.",
+          "Access is to a root-owned location (`/root/...`), which is atypical for ordinary userland tools and suggests elevated-context data access."
+        ],
+        "red_flags": [
+          "Ephemeral/deleted executable accessing sensitive root directory (`/root/Documents`).",
+          "Directory open consistent with enumeration/staging behavior prior to possible exfiltration (as suggested by investigator context), though outbound-send edges are not shown on this node."
+        ],
+        "confidence": 0.64,
+        "notes": "This node’s only observed behavior is a single `EVENT_OPEN`. The anomaly determination is driven by the combination of (1) access to `/root/Documents` and (2) the accessing process being deleted/ephemeral. If follow-on `READ` edges, child file opens, or network send edges exist for the same subject, confidence would increase; if the subject is a known admin maintenance tool and runs under root legitimately, confidence would decrease."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_10",
+        "node_uuid": "0100D00F-E31A-2E00-0000-0000926A5538",
+        "node_type": "file",
+        "label": "/root/Documents",
+        "confidence": 0.64,
+        "source": "analyst::clue",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    }
+  ]
+}

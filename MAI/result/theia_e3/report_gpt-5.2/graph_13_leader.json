@@ -1,0 +1,1552 @@
+{
+  "graph_name": "graph_13",
+  "assessment": {
+    "attack_story": "Activity in graph_13 centers on post-compromise host administration and persistence. Multiple interactive shells (/bin/bash via related_ioc_* fields) invoked /usr/bin/sudo to run /sbin/sysctl and directly write to /proc/sys/vm/dirty_ratio, indicating the operator obtained or used elevated privileges to change kernel VM behavior (potentially to improve performance for intensive activity or to evade/alter forensic characteristics). Separately, /sbin/init repeatedly cloned /usr/sbin/sshd dozens of times, consistent with ensuring SSH daemon availability via supervised respawns/restarts—behavior that can support persistence/ongoing remote access. However, the dataset does not show how the actor initially arrived (delivery/exploitation), nor does it show any explicit command-and-control channel beyond the implied SSH access.",
+    "phase_assignments": [
+      {
+        "node_uuid": "C837B3BA-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "/sbin/init repeatedly cloned /usr/sbin/sshd (related_ioc_uuid EE42EFD7-0300-0000-0000-000000000020), suggesting persistence/availability of SSH service through sustained respawn behavior to preserve remote access."
+      },
+      {
+        "node_uuid": "BD125E13-0400-0000-0000-000000000020",
+        "phase": "Exploitation",
+        "evidence": "/usr/bin/sudo executed /sbin/sysctl and wrote to /proc/sys/vm/dirty_ratio under elevated privileges; while not an exploit by itself, it evidences post-compromise privileged execution consistent with successful privilege use/escalation from an interactive /bin/bash context (related_ioc_label /bin/bash)."
+      },
+      {
+        "node_uuid": "670B4F0D-0400-0000-0000-000000000020",
+        "phase": "Exploitation",
+        "evidence": "sudo ran /sbin/sysctl and directly modified /proc/sys/vm/dirty_ratio; repeated privileged kernel-tuning from a bash context (related_ioc_label /bin/bash) indicates the attacker achieved/administered privileged execution on the host."
+      },
+      {
+        "node_uuid": "2D492FDA-0300-0000-0000-000000000020",
+        "phase": "Exploitation",
+        "evidence": "/usr/bin/sudo used to run /sbin/sysctl and write to /proc/sys/vm/dirty_ratio; direct /proc writes under sudo support a narrative of post-compromise privileged control (related_ioc_label /bin/bash)."
+      },
+      {
+        "node_uuid": "6A21ED22-0400-0000-0000-000000000020",
+        "phase": "Exploitation",
+        "evidence": "/usr/bin/sudo cloned from an interactive bash session executed /sbin/sysctl (related_ioc_uuid 0100D00F-AA00-1C00-0000-0000488A1C0C) and modified /proc/sys/vm/dirty_ratio, showing privileged configuration manipulation after access was obtained."
+      }
+    ],
+    "missing_phases": [
+      {
+        "phase": "Reconnaissance",
+        "hypothesis": "No scanning/enumeration commands, discovery tooling, or network recon telemetry is present in this graph; recon may have occurred externally or in logs not captured here."
+      },
+      {
+        "phase": "Weaponization",
+        "hypothesis": "No evidence of malware building/packaging, script creation, or payload preparation is shown; activity appears to start after access was already established."
+      },
+      {
+        "phase": "Delivery",
+        "hypothesis": "No ingress vector is visible (no phish, exploit delivery, file transfer, or initial SSH login artifacts included); delivery likely occurred outside the captured event set."
+      },
+      {
+        "phase": "Command & Control",
+        "hypothesis": "SSHD persistence implies remote management, but there are no explicit outbound C2 indicators (beaconing, unusual remote endpoints, tunnels) in the IOC list; network telemetry may be missing."
+      },
+      {
+        "phase": "Actions on Objectives",
+        "hypothesis": "No clear objective actions (data access/exfiltration, credential dumping, lateral movement, destructive actions) are evidenced; only host tuning and service persistence are shown."
+      }
+    ],
+    "follow_up_requests": [
+      {
+        "phase": "Installation",
+        "node_uuid": "C837B3BA-0200-0000-0000-000000000020",
+        "reason": "Confirm whether /sbin/init’s repeated sshd clones correlate to legitimate service supervision (systemd/upstart respawn) or to tampering: check unit/service config changes, sshd binary integrity, and whether restarts align with config edits or crash loops. Also pivot to related sshd node (EE42EFD7-0300-0000-0000-000000000020) for network session context and auth logs."
+      },
+      {
+        "phase": "Command & Control",
+        "node_uuid": "C837B3BA-0200-0000-0000-000000000020",
+        "reason": "Validate if SSH is being used as the primary C2/remote admin channel: identify inbound source IPs, successful authentications, key additions, and any port-forwarding/tunneling associated with the sshd spawns (pivot via related /usr/sbin/sshd)."
+      },
+      {
+        "phase": "Exploitation",
+        "node_uuid": "6A21ED22-0400-0000-0000-000000000020",
+        "reason": "Determine who/what initiated sudo from the interactive session: recover the full command line, TTY, user, and preceding bash history to establish whether privilege escalation occurred (new sudoers entry, stolen creds) versus authorized admin activity. Pivot to related sysctl node (0100D00F-AA00-1C00-0000-0000488A1C0C) for exact parameters changed and timing."
+      },
+      {
+        "phase": "Actions on Objectives",
+        "node_uuid": "BD125E13-0400-0000-0000-000000000020",
+        "reason": "From this sudo/sysctl event, pivot to adjacent process/file/network events to see what the kernel tuning enabled (e.g., high I/O operations, compression/encryption, large transfers). Confirm whether any subsequent collection/exfiltration or lateral movement occurred after the tuning."
+      },
+      {
+        "phase": "Delivery",
+        "node_uuid": "670B4F0D-0400-0000-0000-000000000020",
+        "reason": "Backtrack from the bash->sudo chain to locate the first interactive access point (SSH login, cron, service exploit): identify the parent process tree and earliest session creation tied to this bash context (related_ioc_label /bin/bash)."
+      }
+    ],
+    "false_iocs": []
+  },
+  "final_iocs": [
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "BD125E13-0400-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/usr/bin/sudo",
+      "confidence": null,
+      "source": "leader",
+      "event": "/usr/bin/sudo executed /sbin/sysctl to change kernel writeback behavior by writing to /proc/sys/vm/dirty_ratio, likely to optimize/accelerate high-volume disk writes for subsequent malicious activity.",
+      "reason": "Actions on Objectives",
+      "related_ioc_uuid": "BC125E13-0400-0000-0000-000000000020",
+      "related_ioc_label": "/bin/bash"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "2D492FDA-0300-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/usr/bin/sudo",
+      "confidence": null,
+      "source": "leader",
+      "event": "/usr/bin/sudo was used to run /sbin/sysctl and write to /proc/sys/vm/dirty_ratio (kernel tuning), indicating privileged system configuration change.",
+      "reason": "Privilege Escalation / Defense Evasion (sudo used to execute sysctl and modify kernel vm setting)",
+      "related_ioc_uuid": "2C492FDA-0300-0000-0000-000000000020",
+      "related_ioc_label": "/bin/bash"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "6A21ED22-0400-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/usr/bin/sudo",
+      "confidence": null,
+      "source": "leader",
+      "event": "/usr/bin/sudo was spawned from an interactive /bin/bash (TTY /dev/pts/2) and used to execute /sbin/sysctl, performing privileged writes to /proc/sys/vm/dirty_ratio to change a kernel VM tunable.",
+      "reason": "Exploitation",
+      "related_ioc_uuid": "0100D00F-AA00-1C00-0000-0000488A1C0C",
+      "related_ioc_label": "/sbin/sysctl"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "670B4F0D-0400-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/usr/bin/sudo",
+      "confidence": null,
+      "source": "leader",
+      "event": "/usr/bin/sudo (spawned by /bin/bash) executed /sbin/sysctl and wrote to /proc/sys/vm/dirty_ratio via an interactive TTY (/dev/pts/2), changing a kernel VM parameter under elevated privileges.",
+      "reason": "Delivery — sudo invoked from an interactive shell (TTY-backed /dev/pts/2) to run sysctl and directly modify a /proc kernel tunable; this indicates the attacker is already “on host” and is using privileged tooling from an initial access session (the delivery vector to backtrack is the interactive bash session that spawned sudo).",
+      "related_ioc_uuid": "660B4F0D-0400-0000-0000-000000000020",
+      "related_ioc_label": "/bin/bash"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "C837B3BA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/sbin/init",
+      "confidence": null,
+      "source": "leader",
+      "event": "/sbin/init repeatedly cloned /usr/sbin/sshd (dozens of spawns), maintaining an always-on SSH access path consistent with SSH-based C2/remote operator control.",
+      "reason": "Command & Control — repeated init-spawned sshd processes strongly suggests the host is being kept continuously reachable via SSH for interactive remote administration, a common C2 channel in intrusions (especially when combined with repeated respawns that can indicate forced restarts after config/key changes or attempts to keep a backdoored/modified sshd available).",
+      "related_ioc_uuid": "EE42EFD7-0300-0000-0000-000000000020",
+      "related_ioc_label": "/usr/sbin/sshd"
+    }
+  ],
+  "follow_up_investigations": [
+    {
+      "ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "C837B3BA-0200-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/sbin/init",
+        "confidence": null,
+        "source": "leader",
+        "event": "/sbin/init cloned /usr/sbin/sshd repeatedly (dozens of sshd process spawns), indicating sustained SSH service (re)creation to preserve remote access.",
+        "reason": "Installation/Persistence — /sbin/init repeatedly spawning (EVENT_CLONE) /usr/sbin/sshd suggests service supervision used to maintain continuous remote access; abnormal in volume and consistent with persistence via SSH daemon restarts or forced respawns.",
+        "related_ioc_uuid": "EE42EFD7-0300-0000-0000-000000000020",
+        "related_ioc_label": "/usr/sbin/sshd"
+      },
+      "story": {
+        "reason": "Installation/Persistence — PID 1 (/sbin/init) repeatedly cloning /usr/sbin/sshd at high volume strongly suggests a respawn/supervision loop maintaining availability of SSH for continued access. While init-driven spawning can be legitimate, the *dozens* of rapid clones is consistent with tampering (forced restarts, crash-loop induced by modified config/binary, or an attacker-created respawn rule) to preserve remote access.",
+        "event": "/sbin/init repeatedly spawned (EVENT_CLONE) /usr/sbin/sshd dozens of times, indicating continuous SSH daemon re-creation to maintain persistent remote access.",
+        "story": "This IOC is the system’s init process (/sbin/init), which normally acts as the parent/supervisor for core services. In graph_13 it performs an unusually high number of EVENT_CLONE operations creating /usr/sbin/sshd processes (80+ clones observed temporally; ~100 neighbors overall). That density indicates sshd is being repeatedly re-instantiated rather than running stably.\n\nIn a benign scenario, init (systemd/upstart/sysvinit) may restart sshd after configuration changes, package upgrades, or transient failures. However, the sustained and repetitive nature here is more consistent with an attacker’s persistence objective: keep SSH continually available even if defenders/controls kill the daemon, or keep a modified/unstable sshd running via aggressive respawn rules. Another common pattern is an sshd crash-loop after malicious edits (sshd_config, PAM/sshd hooks, LD_PRELOAD, or replaced sshd binary), with init continuously respawning it; this still benefits the attacker because it signals active manipulation of the remote-access service.\n\nTherefore, the concrete malicious behavior to validate is not “init spawning sshd” (expected), but the *abnormal volume/frequency* implying a persistence mechanism (service supervision abuse or tampering) centered on SSH. The next step is to correlate these respawns with: (1) unit/service configuration changes that enforce Restart=always/respawn, (2) sshd binary integrity anomalies, and (3) sshd network/auth activity that would show whether the repeated spawns correspond to inbound sessions or brute-force/remote control.",
+        "related_ioc_uuid": "EE42EFD7-0300-0000-0000-000000000020",
+        "related_ioc_label": "/usr/sbin/sshd",
+        "new_clues": [
+          {
+            "node_uuid": "EE42EFD7-0300-0000-0000-000000000020",
+            "graph_name": "graph_13",
+            "label": "/usr/sbin/sshd",
+            "reason": "Primary child repeatedly cloned by /sbin/init; pivot here to validate whether the sshd instances opened listening sockets, accepted remote connections, spawned shells, or showed anomalous arguments/environment indicative of tampering/persistence."
+          },
+          {
+            "node_uuid": "D943F2D7-0300-0000-0000-000000000020",
+            "graph_name": "graph_13",
+            "label": "/usr/sbin/sshd",
+            "reason": "One of the many distinct sshd subject nodes produced by init cloning; comparing behavior across these instances (network binds, child processes, exit patterns) can distinguish legitimate restarts from a crash-loop or forced respawn persistence."
+          },
+          {
+            "node_uuid": "1045DFD9-0300-0000-0000-000000000020",
+            "graph_name": "graph_13",
+            "label": "/usr/sbin/sshd",
+            "reason": "Additional sshd instance spawned by init; look for divergence such as unusual command-line flags (-o options), different parent/child chains, or immediate termination that would indicate malicious config/binary instability driving repeated respawns."
+          }
+        ],
+        "confidence": 0.73
+      },
+      "new_clues": [
+        {
+          "node_uuid": "EE42EFD7-0300-0000-0000-000000000020",
+          "graph_name": "graph_13",
+          "label": "/usr/sbin/sshd",
+          "reason": "Primary child repeatedly cloned by /sbin/init; pivot here to validate whether the sshd instances opened listening sockets, accepted remote connections, spawned shells, or showed anomalous arguments/environment indicative of tampering/persistence."
+        },
+        {
+          "node_uuid": "D943F2D7-0300-0000-0000-000000000020",
+          "graph_name": "graph_13",
+          "label": "/usr/sbin/sshd",
+          "reason": "One of the many distinct sshd subject nodes produced by init cloning; comparing behavior across these instances (network binds, child processes, exit patterns) can distinguish legitimate restarts from a crash-loop or forced respawn persistence."
+        },
+        {
+          "node_uuid": "1045DFD9-0300-0000-0000-000000000020",
+          "graph_name": "graph_13",
+          "label": "/usr/sbin/sshd",
+          "reason": "Additional sshd instance spawned by init; look for divergence such as unusual command-line flags (-o options), different parent/child chains, or immediate termination that would indicate malicious config/binary instability driving repeated respawns."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "C837B3BA-0200-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/sbin/init",
+        "confidence": null,
+        "source": "leader",
+        "event": "/sbin/init cloned /usr/sbin/sshd repeatedly (dozens of sshd process spawns), indicating sustained SSH service (re)creation to preserve remote access.",
+        "reason": "Installation/Persistence — /sbin/init repeatedly spawning (EVENT_CLONE) /usr/sbin/sshd suggests service supervision used to maintain continuous remote access; abnormal in volume and consistent with persistence via SSH daemon restarts or forced respawns.",
+        "related_ioc_uuid": "EE42EFD7-0300-0000-0000-000000000020",
+        "related_ioc_label": "/usr/sbin/sshd"
+      },
+      "story": {
+        "reason": "Command & Control — repeated init-spawned sshd processes strongly suggests the host is being kept continuously reachable via SSH for interactive remote administration, a common C2 channel in intrusions (especially when combined with repeated respawns that can indicate forced restarts after config/key changes or attempts to keep a backdoored/modified sshd available).",
+        "event": "/sbin/init repeatedly cloned /usr/sbin/sshd (dozens of spawns), maintaining an always-on SSH access path consistent with SSH-based C2/remote operator control.",
+        "story": "This IOC captures /sbin/init (PID 1) repeatedly creating sshd child processes via EVENT_CLONE at unusually high volume (≈80+). While init/systemd legitimately supervises services, the sustained burst of sshd spawns is abnormal enough to indicate the system is being kept persistently accessible over SSH as a primary remote control channel.\n\nIn an SSH-based C2 pattern, attackers either (a) ensure sshd remains running despite defensive disruption, (b) repeatedly restart sshd while modifying authentication material (authorized_keys, sshd_config, PAM), or (c) leverage sshd for tunneling/port-forwarding and need fresh sessions or listener behavior. The observed behavior aligns with maintaining a stable interactive foothold (C2) rather than a one-time service start.\n\nTo validate SSH as the active C2 path, the next step is to pivot into the spawned /usr/sbin/sshd subjects and look for: network accept/connect events (remote client IPs), authentication outcomes (successful logins vs brute force), evidence of key-based persistence (writes to authorized_keys), and signs of tunneling (local/remote port forwards often manifest as additional socket activity and child processes such as shells, scp/sftp, or command execution sessions).",
+        "related_ioc_uuid": "EE42EFD7-0300-0000-0000-000000000020",
+        "related_ioc_label": "/usr/sbin/sshd",
+        "new_clues": [
+          {
+            "node_uuid": "EE42EFD7-0300-0000-0000-000000000020",
+            "graph_name": "graph_13",
+            "label": "/usr/sbin/sshd",
+            "reason": "Primary pivot: inspect this sshd instance’s network edges (accept/connect), auth/session children, and any file writes (sshd_config, authorized_keys) to confirm SSH is functioning as the operator C2 channel."
+          },
+          {
+            "node_uuid": "D943F2D7-0300-0000-0000-000000000020",
+            "graph_name": "graph_13",
+            "label": "/usr/sbin/sshd",
+            "reason": "A separate sshd spawn from init; compare its neighbors to identify repeated inbound source IPs, repeated successful authentications, or distinct port-binding behavior indicating a backdoored/alternate sshd lifecycle."
+          },
+          {
+            "node_uuid": "B05B6BF0-0300-0000-0000-000000000020",
+            "graph_name": "graph_13",
+            "label": "/usr/sbin/sshd",
+            "reason": "Later-in-time sshd instance; check whether it correlates with config/key changes or new listening sockets. Temporal comparison across sshd spawns can reveal when the attacker achieved stable access."
+          },
+          {
+            "node_uuid": "127428F7-0300-0000-0000-000000000020",
+            "graph_name": "graph_13",
+            "label": "/usr/sbin/sshd",
+            "reason": "One of the most recent sshd clones; if SSH is used as C2, the freshest sshd processes often show active established sessions, recent network accepts, and child shells tied to operator activity."
+          }
+        ],
+        "confidence": 0.74
+      },
+      "new_clues": [
+        {
+          "node_uuid": "EE42EFD7-0300-0000-0000-000000000020",
+          "graph_name": "graph_13",
+          "label": "/usr/sbin/sshd",
+          "reason": "Primary pivot: inspect this sshd instance’s network edges (accept/connect), auth/session children, and any file writes (sshd_config, authorized_keys) to confirm SSH is functioning as the operator C2 channel."
+        },
+        {
+          "node_uuid": "D943F2D7-0300-0000-0000-000000000020",
+          "graph_name": "graph_13",
+          "label": "/usr/sbin/sshd",
+          "reason": "A separate sshd spawn from init; compare its neighbors to identify repeated inbound source IPs, repeated successful authentications, or distinct port-binding behavior indicating a backdoored/alternate sshd lifecycle."
+        },
+        {
+          "node_uuid": "B05B6BF0-0300-0000-0000-000000000020",
+          "graph_name": "graph_13",
+          "label": "/usr/sbin/sshd",
+          "reason": "Later-in-time sshd instance; check whether it correlates with config/key changes or new listening sockets. Temporal comparison across sshd spawns can reveal when the attacker achieved stable access."
+        },
+        {
+          "node_uuid": "127428F7-0300-0000-0000-000000000020",
+          "graph_name": "graph_13",
+          "label": "/usr/sbin/sshd",
+          "reason": "One of the most recent sshd clones; if SSH is used as C2, the freshest sshd processes often show active established sessions, recent network accepts, and child shells tied to operator activity."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "6A21ED22-0400-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/usr/bin/sudo",
+        "confidence": null,
+        "source": "leader",
+        "event": "/usr/bin/sudo cloned from an interactive bash session and executed /sbin/sysctl, modifying /proc/sys/vm/dirty_ratio (kernel VM tunable) via privileged writes.",
+        "reason": "Privilege Escalation",
+        "related_ioc_uuid": "0100D00F-AA00-1C00-0000-0000488A1C0C",
+        "related_ioc_label": "/sbin/sysctl"
+      },
+      "story": {
+        "reason": "Exploitation",
+        "event": "/usr/bin/sudo was spawned from an interactive /bin/bash (TTY /dev/pts/2) and used to execute /sbin/sysctl, performing privileged writes to /proc/sys/vm/dirty_ratio to change a kernel VM tunable.",
+        "story": "This IOC is the privileged execution boundary: an interactive shell (/bin/bash) cloned /usr/bin/sudo, after which sudo executed /sbin/sysctl. The sudo process opened typical system files used for identity/library resolution (/etc/passwd, /etc/ld.so.cache, libc, libproc) and interacted with a user terminal (/dev/pts/2), indicating this was an operator-driven command rather than an automated daemon.\n\nThe concrete maliciously-relevant action is the privileged modification of /proc/sys/vm/dirty_ratio via sysctl. Because /proc/sys/* writes require elevated privileges, the behavior demonstrates successful elevation/use of root privileges at this point. Changing dirty_ratio can affect writeback behavior and system performance/stability; while it can be legitimate tuning, in an intrusion chain it can also be used to alter host behavior (e.g., to influence I/O characteristics during staging/exfil or to degrade system responsiveness).\n\nFor kill-chain placement, this maps best to Exploitation because sudo represents the mechanism by which the attacker/operator crosses from a user context into privileged execution and immediately performs a protected kernel-parameter write. The key investigative gap is whether sudo was authorized (legitimate admin action) or achieved via compromised credentials / sudoers manipulation; that determination requires pivoting to the parent bash session context (command line, user/uid, TTY, and prior history) and to the sysctl invocation details (exact key/value and timing).",
+        "related_ioc_uuid": "0100D00F-AA00-1C00-0000-0000488A1C0C",
+        "related_ioc_label": "/sbin/sysctl",
+        "new_clues": [
+          {
+            "node_uuid": "6921ED22-0400-0000-0000-000000000020",
+            "graph_name": "graph_13",
+            "label": "/bin/bash",
+            "reason": "Immediate parent of sudo via EVENT_CLONE; pivot here to recover the initiating interactive session context (user, TTY, command line, and preceding command sequence) to assess whether privilege escalation was legitimate or attacker-driven."
+          },
+          {
+            "node_uuid": "0B000000-0500-0000-0000-000000000000",
+            "graph_name": "graph_13",
+            "label": "/dev/pts/2",
+            "reason": "sudo wrote to the terminal, indicating an interactive TTY session; pivot to correlate which login/user/process owned pts/2 at the time (and whether prompts/password entry occurred)."
+          },
+          {
+            "node_uuid": "03000000-4820-0000-0000-000000000000",
+            "graph_name": "graph_13",
+            "label": "/proc/sys/vm/dirty_ratio",
+            "reason": "Direct target of privileged write; pivot to identify the old/new value, frequency of changes, and whether other /proc/sys tunables were modified around the same time."
+          },
+          {
+            "node_uuid": "03000000-CE18-1500-0000-000000000000",
+            "graph_name": "graph_13",
+            "label": "/proc/8554/fd",
+            "reason": "sudo opened a specific process fd directory; pivot to resolve what PID 8554 is (likely the interactive shell or session leader) to attribute the command to a user/session and reconstruct execution lineage."
+          },
+          {
+            "node_uuid": "0100D00F-E379-1800-0000-000091CF3724",
+            "graph_name": "graph_13",
+            "label": "/etc/passwd",
+            "reason": "Opened during sudo execution for identity resolution; useful pivot to confirm which account invoked sudo and whether account context looks unusual (e.g., non-admin user performing kernel tuning)."
+          }
+        ],
+        "confidence": 0.74
+      },
+      "new_clues": [
+        {
+          "node_uuid": "6921ED22-0400-0000-0000-000000000020",
+          "graph_name": "graph_13",
+          "label": "/bin/bash",
+          "reason": "Immediate parent of sudo via EVENT_CLONE; pivot here to recover the initiating interactive session context (user, TTY, command line, and preceding command sequence) to assess whether privilege escalation was legitimate or attacker-driven."
+        },
+        {
+          "node_uuid": "0B000000-0500-0000-0000-000000000000",
+          "graph_name": "graph_13",
+          "label": "/dev/pts/2",
+          "reason": "sudo wrote to the terminal, indicating an interactive TTY session; pivot to correlate which login/user/process owned pts/2 at the time (and whether prompts/password entry occurred)."
+        },
+        {
+          "node_uuid": "03000000-4820-0000-0000-000000000000",
+          "graph_name": "graph_13",
+          "label": "/proc/sys/vm/dirty_ratio",
+          "reason": "Direct target of privileged write; pivot to identify the old/new value, frequency of changes, and whether other /proc/sys tunables were modified around the same time."
+        },
+        {
+          "node_uuid": "03000000-CE18-1500-0000-000000000000",
+          "graph_name": "graph_13",
+          "label": "/proc/8554/fd",
+          "reason": "sudo opened a specific process fd directory; pivot to resolve what PID 8554 is (likely the interactive shell or session leader) to attribute the command to a user/session and reconstruct execution lineage."
+        },
+        {
+          "node_uuid": "0100D00F-E379-1800-0000-000091CF3724",
+          "graph_name": "graph_13",
+          "label": "/etc/passwd",
+          "reason": "Opened during sudo execution for identity resolution; useful pivot to confirm which account invoked sudo and whether account context looks unusual (e.g., non-admin user performing kernel tuning)."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "BD125E13-0400-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/usr/bin/sudo",
+        "confidence": null,
+        "source": "leader",
+        "event": "/usr/bin/sudo executed /sbin/sysctl and wrote to /proc/sys/vm/dirty_ratio, indicating privileged system configuration change.",
+        "reason": "Privilege Escalation (sudo used to execute sysctl and modify kernel vm setting)",
+        "related_ioc_uuid": "BC125E13-0400-0000-0000-000000000020",
+        "related_ioc_label": "/bin/bash"
+      },
+      "story": {
+        "reason": "Actions on Objectives",
+        "event": "/usr/bin/sudo executed /sbin/sysctl to change kernel writeback behavior by writing to /proc/sys/vm/dirty_ratio, likely to optimize/accelerate high-volume disk writes for subsequent malicious activity.",
+        "story": "This IOC is the privileged execution of /usr/bin/sudo, which in turn executed /sbin/sysctl and wrote directly to /proc/sys/vm/dirty_ratio. Changing vm.dirty_ratio alters how much system memory can be filled with “dirty” (not-yet-written) pages before the kernel forces writeback. Attackers commonly tune this when they anticipate sustained heavy filesystem writes (e.g., staging large archives, compressing/encrypting data, or bulk copying) and want to reduce immediate I/O throttling and speed up operations.\n\nThe neighbor activity supports an interactive, operator-driven change rather than a benign boot-time config: sudo wrote to /dev/pts/2 (terminal output), and it opened /etc/passwd (identity/privilege context) prior to executing sysctl. It also read common runtime/system fingerprints like /proc/version and /sys/devices/system/cpu/online, which can be used to tailor performance-related parameters or to ensure the host is suitable for intensive processing.\n\nIn kill-chain terms, this is best placed in Actions on Objectives (per leader guidance) because the kernel tuning itself is typically not the end goal; it is an enabling step to make subsequent objective-focused actions (large-scale collection, encryption, staging, or exfil) faster and less disruptive. The most important next step is to pivot from this sudo/sysctl moment to find evidence of heavy file creation/modification (archives, encrypted blobs), bulk reads of sensitive directories, or immediate outbound network transfers that would explain why the attacker adjusted dirty_ratio.",
+        "related_ioc_uuid": "BC125E13-0400-0000-0000-000000000020",
+        "related_ioc_label": "/bin/bash",
+        "new_clues": [
+          {
+            "node_uuid": "0100D00F-AA00-1C00-0000-0000488A1C0C",
+            "graph_name": "graph_13",
+            "label": "/sbin/sysctl",
+            "reason": "Direct child binary executed via sudo; inspect adjacent exec lineage/args and any subsequent sysctl changes to other vm/* or fs/* knobs that would further indicate preparation for bulk staging/encryption."
+          },
+          {
+            "node_uuid": "03000000-4820-0000-0000-000000000000",
+            "graph_name": "graph_13",
+            "label": "/proc/sys/vm/dirty_ratio",
+            "reason": "Kernel parameter target; correlate timestamp with spikes in file writes/renames and look for additional writes to related /proc/sys/vm/* settings (dirty_background_ratio, dirty_expire_centisecs) that often accompany performance tuning before mass file operations."
+          },
+          {
+            "node_uuid": "0B000000-0500-0000-0000-000000000000",
+            "graph_name": "graph_13",
+            "label": "/dev/pts/2",
+            "reason": "Interactive TTY output indicates a hands-on session; pivot from this terminal to find commands typed/output that precede/follow the sysctl change (e.g., tar/gzip/openssl/gpg/rsync/scp/curl)."
+          },
+          {
+            "node_uuid": "03000000-04D7-1400-0000-000000000000",
+            "graph_name": "graph_13",
+            "label": "/proc/4797/fd",
+            "reason": "Process FD directory can reveal what files/sockets sudo/sysctl had open; pivoting here can expose staged archives, temp files, or network sockets tied to immediate objective actions."
+          },
+          {
+            "node_uuid": "03000000-BD00-00F0-0000-000000000000",
+            "graph_name": "graph_13",
+            "label": "/proc/version",
+            "reason": "System fingerprinting read near the tuning event; this often appears when an operator is preparing host-specific actions—use as an anchor to search for subsequent tooling execution (compress/encrypt/exfil) in the same time window."
+          },
+          {
+            "node_uuid": "0E000000-2900-0000-0000-000000000000",
+            "graph_name": "graph_13",
+            "label": "/sys/devices/system/cpu/online",
+            "reason": "CPU topology check suggests performance planning (multi-threaded compression/encryption); pivot for later execution of CPU-intensive tools or sudden bursts of file write activity."
+          },
+          {
+            "node_uuid": "0100D00F-E379-1800-0000-000091CF3724",
+            "graph_name": "graph_13",
+            "label": "/etc/passwd",
+            "reason": "Opened during the sudo activity; can indicate user enumeration/privilege context validation. Correlate with any account changes, added users, or further privilege actions after the sysctl modification."
+          }
+        ],
+        "confidence": 0.74
+      },
+      "new_clues": [
+        {
+          "node_uuid": "0100D00F-AA00-1C00-0000-0000488A1C0C",
+          "graph_name": "graph_13",
+          "label": "/sbin/sysctl",
+          "reason": "Direct child binary executed via sudo; inspect adjacent exec lineage/args and any subsequent sysctl changes to other vm/* or fs/* knobs that would further indicate preparation for bulk staging/encryption."
+        },
+        {
+          "node_uuid": "03000000-4820-0000-0000-000000000000",
+          "graph_name": "graph_13",
+          "label": "/proc/sys/vm/dirty_ratio",
+          "reason": "Kernel parameter target; correlate timestamp with spikes in file writes/renames and look for additional writes to related /proc/sys/vm/* settings (dirty_background_ratio, dirty_expire_centisecs) that often accompany performance tuning before mass file operations."
+        },
+        {
+          "node_uuid": "0B000000-0500-0000-0000-000000000000",
+          "graph_name": "graph_13",
+          "label": "/dev/pts/2",
+          "reason": "Interactive TTY output indicates a hands-on session; pivot from this terminal to find commands typed/output that precede/follow the sysctl change (e.g., tar/gzip/openssl/gpg/rsync/scp/curl)."
+        },
+        {
+          "node_uuid": "03000000-04D7-1400-0000-000000000000",
+          "graph_name": "graph_13",
+          "label": "/proc/4797/fd",
+          "reason": "Process FD directory can reveal what files/sockets sudo/sysctl had open; pivoting here can expose staged archives, temp files, or network sockets tied to immediate objective actions."
+        },
+        {
+          "node_uuid": "03000000-BD00-00F0-0000-000000000000",
+          "graph_name": "graph_13",
+          "label": "/proc/version",
+          "reason": "System fingerprinting read near the tuning event; this often appears when an operator is preparing host-specific actions—use as an anchor to search for subsequent tooling execution (compress/encrypt/exfil) in the same time window."
+        },
+        {
+          "node_uuid": "0E000000-2900-0000-0000-000000000000",
+          "graph_name": "graph_13",
+          "label": "/sys/devices/system/cpu/online",
+          "reason": "CPU topology check suggests performance planning (multi-threaded compression/encryption); pivot for later execution of CPU-intensive tools or sudden bursts of file write activity."
+        },
+        {
+          "node_uuid": "0100D00F-E379-1800-0000-000091CF3724",
+          "graph_name": "graph_13",
+          "label": "/etc/passwd",
+          "reason": "Opened during the sudo activity; can indicate user enumeration/privilege context validation. Correlate with any account changes, added users, or further privilege actions after the sysctl modification."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "670B4F0D-0400-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/usr/bin/sudo",
+        "confidence": null,
+        "source": "leader",
+        "event": "sudo executed /sbin/sysctl and wrote to /proc/sys/vm/dirty_ratio, modifying a kernel VM parameter under elevated privileges.",
+        "reason": "Privilege Escalation (Defense Evasion/Configuration Manipulation) — /usr/bin/sudo was used to run a privileged system utility (sysctl) and directly write to a kernel tunable in /proc, which is indicative of administrative action taken to alter host behavior.",
+        "related_ioc_uuid": "660B4F0D-0400-0000-0000-000000000020",
+        "related_ioc_label": "/bin/bash"
+      },
+      "story": {
+        "reason": "Delivery — sudo invoked from an interactive shell (TTY-backed /dev/pts/2) to run sysctl and directly modify a /proc kernel tunable; this indicates the attacker is already “on host” and is using privileged tooling from an initial access session (the delivery vector to backtrack is the interactive bash session that spawned sudo).",
+        "event": "/usr/bin/sudo (spawned by /bin/bash) executed /sbin/sysctl and wrote to /proc/sys/vm/dirty_ratio via an interactive TTY (/dev/pts/2), changing a kernel VM parameter under elevated privileges.",
+        "story": "This IOC is the privileged action step: /usr/bin/sudo was cloned from an upstream /bin/bash context and then used to execute /sbin/sysctl. In the same activity window, sudo opened standard system files (e.g., /etc/passwd, /etc/ld.so.cache and shared libraries) consistent with process startup and identity/lookup, then performed the concrete action: writing to /proc/sys/vm/dirty_ratio.\n\nThe write to /proc/sys/vm/dirty_ratio is a direct, immediate configuration change to the running kernel (runtime sysctl). While sysctl changes can be legitimate administration, doing it from a user shell that is tied to a pseudo-terminal (/dev/pts/2) strongly suggests an interactive operator session rather than an automated boot-time configuration. In intrusions, modifying VM/writeback behavior can be used to affect performance, stability, or to support high-throughput disk activity (e.g., staging/encryption) while avoiding obvious bottlenecks—making it consistent with malicious “prepare the host” behavior.\n\nPer the leader guidance (focus: Delivery), this sudo action is not the initial access itself; it’s evidence that delivery already happened and the operator has a live session. The most useful next step is to backtrack from the spawning /bin/bash and the controlling TTY (/dev/pts/2) to identify the earliest session creation: sshd -> PAM/session creation, a service exploit that spawned a shell, or a scheduled task that opened a TTY-less shell. The presence of /dev/pts/2 specifically is a strong pivot to find the originating login/interactive access point.",
+        "related_ioc_uuid": "660B4F0D-0400-0000-0000-000000000020",
+        "related_ioc_label": "/bin/bash",
+        "new_clues": [
+          {
+            "node_uuid": "660B4F0D-0400-0000-0000-000000000020",
+            "graph_name": "graph_13",
+            "label": "/bin/bash",
+            "reason": "Immediate upstream parent that cloned/created sudo; tracing this bash process tree is the best path to identify the first interactive access point (e.g., sshd->bash) that constitutes Delivery."
+          },
+          {
+            "node_uuid": "0B000000-0500-0000-0000-000000000000",
+            "graph_name": "graph_13",
+            "label": "/dev/pts/2",
+            "reason": "TTY artifact indicates an interactive terminal session; pivoting from this PTY can reveal the login chain (sshd, su, tmux/screen) and the earliest session creation tied to the bash->sudo activity."
+          },
+          {
+            "node_uuid": "03000000-F09A-1400-0000-000000000000",
+            "graph_name": "graph_13",
+            "label": "/proc/2919/fd",
+            "reason": "Process file-descriptor directory can expose what sudo/sysctl had open (e.g., network sockets, PTY handles, logs); useful to link this privileged action to an originating session or remote connection."
+          },
+          {
+            "node_uuid": "03000000-4820-0000-0000-000000000000",
+            "graph_name": "graph_13",
+            "label": "/proc/sys/vm/dirty_ratio",
+            "reason": "The exact kernel tunable modified; checking adjacent sysctl/proc writes in the same timeframe can reveal a broader configuration-manipulation pattern typical of post-delivery operator setup."
+          }
+        ],
+        "confidence": 0.72
+      },
+      "new_clues": [
+        {
+          "node_uuid": "660B4F0D-0400-0000-0000-000000000020",
+          "graph_name": "graph_13",
+          "label": "/bin/bash",
+          "reason": "Immediate upstream parent that cloned/created sudo; tracing this bash process tree is the best path to identify the first interactive access point (e.g., sshd->bash) that constitutes Delivery."
+        },
+        {
+          "node_uuid": "0B000000-0500-0000-0000-000000000000",
+          "graph_name": "graph_13",
+          "label": "/dev/pts/2",
+          "reason": "TTY artifact indicates an interactive terminal session; pivoting from this PTY can reveal the login chain (sshd, su, tmux/screen) and the earliest session creation tied to the bash->sudo activity."
+        },
+        {
+          "node_uuid": "03000000-F09A-1400-0000-000000000000",
+          "graph_name": "graph_13",
+          "label": "/proc/2919/fd",
+          "reason": "Process file-descriptor directory can expose what sudo/sysctl had open (e.g., network sockets, PTY handles, logs); useful to link this privileged action to an originating session or remote connection."
+        },
+        {
+          "node_uuid": "03000000-4820-0000-0000-000000000000",
+          "graph_name": "graph_13",
+          "label": "/proc/sys/vm/dirty_ratio",
+          "reason": "The exact kernel tunable modified; checking adjacent sysctl/proc writes in the same timeframe can reveal a broader configuration-manipulation pattern typical of post-delivery operator setup."
+        }
+      ]
+    }
+  ],
+  "follow_up_clues": [
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "EE42EFD7-0300-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/usr/sbin/sshd",
+        "predicted_class": "subject::/usr/sbin/sshd",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [
+            "FAISS most-similar comparison unavailable (no embeddings/deps); cannot compute nearest-neighbor deltas."
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 3,
+          "differences": [
+            "graph_13 sshd shows additional auth/session-related reads beyond the reference: /etc/shadow, PAM configs/modules, /etc/ssh/ssh_host_* keys, /var/log/lastlog, and /var/log/wtmp (reference shows utmp/wtmp and passwd only). These are consistent with normal sshd startup/login handling.",
+            "graph_13 includes a DNS flow (128.55.12.110:47024->128.55.12.10:53) not shown in the reference; sshd commonly triggers name resolution (hosts/resolv.conf) for clients/logging.",
+            "graph_13 clone count is small (EVENT_CLONE -> {subject::/usr/sbin/sshd * 3}) vs reference large fan-out ( * 263 ); lower volume is not inherently suspicious."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Expected parent/exec lineage for a daemon: subject::/sbin/init -> EVENT_CLONE -> /usr/sbin/sshd and file::/usr/sbin/sshd -> EVENT_EXECUTE.",
+          "Writes to canonical login accounting databases: EVENT_WRITE -> file::/run/utmp, file::/var/log/wtmp, file::/var/log/lastlog.",
+          "Reads typical identity/auth configuration: EVENT_OPEN/READ of /etc/passwd, /etc/group, /etc/shadow, PAM policy files (/etc/pam.d/*) and PAM modules (pam_unix.so, pam_limits.so, etc.).",
+          "Network activity consistent with local IPC and name resolution: EVENT_SENDTO/SENDMSG/CONNECT to netflow::LOCAL:0->NA:0 and a UDP/53 flow (->128.55.12.10:53) alongside reads of /etc/hosts and resolv.conf."
+        ],
+        "red_flags": [
+          "No evidence of spawning a shell/command interpreter (no exec of /bin/sh, /bin/bash, etc.).",
+          "No anomalous persistence indicators observed (no writes to cron/systemd configs, no modification of sshd binary/config).",
+          "No unexpected outbound connections beyond local IPC and DNS resolution."
+        ],
+        "confidence": 0.78,
+        "notes": "Observed behavior aligns with normal sshd daemon operation: cloning children, consulting PAM/user databases, updating utmp/wtmp/lastlog, and performing DNS/host lookups. Lack of remote session child details (e.g., pty shell exec) in this node’s immediate neighbors limits deeper validation but nothing here is inherently anomalous."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "D943F2D7-0300-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/usr/sbin/sshd",
+        "predicted_class": "subject::/usr/sbin/sshd",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [
+            "FAISS most-similar node unavailable, so no embedding-based comparison could be performed."
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 3,
+          "differences": [
+            "This sshd instance performs additional file reads typical of PAM/session setup (e.g., /etc/shadow, /etc/pam.d/*, pam modules) not shown in the limited reference snapshot.",
+            "This sshd instance contacts DNS (EVENT_CONNECT/SENDTO to 128.55.12.10:53) whereas the reference excerpt only shows LOCAL socket traffic; DNS lookups can occur during auth (UseDNS, reverse lookup) or name resolution via NSS.",
+            "Writes include lastlog/wtmp/utmp consistent with login accounting; reference shows utmp/wtmp subset."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Expected parent/exec chain: subject::/sbin/init -> EVENT_CLONE -> subject::/usr/sbin/sshd and file::/usr/sbin/sshd -> EVENT_EXECUTE.",
+          "Typical sshd session/accounting I/O: EVENT_WRITE to /run/utmp, /var/log/wtmp, /var/log/lastlog and corresponding EVENT_OPEN/READ edges.",
+          "Typical auth/session configuration reads: EVENT_OPEN/READ of /etc/passwd, /etc/group, /etc/shadow, /etc/pam.d/* and PAM modules (pam_unix.so, pam_limits.so, etc.).",
+          "Name resolution behavior: EVENT_CONNECT and EVENT_SENDTO to netflow::128.55.12.110:44635->128.55.12.10:53 (DNS).",
+          "Process management consistent with sshd forking model: EVENT_CLONE -> {subject::/usr/sbin/sshd * 3}."
+        ],
+        "red_flags": [
+          "No evidence of sshd spawning a shell or unusual child process (only cloning more sshd).",
+          "No suspicious writes to persistence locations (e.g., cron, systemd units, ~/.ssh) or to sshd_config/authorized_keys observed.",
+          "Network activity limited to local/NETLINK and DNS; no outbound connections to unusual remote services/ports beyond expected resolver traffic."
+        ],
+        "confidence": 0.72,
+        "notes": "Despite the investigator hint about crash-loops/forced respawn, the observed edges align with normal sshd authentication/session setup and accounting. DNS traffic and extensive PAM-related file reads are plausible for a per-connection sshd child."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "1045DFD9-0300-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/usr/sbin/sshd",
+        "predicted_class": "subject::/usr/sbin/sshd",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 3,
+          "differences": [
+            "graph_13 sshd performs additional expected auth/session I/O beyond the minimal reference excerpt: reads many PAM/NSS/SSH key/config files (e.g., /etc/pam.d/*, /etc/passwd, /etc/shadow, /etc/ssh/ssh_host_*).",
+            "graph_13 sshd writes additional standard login accounting files beyond reference: /var/log/lastlog and /var/log/wtmp, plus /run/utmp (reference shows /run/utmp and /var/log/wtmp).",
+            "graph_13 shows DNS-related UDP flow (128.55.12.110:39000 -> 128.55.12.10:53) which is consistent with name resolution for sshd-related operations; reference snippet did not include it."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Expected parent/exec chain for a system ssh daemon: subject::/sbin/init -> EVENT_CLONE -> subject::/usr/sbin/sshd and file::/usr/sbin/sshd -> EVENT_EXECUTE.",
+          "Typical sshd login/accounting activity: EVENT_WRITE to /run/utmp, /var/log/wtmp, /var/log/lastlog and subsequent reads (utmp/lastlog).",
+          "Typical authentication stack file access: EVENT_OPEN/READ of /etc/passwd, /etc/shadow, /etc/group, /etc/pam.d/sshd and common-* PAM configs, and PAM modules under /lib/*/security/.",
+          "Typical networking for sshd/control sockets: EVENT_SENDTO/EVENT_SENDMSG/EVENT_CONNECT with netflow::LOCAL:0->NA:0 and netlink activity (NETLINK:17680->NETLINK:0).",
+          "Expected sshd preforking: EVENT_CLONE -> {subject::/usr/sbin/sshd * 3} (reference shows many clones over time; low clone count here is not inherently suspicious)."
+        ],
+        "red_flags": [
+          "No evidence of execution of unusual binaries, shell spawns, or writes to persistence locations.",
+          "No outbound connections to suspicious remote services; the only explicit IP flow is to DNS port 53.",
+          "No anomalous command-line flags or divergent parentage indicated in the graph edges provided."
+        ],
+        "confidence": 0.76,
+        "notes": "FAISS nearest-neighbor comparison unavailable; determination is based on label-matched benign sshd behavior and the observed edges being consistent with normal sshd daemon/session handling (PAM/NSS reads, utmp/wtmp/lastlog updates, local/netlink IPC, and prefork cloning)."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "EE42EFD7-0300-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/usr/sbin/sshd",
+        "predicted_class": "subject::/usr/sbin/sshd",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [
+            "FAISS most-similar comparison unavailable (no embeddings/dependencies), so no direct nearest-neighbor delta can be computed."
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 3,
+          "differences": [
+            "graph_13 sshd shows additional typical auth/session file reads beyond the reference (e.g., /etc/shadow, PAM modules, /etc/pam.d/*, /etc/passwd,/etc/group), which is consistent with real SSH authentication flows.",
+            "graph_13 sshd performs DNS traffic (EVENT_CONNECT/EVENT_SENDTO to netflow::128.55.12.10:53), which is not shown in the small reference snippet but is a normal behavior when resolving/doing reverse lookups during SSH sessions.",
+            "graph_13 sshd writes /var/log/lastlog and /var/log/wtmp and /run/utmp similar to the reference; reference also shows these UTMP/WTMP writes as normal."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Normal sshd lineage: file::/usr/sbin/sshd -> EVENT_EXECUTE and subject::/sbin/init -> EVENT_CLONE (consistent with systemd/init starting sshd).",
+          "Expected session/accounting writes: EVENT_WRITE to file::/run/utmp, file::/var/log/wtmp, file::/var/log/lastlog (typical login tracking).",
+          "Expected auth stack interaction: EVENT_OPEN/EVENT_READ of /etc/passwd, /etc/group, /etc/shadow and multiple PAM config/modules (e.g., /etc/pam.d/sshd, pam_unix.so).",
+          "Expected daemon forking: EVENT_CLONE -> {subject::/usr/sbin/sshd * 3} (sshd commonly forks per connection/session).",
+          "Benign networking patterns present: netlink communication (EVENT_SENDTO to netflow::NETLINK:17134->NETLINK:0) and localhost socket traffic (netflow::LOCAL:0->NA:0) are common for daemons.",
+          "DNS queries observed (EVENT_CONNECT/EVENT_SENDTO to 128.55.12.10:53) are consistent with hostname resolution during SSH login/connection handling."
+        ],
+        "red_flags": [
+          "No evidence of sshd writing to sshd_config or user authorized_keys.",
+          "No unusual outbound connections to non-DNS external ports or unexpected remote IP C2-like patterns shown (only DNS :53 is explicit).",
+          "No suspicious file modifications (e.g., persistence locations) or execution of unexpected child processes beyond sshd clones is shown."
+        ],
+        "confidence": 0.72,
+        "notes": "This sshd instance exhibits standard daemon behaviors (forking, PAM reads, utmp/wtmp/lastlog writes, DNS resolution). The investigator hint suggests checking for C2 via SSH, but the provided edges do not show anomalous remote session behavior or config/keys tampering."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "D943F2D7-0300-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/usr/sbin/sshd",
+        "predicted_class": "subject::/usr/sbin/sshd",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [
+            "FAISS most-similar comparison unavailable (no embeddings/deps), so no delta can be computed"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 3,
+          "differences": [
+            "This sshd shows additional PAM/SSH-related file reads beyond the minimal reference snippet (e.g., /etc/pam.d/*, /etc/shadow, ssh_host_* keys), which is expected for real authentication/session setup",
+            "This sshd performs DNS traffic (EVENT_CONNECT/EVENT_SENDTO to netflow::128.55.12.110:44635->128.55.12.10:53), which is not shown in the reference snippet but is not inherently suspicious (name resolution during login/banner/krb/etc.)",
+            "This sshd writes to /var/log/lastlog in addition to /run/utmp and /var/log/wtmp; lastlog updates are normal for successful logins"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Normal service lineage and execution: subject::/sbin/init -> EVENT_CLONE -> /usr/sbin/sshd and file::/usr/sbin/sshd -> EVENT_EXECUTE",
+          "Typical sshd session/accounting updates: EVENT_WRITE to file::/run/utmp, file::/var/log/wtmp, file::/var/log/lastlog (and corresponding EVENT_OPEN/READ patterns)",
+          "Typical authentication stack access: EVENT_OPEN/READ of /etc/passwd, /etc/group, /etc/shadow, /etc/pam.d/sshd, /etc/pam.d/common-* and PAM modules (pam_unix.so, pam_deny.so, pam_permit.so, etc.)",
+          "Typical ssh daemon key/config reads: EVENT_OPEN/READ of /etc/ssh/ssh_host_rsa_key, ssh_host_dsa_key, ssh_host_ecdsa_key",
+          "Typical process tuning write: EVENT_WRITE to file::/proc/17369/oom_score_adj (common for daemons)",
+          "Expected cloning behavior for sshd: EVENT_CLONE -> {subject::/usr/sbin/sshd * 3} (forking for sessions)"
+        ],
+        "red_flags": [
+          "No evidence of unusual listening/bind behavior or non-standard port exposure (only LOCAL/NETLINK and DNS netflows are shown; no inbound remote:22 flows are present in provided neighbors)",
+          "No suspicious file writes (e.g., modifying sshd_config/authorized_keys, dropping binaries) observed in the neighbor set",
+          "No anomalous outbound connections beyond a single DNS exchange to :53"
+        ],
+        "confidence": 0.74,
+        "notes": "Investigator concern about an alternate/backdoored sshd lifecycle is not supported by the observed edges: init-spawned sshd, standard PAM/hostkey reads, standard utmp/wtmp/lastlog writes, and limited forking are consistent with benign sshd operation. If available, validating any netflow showing remote inbound to tcp/22 and the parent/argv of the sshd instance would further increase confidence."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "B05B6BF0-0300-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/usr/sbin/sshd",
+        "predicted_class": "subject::/usr/sbin/sshd",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "unavailable",
+          "behavioral_differences": [],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 3,
+          "differences": [
+            "Target shows additional auth/accounting writes beyond the reference set (e.g., EVENT_WRITE to /var/log/lastlog and /var/log/wtmp, plus /proc/<pid>/oom_score_adj), which are consistent with normal sshd session handling and hardening.",
+            "Target includes DNS activity (EVENT_CONNECT/EVENT_SENDTO to 128.55.12.10:53) not shown in the reference snippets; this can occur due to reverse DNS / resolver lookups during connection handling.",
+            "Target includes NETLINK messaging (EVENT_SENDTO to netflow::NETLINK:23472->NETLINK:0), which is common for daemon/process interaction with kernel networking/audit subsystems and not inherently malicious."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Normal parent/exec lineage: file::/usr/sbin/sshd -> EVENT_EXECUTE and subject::/sbin/init -> EVENT_CLONE (daemon spawned by init).",
+          "Expected session/accounting updates: EVENT_WRITE to file::/run/utmp, file::/var/log/wtmp, file::/var/log/lastlog.",
+          "Expected authentication reads: EVENT_OPEN/EVENT_READ of file::/etc/passwd, file::/etc/shadow, PAM configs (e.g., /etc/pam.d/sshd, common-*), and PAM modules (pam_unix.so, pam_*).",
+          "Expected host key access: EVENT_OPEN of /etc/ssh/ssh_host_*_key files.",
+          "Normal sshd multi-process model: EVENT_CLONE -> {subject::/usr/sbin/sshd * 3}."
+        ],
+        "red_flags": [
+          "No writes to sshd configuration (/etc/ssh/sshd_config) or to user authorized_keys observed in this node’s neighborhood.",
+          "No unexpected outbound connections beyond local IPC and a DNS query (no direct evidence of C2/exfiltration).",
+          "No suspicious file drops/exec of non-sshd binaries indicated from this node."
+        ],
+        "confidence": 0.78,
+        "notes": "This sshd instance’s behavior aligns with typical sshd daemon/session activity (PAM reads, utmp/wtmp/lastlog writes, hostkey reads, forking). The DNS and NETLINK edges are plausible during connection handling and do not, by themselves, indicate persistence or tampering."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "127428F7-0300-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/usr/sbin/sshd",
+        "predicted_class": "subject::/usr/sbin/sshd",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [
+            "FAISS most-similar node unavailable, so no embedding-based comparison could be performed."
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 3,
+          "differences": [
+            "This sshd shows additional expected auth/session file activity beyond the reference (e.g., EVENT_OPEN/READ on /etc/shadow, /etc/pam.d/*, PAM modules, /var/log/lastlog, /run/motd.new).",
+            "This sshd shows explicit DNS traffic (EVENT_CONNECT/SENDTO to netflow::128.55.12.110:44924->128.55.12.10:53) not present in the provided reference snippet, but DNS lookups can be normal during login/banner/hostname resolution and are not inherently malicious.",
+            "Clone volume is smaller here (EVENT_CLONE -> {subject::/usr/sbin/sshd * 3}) vs reference ( * 263); difference is consistent with a smaller/shorter capture window rather than suspicious behavior."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Typical sshd login accounting writes: EVENT_WRITE to file::/run/utmp, file::/var/log/wtmp, file::/var/log/lastlog (matches standard ssh session bookkeeping; reference also writes /run/utmp and /var/log/wtmp).",
+          "Typical authentication configuration/library access: EVENT_OPEN/READ on file::/etc/passwd, file::/etc/group, file::/etc/shadow, file::/etc/pam.d/* and PAM shared objects (pam_unix.so, pam_deny.so, pam_permit.so, etc.).",
+          "Expected sshd process model: subject::/sbin/init -> EVENT_CLONE -> (this sshd) and file::/usr/sbin/sshd -> EVENT_EXECUTE (normal service start).",
+          "Presence of LOCAL socket and NETLINK messaging (EVENT_SENDTO/RECVMSG to netflow::LOCAL:0->NA:0 and netflow::NETLINK:29714->NETLINK:0) is consistent with daemon/system interactions."
+        ],
+        "red_flags": [
+          "No evidence of child shell/command execution from this sshd node (only sshd clones observed, not /bin/sh, /bin/bash, scp/sftp, etc.).",
+          "No outbound connections to unusual remote IPs/ports for C2; the only explicit external network is DNS to :53 (netflow::...->128.55.12.10:53).",
+          "No persistence/modification behaviors (e.g., writing to ~/.ssh/authorized_keys, cron, systemd units) are shown."
+        ],
+        "confidence": 0.72,
+        "notes": "Although this is described as a 'freshest sshd clone', the observed edges align with normal sshd authentication/session handling and logging. The DNS flow to port 53 alone is insufficient to classify as anomalous without additional indicators (e.g., interactive shells, suspicious destinations, or follow-on execs)."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "6921ED22-0400-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/bin/bash",
+        "predicted_class": "subject::/bin/bash",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "unavailable",
+          "behavioral_differences": [
+            "FAISS most-similar node could not be retrieved (search unavailable), so no embedding-based delta can be computed."
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "Target /bin/bash performs EVENT_CLONE -> subject::/usr/bin/sudo (privilege escalation chain), while the benign reference shows bash cloning other bash instances and executing /bin/ls; this difference is not inherently malicious.",
+            "Target bash opens/reads many PAM and sudo-related files (e.g., /etc/pam.d/*, /lib/*/pam_*.so, /etc/sudoers, /usr/lib/sudo/sudoers.so), which is consistent with initiating sudo; the benign reference does not include sudo activity.",
+            "Target has EVENT_SENDTO/RECVMSG on NETLINK and LOCAL sockets (LOCAL:0->NA:0); the benign reference also shows EVENT_CONNECT to LOCAL:0->NA:0, so local IPC/socket usage is consistent."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Clear interactive-session pattern: subject::/usr/sbin/sshd -> EVENT_CLONE -> subject::/bin/bash (bash spawned from sshd).",
+          "Privilege escalation attempt consistent with normal admin behavior: /bin/bash -> EVENT_CLONE -> subject::/usr/bin/sudo and file::/usr/bin/sudo -> EVENT_EXECUTE.",
+          "Sudo/PAM configuration and libraries accessed via EVENT_OPEN/EVENT_READ (e.g., file::/etc/sudoers, file::/etc/sudoers.d/iswitcher, file::/etc/pam.d/sudo, file::/lib/x86_64-linux-gnu/security/pam_unix.so), which matches expected sudo authentication/authorization workflow.",
+          "No evidence in this node of outbound network to remote hosts; netflows are NETLINK and LOCAL:0->NA:0 only (typical system IPC)."
+        ],
+        "red_flags": [
+          "None directly attributable to this bash node: no execution of unusual binaries, no access to suspicious paths (e.g., /tmp payloads), and no remote network connections beyond local/NETLINK."
+        ],
+        "confidence": 0.72,
+        "notes": "This /bin/bash is a reasonable parent for sudo in an SSH session. Whether the sudo was legitimate depends on downstream sudo command args / tty / user context, but the node’s observed edges (PAM+sudo file reads, local IPC, sshd parent) are typical rather than attack-specific."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "0B000000-0500-0000-0000-000000000000",
+        "node_type": "file",
+        "label": "/dev/pts/2",
+        "predicted_class": "file::/dev/pts/2",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "unavailable",
+          "behavioral_differences": [
+            "FAISS most-similar comparison could not be performed (no embeddings/deps), so no similarity-based deltas available."
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "graph_13 shows many more interactive-session writers/readers on /dev/pts/2 (e.g., /usr/sbin/sshd, /bin/bash, /usr/bin/sudo, /bin/dash, /usr/bin/scp) whereas the benign reference (graph_5) only shows /sbin/init opening and writing.",
+            "The additional subjects in graph_13 are consistent with a live SSH TTY (sshd) spawning shells (bash/dash) and privilege escalation prompts/output (sudo), which would not necessarily appear in a minimal reference trace."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "/dev/pts/2 is interacted with by /usr/sbin/sshd via EVENT_OPEN and appears in READ/WRITE activity paths (EVENT_OPEN/READ -> subject::/usr/sbin/sshd *95 -> EVENT_WRITE), consistent with an SSH session attached to a pseudo-terminal.",
+          "Shells writing to the TTY (subject::/bin/bash *109 -> EVENT_WRITE; subject::/bin/dash *6 -> EVENT_WRITE) matches normal interactive command execution.",
+          "sudo writing to the TTY (subject::/usr/bin/sudo *9 -> EVENT_WRITE) is typical for password prompts and status messages in an interactive terminal.",
+          "init opening the TTY (EVENT_OPEN -> subject::/sbin/init) is also present and matches the benign reference behavior."
+        ],
+        "red_flags": [
+          "None from the file node behavior alone: /dev/pts/2 activity by sshd/bash/sudo is expected for interactive administration.",
+          "Presence of scp writing to the terminal (subject::/usr/bin/scp -> EVENT_WRITE) could be normal (progress/status output) and is not inherently malicious without context on what was transferred."
+        ],
+        "confidence": 0.74,
+        "notes": "This node is a TTY endpoint; high fan-in/out is common during interactive SSH sessions. To assess maliciousness, pivot to which sshd child/session owned pts/2 at the time and correlate with authentication events, commands executed by bash/dash, and any scp source/destination."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "03000000-4820-0000-0000-000000000000",
+        "node_type": "file",
+        "label": "/proc/sys/vm/dirty_ratio",
+        "predicted_class": "file::/proc/sys/vm/dirty_ratio",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "unavailable",
+          "behavioral_differences": [
+            "FAISS most-similar node not available; no direct embedding-based comparison possible."
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "graph_13 shows additional bash interactions (EVENT_OPEN, EVENT_READ) with /proc/sys/vm/dirty_ratio, whereas the benign reference primarily shows sudo open+write."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Target file /proc/sys/vm/dirty_ratio is opened by /usr/bin/sudo and has a write associated with sudo activity (neighbors include EVENT_OPEN -> subject::/usr/bin/sudo and investigator notes indicate privileged write).",
+          "This matches the benign reference pattern: graph_9::/proc/sys/vm/dirty_ratio has EVENT_OPEN -> /usr/bin/sudo and an incoming EVENT_WRITE from /usr/bin/sudo.",
+          "Additional accesses from /bin/bash are limited to open/read behavior (EVENT_OPEN, EVENT_READ -> subject::/bin/bash) which is consistent with an admin shell checking current settings before/after a change."
+        ],
+        "red_flags": [
+          "Sysctl tuning target: /proc/sys/vm/dirty_ratio is a kernel tunable and is sometimes modified during performance tuning; by itself this is not attack-specific.",
+          "No evidence here of persistence mechanisms (e.g., writes to /etc/sysctl.conf), lateral movement tooling, or unusual writer processes beyond sudo."
+        ],
+        "confidence": 0.62,
+        "notes": "A privileged write to /proc/sys/vm/dirty_ratio can be normal (sysctl/performance tuning). This node would become more suspicious if correlated with unexpected value changes, repeated toggling, or a cluster of writes to multiple /proc/sys/* tunables by atypical processes."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "03000000-CE18-1500-0000-000000000000",
+        "node_type": "file",
+        "label": "/proc/8554/fd",
+        "predicted_class": "file::/proc/8554/fd",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [
+            "FAISS most-similar node unavailable; no embedding-based neighbor comparison could be performed."
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "graph_13: /proc/8554/fd is opened by subject::/usr/bin/sudo",
+            "graph_4 (benign reference): /proc/8554/fd is opened by subject::/home/admin/Downloads/firefox/firefox",
+            "Difference is only in the opener process; both are plausible consumers of /proc/<pid>/fd during normal operation (process inspection / FD enumeration)."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Observed behavior is limited to a single edge: /proc/8554/fd -(EVENT_OPEN)-> /usr/bin/sudo.",
+          "Label-matched benign reference shows the same proc fd directory being opened (EVENT_OPEN) by a userland process (firefox), indicating that opening /proc/<pid>/fd is a common, non-malicious inspection pattern."
+        ],
+        "red_flags": [
+          "None directly evidenced: no write/modify events to sensitive files, no exec/spawn chain, no persistence-related paths, and no repeated scanning pattern shown—only a single EVENT_OPEN on /proc/8554/fd."
+        ],
+        "confidence": 0.62,
+        "notes": "Opening /proc/<pid>/fd by sudo can occur during routine privilege escalation workflows (e.g., checking inherited FDs, session attribution, or tooling executed under sudo). To raise suspicion, you’d want additional context such as sudo executing unusual binaries, reading other users’ /proc entries at scale, or follow-on actions like credential/access file reads."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "0100D00F-E379-1800-0000-000091CF3724",
+        "node_type": "file",
+        "label": "/etc/passwd",
+        "predicted_class": "file::/etc/passwd",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [
+            "FAISS most-similar node unavailable, so no embedding-based comparison could be performed."
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "graph_13 has EVENT_OPEN from /bin/su and /usr/bin/scp, which are not listed in the provided graph_3 reference set (could be workload-specific rather than malicious).",
+            "graph_13 shows EVENT_READ from /bin/dash (and fluxbox), whereas graph_3 shows heavy EVENT_READ from fluxbox and some from other desktop apps; read/open mix differs but remains consistent with identity/group resolution behavior.",
+            "graph_13 has lower overall counts for some common openers (e.g., sshd, fluxbox, firefox) compared to graph_3, consistent with different activity volume rather than suspicious access pattern."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "/etc/passwd is opened by common system and userland processes that routinely resolve users/groups: /usr/bin/sudo * 11, /usr/sbin/sshd * 199, /usr/sbin/cron * 19, /sbin/dhclient * 7, /usr/sbin/cupsd, /usr/sbin/anacron.",
+          "Interactive shells and desktop apps also open it (typical for session/user lookup): /bin/bash * 46, /bin/dash * 13, /usr/bin/gnome-terminal * 4, /usr/bin/fluxbox * 190, thunderbird * 36, firefox * 517.",
+          "The provided benign reference (graph_3::/etc/passwd) shows the same core pattern of frequent EVENT_OPEN by sudo, sshd, cron, dhclient, bash, fluxbox, thunderbird, and firefox."
+        ],
+        "red_flags": [
+          "None from this node alone: no write/modify events to /etc/passwd are shown, only EVENT_OPEN/EVENT_READ.",
+          "No unusual actor is required to explain access; processes listed are standard for authentication/identity resolution."
+        ],
+        "confidence": 0.86,
+        "notes": "Access to /etc/passwd by sudo/su/sshd/cron/shells is expected for user identity resolution. Presence of /usr/bin/scp and /bin/su as openers is not inherently malicious without additional context (e.g., unusual timing, remote transfer sequence, or correlated privilege escalation artifacts)."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "0100D00F-AA00-1C00-0000-0000488A1C0C",
+        "node_type": "file",
+        "label": "/sbin/sysctl",
+        "predicted_class": "file::/sbin/sysctl",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [
+            "FAISS most-similar node unavailable; no embedding-based comparison could be performed."
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 1,
+          "differences": [
+            "graph_13 shows /sbin/sysctl executed by /usr/bin/sudo (multiple instances) and /bin/bash; this matches the benign reference graph_9 where /sbin/sysctl is executed by /usr/bin/sudo and /bin/bash.",
+            "No additional suspicious adjacent behaviors are present on this node (e.g., file writes, unusual parent processes beyond sudo/bash) in the provided neighbor set."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "In graph_13, /sbin/sysctl has only EVENT_EXECUTE relationships to typical invokers: subject::/usr/bin/sudo and subject::/bin/bash.",
+          "Label-matched benign reference (graph_9) shows the same execution pattern: /sbin/sysctl EVENT_EXECUTE -> { /usr/bin/sudo, /bin/bash }."
+        ],
+        "red_flags": [
+          "None from the provided edges: no sysctl argument/value changes, no subsequent vm/* or fs/* tuning events, and no uncommon execution lineage beyond sudo/bash are shown."
+        ],
+        "confidence": 0.78,
+        "notes": "This node represents the sysctl binary being executed, which is commonly invoked via sudo or shell scripts. To assess malicious intent, you would need adjacent process/command-line or configuration-change nodes (e.g., which sysctl keys were modified), which are not present in the supplied neighborhood."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "03000000-4820-0000-0000-000000000000",
+        "node_type": "file",
+        "label": "/proc/sys/vm/dirty_ratio",
+        "predicted_class": "file::/proc/sys/vm/dirty_ratio",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "graph_13 also shows /bin/bash interacting with the file (EVENT_OPEN, EVENT_READ) in addition to sudo; reference shows only sudo (EVENT_OPEN and EVENT_WRITE)."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "In graph_13, /proc/sys/vm/dirty_ratio is accessed via privileged tooling consistent with sysctl-style tuning: EVENT_OPEN -> subject::/usr/bin/sudo and (per suspicious-behavior summary) sudo is associated with EVENT_WRITE.",
+          "This aligns with the benign label-matched reference (graph_9) where /proc/sys/vm/dirty_ratio has EVENT_OPEN -> /usr/bin/sudo and an EVENT_WRITE associated with /usr/bin/sudo.",
+          "Additional /bin/bash EVENT_OPEN and EVENT_READ are consistent with an interactive shell session reading or viewing the parameter before/after changing it, and are not inherently malicious without additional correlated suspicious actions (e.g., unusual proc writes across many tunables, persistence, or exploitation chain)."
+        ],
+        "red_flags": [
+          "Write to /proc/sys/vm/dirty_ratio can be used for performance-tuning before heavy I/O, but by itself is also common in legitimate admin/tuning contexts.",
+          "No evidence provided here of broader anomalous /proc/sys changes, unexpected parent process lineage, or concurrent destructive file activity."
+        ],
+        "confidence": 0.72,
+        "notes": "Node represents access to a kernel tunable. Current edges are consistent with normal administration (sudo-mediated write plus bash reads). If correlated telemetry shows many vm/* writes, mass file operations, or suspicious sudo invocation context, reassess."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "0B000000-0500-0000-0000-000000000000",
+        "node_type": "file",
+        "label": "/dev/pts/2",
+        "predicted_class": "file::/dev/pts/2",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [
+            "FAISS search unavailable; no nearest-neighbor behavioral baseline to compare."
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "Reference graph_5 shows /dev/pts/2 primarily tied to /sbin/init via EVENT_OPEN and EVENT_WRITE.",
+            "This node in graph_13 also has /sbin/init opening the PTY, but additionally shows heavy interaction from /usr/sbin/sshd and interactive shells (/bin/bash, /bin/dash), plus /usr/bin/sudo and /usr/bin/scp writing to the PTY."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "/dev/pts/2 is opened by /sbin/init (EVENT_OPEN), matching a normal PTY lifecycle anchor seen in the benign reference.",
+          "High-frequency reads/writes by /usr/sbin/sshd (e.g., EVENT_OPEN/READ with sshd *95) are consistent with an SSH session backed by a pseudo-terminal.",
+          "Interactive shell processes writing to the PTY (/bin/bash *109, /bin/dash *6) are typical for a user session.",
+          "/usr/bin/sudo *9 and /usr/bin/scp writing to the PTY are consistent with routine admin activity (sudo prompts/output; scp status/progress) rather than inherently malicious behavior."
+        ],
+        "red_flags": [
+          "None intrinsic to the node: /dev/pts/* is expected to be chatty and have many reader/writer subjects during interactive sessions.",
+          "No direct indicators here of credential theft, TTY hijack, or suspicious binary execution—only terminal I/O relationships."
+        ],
+        "confidence": 0.78,
+        "notes": "This node is a terminal device endpoint; its expanded neighbor set (sshd + shells + sudo/scp) is a normal pattern for an interactive SSH-admin session. Any anomaly would more likely be in the commands executed by those subjects, not in the PTY file node itself."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "03000000-04D7-1400-0000-000000000000",
+        "node_type": "file",
+        "label": "/proc/4797/fd",
+        "predicted_class": "file::/proc/4797/fd",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "The only observed behavior is a single EVENT_OPEN interaction between /usr/bin/sudo (subject) and /proc/4797/fd (file).",
+          "/proc/<pid>/fd is a standard procfs directory commonly opened by privileged utilities (including sudo or subprocesses) during routine runtime inspection/IO handling; no read of specific sensitive targets, no writes, and no subsequent suspicious child behaviors are shown.",
+          "No additional neighbor edges (e.g., EVENT_READ of particular fd entries, access to unusual files, sockets, temp archives, or persistence paths) are present for this node."
+        ],
+        "red_flags": [
+          "None evidenced from the provided edges (no anomalous follow-on opens/reads to unexpected paths, no execution, no network/socket artifacts tied to this node)."
+        ],
+        "confidence": 0.62,
+        "notes": "FAISS and benign label references were unavailable, so the verdict relies solely on observed graph behavior. If additional edges exist (e.g., sudo reading specific /proc/4797/fd/* symlinks leading to unexpected files/sockets), re-evaluate with the expanded neighborhood."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "03000000-BD00-00F0-0000-000000000000",
+        "node_type": "file",
+        "label": "/proc/version",
+        "predicted_class": "file::/proc/version",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 1,
+          "differences": [
+            "graph_13 /proc/version is opened/read by /bin/bash (13) and /usr/bin/sudo (9); benign reference graph_3 shows the same primary readers (/bin/bash, /usr/bin/sudo) plus an additional benign reader (/usr/bin/pgrep *2).",
+            "No anomalous edge types observed (only EVENT_OPEN and EVENT_READ)."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Observed edges are limited to EVENT_OPEN and EVENT_READ on /proc/version by common interactive/admin processes: subject::/bin/bash (13) and subject::/usr/bin/sudo (9).",
+          "This aligns with the benign label-matched baseline where /proc/version is also read/opened by /bin/bash and /usr/bin/sudo."
+        ],
+        "red_flags": [
+          "None from this node in isolation (no writes, no unusual executors, no rare edge types like EXECVE/CONNECT)."
+        ],
+        "confidence": 0.78,
+        "notes": "Reading /proc/version is a common OS/kernel version check during normal shell usage and sudo-invoked scripts. While it can be used for fingerprinting, the observed subjects and access pattern match benign references and lack follow-on suspicious operations at this node."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "0E000000-2900-0000-0000-000000000000",
+        "node_type": "file",
+        "label": "/sys/devices/system/cpu/online",
+        "predicted_class": "file::/sys/devices/system/cpu/online",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [
+            "FAISS most-similar comparison unavailable (no embedding/dependency), so no direct nearest-neighbor behavioral delta can be computed."
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "graph_13 shows EVENT_OPEN/EVENT_READ by common interactive programs (/home/admin/Downloads/firefox/firefox, /usr/bin/fluxbox, /usr/lib/thunderbird/thunderbird, /bin/bash, /usr/bin/sudo, /usr/bin/gnome-terminal).",
+            "Reference graph_3 shows the same core pattern (EVENT_OPEN/EVENT_READ by /bin/bash, /usr/bin/fluxbox, /usr/lib/thunderbird/thunderbird, /home/admin/Downloads/firefox/firefox, /usr/bin/gnome-terminal) with additional desktop/service readers (e.g., /usr/bin/pulseaudio, unity components).",
+            "No write/modify edges (e.g., EVENT_WRITE) or persistence/execution linkage is present for this node; behavior is read-only system introspection."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Node is a procfs/sysfs-style status file: /sys/devices/system/cpu/online; observed operations are limited to EVENT_OPEN and EVENT_READ.",
+          "Readers are typical user-session applications: firefox (177), fluxbox (12), thunderbird (12), bash (13), sudo (9), gnome-terminal (1+).",
+          "Label-matched benign reference (graph_3) exhibits the same read/open behavior by similar GUI/session processes (firefox, fluxbox, thunderbird, bash, gnome-terminal), indicating this access pattern is normal in benign environments."
+        ],
+        "red_flags": [
+          "None from the provided edges: no suspicious writers, no unusual system utilities directly tied to exploitation, and no anomalous file operations beyond normal reads."
+        ],
+        "confidence": 0.78,
+        "notes": "Reading /sys/devices/system/cpu/online is common for environment/CPU topology checks by desktop apps, shells, and system components; on its own it does not indicate performance-planning for malicious CPU-intensive activity."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "0100D00F-E379-1800-0000-000091CF3724",
+        "node_type": "file",
+        "label": "/etc/passwd",
+        "predicted_class": "file::/etc/passwd",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [
+            "FAISS most-similar comparison unavailable; no embedding neighbor to diff against."
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "graph_13 shows EVENT_OPEN by /bin/su and /usr/bin/scp, which are not listed in the provided benign reference (graph_3), but these are still plausible consumers of /etc/passwd depending on session activity.",
+            "graph_3 includes many additional desktop/session helpers (e.g., pulseaudio, update-notifier, getent) not present in graph_13; absence is not suspicious by itself.",
+            "Both graphs share common, expected openers of /etc/passwd (e.g., /bin/bash, /usr/bin/sudo, /usr/sbin/sshd, /usr/sbin/cron, /sbin/dhclient, fluxbox, firefox, thunderbird)."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "/etc/passwd is opened by many standard system and userland processes in graph_13 (EVENT_OPEN -> /usr/sbin/sshd *199, /usr/bin/sudo *11, /bin/bash *46, /usr/sbin/cron *19, /sbin/dhclient *7, /usr/sbin/cupsd, /usr/sbin/anacron).",
+          "Behavior aligns with benign reference usage patterns where /etc/passwd is routinely opened by sudo, sshd, shells, cron, desktop components, and applications.",
+          "Only limited reads are recorded (EVENT_READ -> /bin/dash, /usr/bin/fluxbox *12), which is consistent with normal account/group lookups performed by libc/NSS via processes."
+        ],
+        "red_flags": [
+          "None inherent to this node: access is to /etc/passwd (world-readable) with common system processes; no evidence here of modification, persistence, or new account creation."
+        ],
+        "confidence": 0.78,
+        "notes": "Opening /etc/passwd during sudo/su activity is common for identity/NSS lookups. Escalate only if correlated with writes to /etc/passwd or /etc/shadow, useradd/usermod execution, or unexpected high-volume enumeration from unusual binaries."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "660B4F0D-0400-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/bin/bash",
+        "predicted_class": "subject::/bin/bash",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "unavailable",
+          "behavioral_differences": [
+            "FAISS most-similar node not provided; cannot compute embedding-based deltas."
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "graph_13:/bin/bash clones and executes /usr/bin/sudo; reference bash in graph_3 executes /bin/ls and writes/reads ~/.bash_history (history activity not observed here).",
+            "graph_13:/bin/bash reads many PAM/sudo-related files (/etc/pam.d/*, /lib/*/security/pam_*.so, /etc/sudoers, /etc/sudoers.d/*) consistent with invoking sudo; reference shows more generic system/library reads.",
+            "graph_13 shows NETLINK sendto/recvmsg activity in addition to LOCAL socket connect/sendto; reference shows LOCAL connect as well."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Process-tree behavior consistent with interactive login then privilege escalation: subject::/usr/sbin/sshd -> EVENT_CLONE -> subject::/bin/bash, then /bin/bash -> EVENT_CLONE -> subject::/usr/bin/sudo and file::/usr/bin/sudo -> EVENT_EXECUTE.",
+          "File access pattern aligns with normal sudo authentication/authorization: EVENT_OPEN/READ of /etc/pam.d/common-auth, /etc/pam.d/sudo, PAM modules (pam_unix.so, pam_env.so, pam_deny.so, pam_permit.so), and sudo policy files (/etc/sudoers, /etc/sudoers.d/iswitcher, /usr/lib/sudo/sudoers.so).",
+          "LOCAL IPC usage (EVENT_CONNECT/SENDTO to netflow::LOCAL:0->NA:0) is also present in benign reference bash behavior."
+        ],
+        "red_flags": [
+          "No clear malicious indicators present (no execution of unusual binaries, no writes to sensitive config paths, no outbound remote network flows shown).",
+          "Sudo invocation alone is not anomalous; it is common after sshd-spawned shells."
+        ],
+        "confidence": 0.74,
+        "notes": "This /bin/bash node appears to be the expected shell spawned by sshd that then runs sudo; treat it as an investigative pivot for session origin, but the observed edges themselves look consistent with normal authentication/privilege escalation activity."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "0B000000-0500-0000-0000-000000000000",
+        "node_type": "file",
+        "label": "/dev/pts/2",
+        "predicted_class": "file::/dev/pts/2",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [
+            "FAISS unavailable, so no embedding-based nearest-neighbor behavior comparison could be performed."
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "Reference (graph_5) shows /dev/pts/2 mainly interacting with /sbin/init (EVENT_OPEN and corresponding EVENT_WRITE), consistent with PTY setup/management.",
+            "Target (graph_13) shows additional expected interactive-session actors using the PTY: /usr/sbin/sshd (many EVENT_OPEN/READ/WRITE), /bin/bash (READ/WRITE), plus /usr/bin/sudo, /bin/dash, and /usr/bin/scp writing to the PTY.",
+            "These deltas indicate an active SSH-backed interactive terminal with subsequent command activity, not an inherently malicious PTY artifact."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "/dev/pts/2 has heavy interaction from /usr/sbin/sshd (e.g., EVENT_OPEN -> subject::/usr/sbin/sshd *95; EVENT_READ involving sshd *95), which is typical for an SSH session tied to a PTY.",
+          "/bin/bash performs reads/writes to the PTY (EVENT_READ with bash *10; bash writing *109), consistent with an interactive shell.",
+          "/usr/bin/sudo writes to the PTY (*9), which is consistent with password prompts and terminal I/O during privilege escalation in legitimate admin workflows.",
+          "/usr/bin/scp writing to the PTY can occur during interactive scp usage or prompting; presence alone is not a clear indicator of compromise."
+        ],
+        "red_flags": [
+          "None attributable to the PTY node itself: /dev/pts/* is expected to be read/written by sshd and shells during interactive sessions.",
+          "No direct indicators here of exploit behavior (e.g., unusual binary writing to PTY, persistence-related tooling, or suspicious device misuse)."
+        ],
+        "confidence": 0.66,
+        "notes": "This PTY node is a useful pivot for session reconstruction (login chain and timing), but its observed edges are consistent with normal SSH interactive activity; any maliciousness would more likely be determined by the commands/processes executed via bash/sudo/scp rather than the existence of /dev/pts/2 I/O itself."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "03000000-F09A-1400-0000-000000000000",
+        "node_type": "file",
+        "label": "/proc/2919/fd",
+        "predicted_class": "file::/proc/2919/fd",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 0,
+          "differences": [
+            "No label-matched benign references available for /proc/2919/fd, so no peer-behavior deltas can be computed."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "The only observed behavior is a single outbound edge: /proc/2919/fd --EVENT_OPEN--> subject:/usr/bin/sudo.",
+          "Opening /proc/<pid>/fd is consistent with process introspection/housekeeping (e.g., enumerating FDs) and is not inherently indicative of exploitation without additional suspicious follow-on actions (e.g., reading many per-fd targets, accessing other users' processes, persistence, or credential theft artifacts)."
+        ],
+        "red_flags": [
+          "None observed in the provided edges: no mass enumeration, no unusual writer/exec edges, no network or credential-file linkage, and no access to unexpected /proc/<pid> entries beyond fd."
+        ],
+        "confidence": 0.62,
+        "notes": "The investigator_reason describes a plausible investigative value, but the graph shows only that sudo opened /proc/2919/fd. With no additional edges (READLINK/READ of individual fd entries, access to sensitive targets, or correlation to remote sessions), this alone is insufficient to call anomalous."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "03000000-4820-0000-0000-000000000000",
+        "node_type": "file",
+        "label": "/proc/sys/vm/dirty_ratio",
+        "predicted_class": "file::/proc/sys/vm/dirty_ratio",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [
+            "FAISS most-similar node unavailable, so no embedding-based comparison could be performed."
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "graph_13 shows /bin/bash also opening/reading /proc/sys/vm/dirty_ratio (EVENT_OPEN, EVENT_READ) in addition to sudo involvement.",
+            "Reference graph_9 shows sudo opening and writing (EVENT_OPEN -> /usr/bin/sudo and EVENT_WRITE from /usr/bin/sudo); graph_13’s write is likewise associated with sudo via the provided neighbor summary."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "In graph_13, /proc/sys/vm/dirty_ratio is opened by /usr/bin/sudo and associated with write activity (EVENT_OPEN -> subject::/usr/bin/sudo * 9 -> EVENT_WRITE).",
+          "This matches the benign reference pattern where /usr/bin/sudo both opens and writes /proc/sys/vm/dirty_ratio (graph_9: EVENT_OPEN -> /usr/bin/sudo and EVENT_WRITE <- /usr/bin/sudo).",
+          "Additional /bin/bash EVENT_OPEN/EVENT_READ edges are consistent with interactive inspection (reading) around a sysctl change and do not, by themselves, indicate malicious manipulation."
+        ],
+        "red_flags": [
+          "Kernel tunable modification can be part of post-compromise hardening/evasion, but in this node’s local context the writer is sudo (common for legitimate sysctl changes) and no unusual writer process is shown."
+        ],
+        "confidence": 0.62,
+        "notes": "Only node-local neighborhood was provided. To elevate to ANOMALY, additional corroboration would be needed (e.g., unusual parent chain for sudo, simultaneous writes to multiple /proc/sys/* tunables, or persistence/log tampering nearby)."
+      },
+      "stored_ioc": null
+    }
+  ]
+}

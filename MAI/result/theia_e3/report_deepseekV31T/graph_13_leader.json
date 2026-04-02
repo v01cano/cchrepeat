@@ -1,0 +1,608 @@
+{
+  "graph_name": "graph_13",
+  "assessment": {
+    "attack_story": "An attacker delivered a malicious Firefox binary disguised as legitimate software to the /home/admin/Downloads directory. The binary executed and performed system fingerprinting (reading /var/lib/dbus/machine-id), spawned multiple clones of itself, and attempted network communication. The attacker then abused sudo privileges to execute sysctl commands modifying kernel parameters and spawning bash shells, potentially establishing persistence or preparing for lateral movement. Logrotate was also abused to spawn dash shells, suggesting log tampering or persistence mechanisms.",
+    "phase_assignments": [
+      {
+        "node_uuid": "943D25C0-0300-0000-0000-000000000020",
+        "phase": "Reconnaissance",
+        "evidence": "Firefox binary read /var/lib/dbus/machine-id for system fingerprinting"
+      },
+      {
+        "node_uuid": "1035ECB3-0200-0000-0000-000000000020",
+        "phase": "Weaponization",
+        "evidence": "Suspicious Firefox binary in Downloads directory attempting network communication"
+      },
+      {
+        "node_uuid": "403539B4-0200-0000-0000-000000000020",
+        "phase": "Weaponization",
+        "evidence": "Firefox binary writing temporary files to browser cache"
+      },
+      {
+        "node_uuid": "C037A0BA-0200-0000-0000-000000000020",
+        "phase": "Delivery",
+        "evidence": "Firefox binary executed from non-standard Downloads directory"
+      },
+      {
+        "node_uuid": "1635ECB3-0200-0000-0000-000000000020",
+        "phase": "Exploitation",
+        "evidence": "Firefox binary executed and spawned multiple clones of itself"
+      },
+      {
+        "node_uuid": "CD3CA6BD-0300-0000-0000-000000000020",
+        "phase": "Exploitation",
+        "evidence": "Logrotate spawned dash shell indicating potential log tampering"
+      },
+      {
+        "node_uuid": "AD3C9CBD-0300-0000-0000-000000000020",
+        "phase": "Exploitation",
+        "evidence": "Logrotate spawned multiple dash shells in suspicious execution chain"
+      },
+      {
+        "node_uuid": "FE72D1F6-0300-0000-0000-000000000020",
+        "phase": "Privilege Escalation",
+        "evidence": "Sudo executed sysctl to modify kernel parameters and spawned bash shell"
+      },
+      {
+        "node_uuid": "2D492FDA-0300-0000-0000-000000000020",
+        "phase": "Privilege Escalation",
+        "evidence": "Sudo abused for system manipulation via sysctl with bash shell"
+      },
+      {
+        "node_uuid": "6A21ED22-0400-0000-0000-000000000020",
+        "phase": "Privilege Escalation",
+        "evidence": "Sudo used to execute sysctl with elevated privileges"
+      },
+      {
+        "node_uuid": "BD125E13-0400-0000-0000-000000000020",
+        "phase": "Privilege Escalation",
+        "evidence": "Sudo executed sysctl while accessing sensitive system files"
+      }
+    ],
+    "missing_phases": [
+      {
+        "phase": "Installation",
+        "hypothesis": "No clear evidence of persistence mechanisms like cron jobs, services, or startup scripts being installed"
+      },
+      {
+        "phase": "Command & Control",
+        "hypothesis": "Network communication attempted but no confirmed C2 channel established; LOCAL:0->NA:0 connection may be incomplete or blocked"
+      },
+      {
+        "phase": "Actions on Objectives",
+        "hypothesis": "No evidence of data exfiltration, destruction, or other final objectives observed yet"
+      }
+    ],
+    "follow_up_requests": [
+      {
+        "phase": "Command & Control",
+        "node_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+        "reason": "Investigate the LOCAL:0->NA:0 network object to confirm if C2 communication was established"
+      },
+      {
+        "phase": "Installation",
+        "node_uuid": "CD3CA6BD-0300-0000-0000-000000000020",
+        "reason": "Examine logrotate and dash shell activities for persistence mechanisms or backdoor installation"
+      },
+      {
+        "phase": "Actions on Objectives",
+        "node_uuid": "BD125E13-0400-0000-0000-000000000020",
+        "reason": "Investigate which sensitive system files were accessed via sudo to determine objectives"
+      }
+    ],
+    "false_iocs": [
+      "27071100-0000-0000-0000-000000000020",
+      "00061000-0000-0000-0000-000000000020",
+      "3B010E00-0000-0000-0000-000000000020"
+    ]
+  },
+  "final_iocs": [
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "CD3CA6BD-0300-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/usr/sbin/logrotate",
+      "confidence": null,
+      "source": "leader",
+      "event": "logrotate spawned /bin/dash shell process to establish persistence through log manipulation",
+      "reason": "Installation",
+      "related_ioc_uuid": "CE3CA6BD-0300-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "1035ECB3-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox binary executed from suspicious Downloads directory, attempting network communication on local port",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+      "related_ioc_label": "LOCAL:0->NA:0"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "AD3C9CBD-0300-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/usr/sbin/logrotate",
+      "confidence": null,
+      "source": "leader",
+      "event": "Logrotate process spawned multiple dash shells in suspicious execution chain",
+      "reason": "Execution",
+      "related_ioc_uuid": "AE3C9CBD-0300-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "FE72D1F6-0300-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/usr/bin/sudo",
+      "confidence": null,
+      "source": "leader",
+      "event": "sudo process executed sysctl to modify kernel parameters and spawned a bash shell",
+      "reason": "Privilege Escalation",
+      "related_ioc_uuid": "FD72D1F6-0300-0000-0000-000000000020",
+      "related_ioc_label": "/bin/bash"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "2D492FDA-0300-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/usr/bin/sudo",
+      "confidence": null,
+      "source": "leader",
+      "event": "sudo executed sysctl to modify kernel parameters while spawning a bash shell, indicating privilege abuse for system manipulation",
+      "reason": "Privilege Escalation",
+      "related_ioc_uuid": "2C492FDA-0300-0000-0000-000000000020",
+      "related_ioc_label": "/bin/bash"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "C037A0BA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "A suspicious Firefox binary executed from a non-standard user Downloads directory, initiating a network connection.",
+      "reason": "Execution",
+      "related_ioc_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+      "related_ioc_label": "LOCAL:0->NA:0"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "403539B4-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox binary executed from suspicious Downloads location and wrote temporary thumbnail file to browser cache",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "0100D00F-281E-2E00-0000-0000167C3511",
+      "related_ioc_label": "/home/admin/.cache/mozilla/firefox/pe11scpa.default/thumbnails/6db8e272b9b77ec3de5aef79d37e7d22.png.tmp"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "943D25C0-0300-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious Firefox binary executed from suspicious Downloads location, performing local network reconnaissance and system fingerprinting",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "0100D00F-3204-2000-0000-0000A074F801",
+      "related_ioc_label": "/var/lib/dbus/machine-id"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "1635ECB3-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox binary executed from suspicious Downloads directory and spawned multiple clones of itself",
+      "reason": "Execution",
+      "related_ioc_uuid": "5B063E07-0400-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "6A21ED22-0400-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/usr/bin/sudo",
+      "confidence": null,
+      "source": "leader",
+      "event": "/usr/bin/sudo was used to execute sysctl with elevated privileges, modifying kernel parameters and spawning a bash shell",
+      "reason": "Privilege Escalation",
+      "related_ioc_uuid": "6921ED22-0400-0000-0000-000000000020",
+      "related_ioc_label": "/bin/bash"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "BD125E13-0400-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/usr/bin/sudo",
+      "confidence": null,
+      "source": "leader",
+      "event": "Sudo process modified kernel memory management parameter (/proc/sys/vm/dirty_ratio) while accessing sensitive system files including /etc/passwd and process file descriptors",
+      "reason": "Actions on Objectives",
+      "related_ioc_uuid": "BC125E13-0400-0000-0000-000000000020",
+      "related_ioc_label": "/bin/bash"
+    }
+  ],
+  "follow_up_investigations": [
+    {
+      "ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "CD3CA6BD-0300-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/usr/sbin/logrotate",
+        "confidence": null,
+        "source": "leader",
+        "event": "logrotate spawned a shell process (/bin/dash) which may indicate log tampering or persistence mechanism",
+        "reason": "Execution",
+        "related_ioc_uuid": "CE3CA6BD-0300-0000-0000-000000000020",
+        "related_ioc_label": "/bin/dash"
+      },
+      "story": {
+        "reason": "Installation",
+        "event": "logrotate spawned /bin/dash shell process to establish persistence through log manipulation",
+        "story": "The logrotate process, typically responsible for managing log file rotation and compression, exhibited anomalous behavior by spawning a shell process (/bin/dash). This deviation from normal operation suggests the legitimate logrotate binary may have been compromised or is being abused to establish persistence on the system.\n\nLogrotate's execution of dash shell provides an attacker with a mechanism to maintain access or execute arbitrary commands during log rotation cycles. This technique allows malicious code to be executed periodically whenever logrotate runs, which typically occurs on a scheduled basis through cron jobs. The shell spawning represents an installation phase activity where the attacker is embedding their persistence mechanism into a trusted system process.\n\nThe use of logrotate for persistence is particularly stealthy because it's a legitimate system utility that runs regularly, making the malicious activity blend in with normal system operations. The attacker has effectively weaponized a trusted system component to maintain their foothold on the compromised host.",
+        "related_ioc_uuid": "CE3CA6BD-0300-0000-0000-000000000020",
+        "related_ioc_label": "/bin/dash",
+        "new_clues": [
+          {
+            "node_uuid": "0100D00F-A66C-1800-0000-00003423B213",
+            "graph_name": "graph_13",
+            "label": "/etc/ld.so.cache",
+            "reason": "May reveal library dependencies or LD_PRELOAD hijacking used to compromise logrotate"
+          },
+          {
+            "node_uuid": "AB3C9CBD-0300-0000-0000-000000000020",
+            "graph_name": "graph_13",
+            "label": "/bin/dash",
+            "reason": "The spawned shell process may have executed additional commands or established reverse shells"
+          },
+          {
+            "node_uuid": "0100D00F-1C00-0400-0000-000048BC3714",
+            "graph_name": "graph_13",
+            "label": "/bin/dash",
+            "reason": "File metadata may show tampering or reveal when the shell binary was accessed/modified"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "0100D00F-A66C-1800-0000-00003423B213",
+          "graph_name": "graph_13",
+          "label": "/etc/ld.so.cache",
+          "reason": "May reveal library dependencies or LD_PRELOAD hijacking used to compromise logrotate"
+        },
+        {
+          "node_uuid": "AB3C9CBD-0300-0000-0000-000000000020",
+          "graph_name": "graph_13",
+          "label": "/bin/dash",
+          "reason": "The spawned shell process may have executed additional commands or established reverse shells"
+        },
+        {
+          "node_uuid": "0100D00F-1C00-0400-0000-000048BC3714",
+          "graph_name": "graph_13",
+          "label": "/bin/dash",
+          "reason": "File metadata may show tampering or reveal when the shell binary was accessed/modified"
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "BD125E13-0400-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/usr/bin/sudo",
+        "confidence": null,
+        "source": "leader",
+        "event": "Sudo process executed sysctl to modify system kernel parameters while writing to terminal and accessing sensitive system files",
+        "reason": "Privilege Escalation",
+        "related_ioc_uuid": "BC125E13-0400-0000-0000-000000000020",
+        "related_ioc_label": "/bin/bash"
+      },
+      "story": {
+        "reason": "Actions on Objectives",
+        "event": "Sudo process modified kernel memory management parameter (/proc/sys/vm/dirty_ratio) while accessing sensitive system files including /etc/passwd and process file descriptors",
+        "story": "The sudo process was used to execute sysctl with elevated privileges, specifically targeting the system's virtual memory dirty ratio parameter. This kernel parameter controls when dirty pages are written to disk, and unauthorized modification could be used to degrade system performance or prepare for data destruction scenarios.\n\nSimultaneously, the process accessed critical system files including /etc/passwd, which could indicate reconnaissance for user accounts or potential backdoor creation. The access to /proc/4797/fd suggests the attacker was investigating or manipulating file descriptors of another running process, potentially to hijack or monitor its activities.\n\nThe combination of kernel parameter modification with sensitive file access while operating through sudo indicates this was part of a coordinated attack to achieve specific objectives, likely focused on system destabilization, persistence establishment, or data exfiltration preparation.",
+        "related_ioc_uuid": "BC125E13-0400-0000-0000-000000000020",
+        "related_ioc_label": "/bin/bash",
+        "new_clues": [
+          {
+            "node_uuid": "0100D00F-E379-1800-0000-000091CF3724",
+            "graph_name": "graph_13",
+            "label": "/etc/passwd",
+            "reason": "Sensitive system file accessed during sudo operation, potential user enumeration or backdoor creation"
+          },
+          {
+            "node_uuid": "03000000-04D7-1400-0000-000000000000",
+            "graph_name": "graph_13",
+            "label": "/proc/4797/fd",
+            "reason": "Process file descriptor access suggests potential process hijacking or monitoring activities"
+          },
+          {
+            "node_uuid": "03000000-4820-0000-0000-000000000000",
+            "graph_name": "graph_13",
+            "label": "/proc/sys/vm/dirty_ratio",
+            "reason": "Kernel parameter modification could indicate system performance degradation or data destruction preparation"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "0100D00F-E379-1800-0000-000091CF3724",
+          "graph_name": "graph_13",
+          "label": "/etc/passwd",
+          "reason": "Sensitive system file accessed during sudo operation, potential user enumeration or backdoor creation"
+        },
+        {
+          "node_uuid": "03000000-04D7-1400-0000-000000000000",
+          "graph_name": "graph_13",
+          "label": "/proc/4797/fd",
+          "reason": "Process file descriptor access suggests potential process hijacking or monitoring activities"
+        },
+        {
+          "node_uuid": "03000000-4820-0000-0000-000000000000",
+          "graph_name": "graph_13",
+          "label": "/proc/sys/vm/dirty_ratio",
+          "reason": "Kernel parameter modification could indicate system performance degradation or data destruction preparation"
+        }
+      ]
+    }
+  ],
+  "follow_up_clues": [
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "0100D00F-A66C-1800-0000-00003423B213",
+        "node_type": "file",
+        "label": "/etc/ld.so.cache",
+        "predicted_class": "file::/etc/ld.so.cache",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "Target node shows logrotate access (7 events) not present in reference, but this is expected variation in system activity",
+            "Both show normal system process patterns including cron, bash, sshd, and desktop applications"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Both target and reference show EVENT_OPEN from standard system processes: cron, bash, dash, sshd, cupsd, etc.",
+          "Access patterns match expected system library cache behavior - multiple processes opening shared cache file",
+          "No unusual process interactions or anomalous access patterns detected"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "The investigator's concern about LD_PRELOAD hijacking is noted, but the observed access patterns are consistent with normal system operation. /etc/ld.so.cache is a legitimate system file accessed by many processes during library resolution."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "AB3C9CBD-0300-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/bin/dash",
+        "predicted_class": "subject::/bin/dash",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 3,
+          "differences": [
+            "Target node shows logrotate-specific activity (writing to /var/lib/logrotate/status.clean, cloning logrotate processes)",
+            "Reference nodes show different parentage (fluxbox, cron) and different file operations",
+            "Target node has EVENT_CONNECT to netflow which references lack"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Normal shell process behavior: EVENT_CLONE spawning 7 logrotate child processes",
+          "Standard file operations: reading logrotate config files in /etc/logrotate.d/",
+          "Legitimate log file writes to /var/lib/logrotate/status.clean",
+          "Consistent with system maintenance activity, not malicious execution"
+        ],
+        "red_flags": [
+          "Investigator concern about reverse shells not supported by actual network connections",
+          "EVENT_CONNECT to LOCAL:0->NA:0 appears to be local socket activity, not external"
+        ],
+        "confidence": 0.85,
+        "notes": "The /bin/dash process appears to be legitimately spawned by logrotate for log rotation tasks. The EVENT_CONNECT is local socket communication, not indicative of reverse shell activity. No anomalous command execution or network exfiltration observed."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "0100D00F-1C00-0400-0000-000048BC3714",
+        "node_type": "file",
+        "label": "/bin/dash",
+        "predicted_class": "file::/bin/dash",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 1,
+          "differences": [
+            "Target shows EVENT_EXECUTE from cron, sshd, bash, anacron, logrotate - consistent with benign reference patterns",
+            "Reference graph_3::/bin/dash shows similar execution patterns with cron, sshd, and dash itself",
+            "Both exhibit normal system process execution behavior"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Target /bin/dash executed by standard system processes: cron (19x), sshd (99x), bash (6x), anacron, logrotate (2x)",
+          "Benign reference graph_3 shows /bin/dash executed by similar system processes: cron (25x), sshd (2x), dash itself (275x)",
+          "Execution patterns align with normal system shell usage for scheduled tasks and remote sessions"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "The investigator's concern about file metadata tampering cannot be verified with the available behavioral graph data. The execution patterns observed are consistent with normal system operation. No anomalous behavior detected in the graph relationships."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "0100D00F-E379-1800-0000-000091CF3724",
+        "node_type": "file",
+        "label": "/etc/passwd",
+        "predicted_class": "file::/etc/passwd",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS search unavailable - cannot perform similarity comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "Target has fewer OPEN events (15 subjects) vs reference (30+ subjects)",
+            "Target has only 2 READ events vs reference's 3 READ events",
+            "Both show normal system processes accessing /etc/passwd"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Both target and reference show /etc/passwd accessed by legitimate system processes: cupsd, cron, dhclient, bash, fluxbox, firefox, sshd, sudo",
+          "READ operations in both cases are minimal and from legitimate processes (fluxbox, dash)",
+          "No unusual processes or suspicious access patterns detected compared to benign reference"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "The access patterns to /etc/passwd are consistent with normal system operations. The investigator's concern about 'sudo operation' appears overstated - sudo accessing /etc/passwd is normal for user authentication and privilege escalation verification."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "03000000-04D7-1400-0000-000000000000",
+        "node_type": "file",
+        "label": "/proc/4797/fd",
+        "predicted_class": "file::/proc/4797/fd",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A (unavailable)",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label '/proc/4797/fd' found for comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Single EVENT_OPEN edge from /proc/4797/fd to /usr/bin/sudo",
+          "Standard process file descriptor directory access pattern",
+          "No suspicious operations like EVENT_MODIFY, EVENT_CREATE, or EVENT_DELETE observed"
+        ],
+        "red_flags": [
+          "Investigator reason mentions 'potential process hijacking' but no supporting evidence in actual graph behavior"
+        ],
+        "confidence": 0.85,
+        "notes": "While /proc/[pid]/fd access can be suspicious in specific attack scenarios, the isolated EVENT_OPEN operation by sudo appears to be legitimate process file descriptor inspection. Without additional malicious operations or unusual access patterns, this appears to be normal system activity."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "03000000-4820-0000-0000-000000000000",
+        "node_type": "file",
+        "label": "/proc/sys/vm/dirty_ratio",
+        "predicted_class": "file::/proc/sys/vm/dirty_ratio",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "Target node has additional EVENT_READ and EVENT_OPEN from /bin/bash not present in reference"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Core access pattern matches benign reference: EVENT_OPEN -> /usr/bin/sudo -> EVENT_WRITE",
+          "/bin/bash interactions are consistent with legitimate system administration (bash invoking sudo to modify kernel parameters)",
+          "No suspicious process chains or unusual privilege escalation patterns"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "While investigator flagged kernel parameter modification as potentially suspicious, the observed access pattern aligns with legitimate system administration. The /bin/bash -> sudo -> file modification chain is typical for authorized configuration changes. No evidence of data destruction preparation or malicious intent."
+      },
+      "stored_ioc": null
+    }
+  ]
+}

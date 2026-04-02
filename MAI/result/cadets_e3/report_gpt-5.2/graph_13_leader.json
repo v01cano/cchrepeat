@@ -1,0 +1,1279 @@
+{
+  "graph_name": "graph_13",
+  "assessment": {
+    "attack_story": "Graph_13 shows a web-server–centric intrusion on host 128.55.12.73 where the nginx process (11C65665-3DC3-11E8-A5CA-3FA3753A265A) handled inbound traffic on :80 and then wrote a transient executable to /tmp (/tmp/pEja72mA, E5A15412-68E0-FD54-A068-DD6114FD9040). That dropped file was executed by the subject pEja72mA (4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A), which immediately initiated outbound HTTP to 53.158.101.118:80 (netflow 4FB30E44-3F1C-11E8-A5CB-3FA3753A265A) and interacted with /dev/random while writing an injection-themed log (/tmp/injectLog.txt, 44CE72F2-30C7-E55C-8730-450E5CE558AE), consistent with post-exploitation tooling and defense evasion/credential access behavior. In parallel or subsequent activity, ipop3d (800D270A-3F3A-11E8-A5CB-3FA3753A265A and 8B13F2F0-3F47-11E8-A5CB-3FA3753A265A) executed and supported external POP3 sessions from 128.55.12.73:110 to an external client (128.55.12.118 on high ports) while performing DNS queries to 128.55.12.10:53, suggesting either abuse of the POP3 service for remote interaction/data movement or attacker-enabled service access after initial foothold. The core linkage is: nginx -> writes /tmp/pEja72mA -> execution as pEja72mA -> outbound HTTP C2 and injection logging, with additional suspicious external POP3 sessions via ipop3d that may represent a secondary channel or actions-on-objectives.",
+    "phase_assignments": [
+      {
+        "node_uuid": "11C65665-3DC3-11E8-A5CA-3FA3753A265A",
+        "phase": "Delivery",
+        "evidence": "nginx handled inbound traffic on 128.55.12.73:80 and then wrote /tmp/pEja72mA (related_ioc: E5A15412-68E0-FD54-A068-DD6114FD9040), indicating payload delivery via the web-facing service context."
+      },
+      {
+        "node_uuid": "E5A15412-68E0-FD54-A068-DD6114FD9040",
+        "phase": "Exploitation",
+        "evidence": "nginx wrote /tmp/pEja72mA and the file was executed; execution from a transient /tmp artifact dropped by a web process is consistent with successful exploitation of a web entry point leading to code execution (related_ioc: None nginx)."
+      },
+      {
+        "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+        "phase": "Command & Control",
+        "evidence": "Subject pEja72mA executed /tmp/pEja72mA (related_ioc) and initiated outbound HTTP traffic to 53.158.101.118:80 while performing suspicious runtime actions (/dev/random usage, log writes), consistent with an active implant establishing C2."
+      },
+      {
+        "node_uuid": "4FB30E44-3F1C-11E8-A5CB-3FA3753A265A",
+        "phase": "Command & Control",
+        "evidence": "Netflow shows 128.55.12.73:63341 -> 53.158.101.118:80 outbound HTTP, directly tied via related_ioc to pEja72mA execution (4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A)."
+      },
+      {
+        "node_uuid": "44CE72F2-30C7-E55C-8730-450E5CE558AE",
+        "phase": "Actions on Objectives",
+        "evidence": "pEja72mA wrote /tmp/injectLog.txt; the filename and context strongly suggest process injection workflow logging (post-compromise activity potentially enabling credential access/defense evasion), which is aligned with attacker objectives after foothold."
+      },
+      {
+        "node_uuid": "800D270A-3F3A-11E8-A5CB-3FA3753A265A",
+        "phase": "Actions on Objectives",
+        "evidence": "ipop3d executed, performed DNS query to 128.55.12.10:53, and exchanged POP3 traffic from 128.55.12.73:110 to 128.55.12.118:45299 (related_ioc netflow), suggesting remote interaction/data movement over POP3 beyond typical internal-only behavior."
+      },
+      {
+        "node_uuid": "8B13F2F0-3F47-11E8-A5CB-3FA3753A265A",
+        "phase": "Actions on Objectives",
+        "evidence": "ipop3d executed, performed DNS to 128.55.12.10:53, and wrote data over POP3 session 128.55.12.73:110 -> 128.55.12.118:55490 (related_ioc: /usr/local/libexec/ipop3d), consistent with potential exfil/interactive access via POP3."
+      }
+    ],
+    "missing_phases": [
+      {
+        "phase": "Reconnaissance",
+        "hypothesis": "No explicit scanning/enumeration IOCs are present in this graph; recon may have occurred externally (not logged) or earlier than the captured window."
+      },
+      {
+        "phase": "Weaponization",
+        "hypothesis": "We see payload drop/execution but no evidence of attacker staging/build steps (e.g., exploit kit, script generation, compilation); weaponization likely occurred off-host."
+      },
+      {
+        "phase": "Installation",
+        "hypothesis": "There is execution and possible injection activity, but no clear persistence artifacts (cron/systemd service, modified binaries, new user, autoruns). The implant may be memory-resident/temporary or persistence is outside this dataset."
+      }
+    ],
+    "follow_up_requests": [
+      {
+        "phase": "Delivery",
+        "node_uuid": "11C65665-3DC3-11E8-A5CA-3FA3753A265A",
+        "reason": "Confirm the inbound request(s) that immediately preceded writing /tmp/pEja72mA (URI, source IP, user-agent, upload endpoint, HTTP method) and whether nginx is a legitimate binary/process or an attacker-masqueraded process."
+      },
+      {
+        "phase": "Exploitation",
+        "node_uuid": "E5A15412-68E0-FD54-A068-DD6114FD9040",
+        "reason": "Acquire and detonate/hash /tmp/pEja72mA; identify whether it is an ELF, script, or dropper; extract IOCs (domains/paths/user-agent) to validate exploitation path and second-stage behavior."
+      },
+      {
+        "phase": "Command & Control",
+        "node_uuid": "4FB30E44-3F1C-11E8-A5CB-3FA3753A265A",
+        "reason": "Inspect full HTTP telemetry for 53.158.101.118:80 (SNI/Host header, URI paths, response sizes, periodicity) to determine beaconing vs. download/exfil; correlate exact timestamps to pEja72mA runtime."
+      },
+      {
+        "phase": "Actions on Objectives",
+        "node_uuid": "44CE72F2-30C7-E55C-8730-450E5CE558AE",
+        "reason": "Collect /tmp/injectLog.txt contents and correlate with process tree and target PIDs to confirm injection targets, credential material access, or lateral movement tooling."
+      },
+      {
+        "phase": "Installation",
+        "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+        "reason": "Check for persistence mechanisms created by pEja72mA (cron/systemd/init scripts, new binaries in /usr/local/bin, SSH authorized_keys changes) and memory-resident components; current graph shows execution but not persistence."
+      },
+      {
+        "phase": "Actions on Objectives",
+        "node_uuid": "800D270A-3F3A-11E8-A5CB-3FA3753A265A",
+        "reason": "Validate whether ipop3d activity is legitimate service usage or attacker-controlled: confirm authentication logs, mailbox access patterns, volume of transferred data, and whether 128.55.12.118 is an expected client; tie POP3 sessions to any suspicious account usage."
+      },
+      {
+        "phase": "Actions on Objectives",
+        "node_uuid": "8B13F2F0-3F47-11E8-A5CB-3FA3753A265A",
+        "reason": "Compare the two ipop3d executions/sessions to determine if they represent normal daemon handling vs. anomalous execution (e.g., spawned by unexpected parent, unusual arguments, nonstandard binary at /usr/local/libexec/ipop3d)."
+      }
+    ],
+    "false_iocs": []
+  },
+  "final_iocs": [
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "800D270A-3F3A-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None ipop3d",
+      "confidence": null,
+      "source": "leader",
+      "event": "Executed /usr/local/libexec/ipop3d and serviced an external POP3 session (128.55.12.73:110 -> 128.55.12.118:45299) while performing DNS lookup activity to 128.55.12.10:53, consistent with mailbox access and potential data retrieval/exfiltration via POP3.",
+      "reason": "Actions on Objectives (data access/exfiltration over a service endpoint)",
+      "related_ioc_uuid": "800D0FE9-3F3A-11E8-A5CB-3FA3753A265A",
+      "related_ioc_label": "128.55.12.73:110->128.55.12.118:45299"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "8B13F2F0-3F47-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None ipop3d",
+      "confidence": null,
+      "source": "leader",
+      "event": "Executed /usr/local/libexec/ipop3d and used it to resolve an external host via DNS (128.55.12.10:53) and transmit data over a POP3 session (128.55.12.73:110 -> 128.55.12.118:55490), consistent with abuse of POP3 for data movement/exfiltration rather than normal local mail servicing.",
+      "reason": "Actions on Objectives",
+      "related_ioc_uuid": "C0673518-10D2-B653-9210-73DC43B67299",
+      "related_ioc_label": "/usr/local/libexec/ipop3d"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "4FB30E44-3F1C-11E8-A5CB-3FA3753A265A",
+      "node_type": "netflow",
+      "label": "128.55.12.73:63341->53.158.101.118:80",
+      "confidence": null,
+      "source": "leader",
+      "event": "128.55.12.73 initiated an outbound HTTP connection from ephemeral port 63341 to external 53.158.101.118:80, consistent with C2 callback/beacon traffic associated with process 'pEja72mA'.",
+      "reason": "Command and Control (C2) - the infected host established an outbound HTTP session to an external IP on port 80, a common pattern for malware beacons/callbacks and HTTP-based tasking rather than normal internal service traffic.",
+      "related_ioc_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+      "related_ioc_label": "None pEja72mA"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "E5A15412-68E0-FD54-A068-DD6114FD9040",
+      "node_type": "file",
+      "label": "/tmp/pEja72mA",
+      "confidence": null,
+      "source": "leader",
+      "event": "nginx wrote /tmp/pEja72mA and the dropped file was executed as process pEja72mA.",
+      "reason": "Exploitation — nginx created a transient executable in /tmp and it was immediately executed, indicating successful remote code execution through the web server (payload/dropper written by the exploited service, then launched).",
+      "related_ioc_uuid": "11C65665-3DC3-11E8-A5CA-3FA3753A265A",
+      "related_ioc_label": "None nginx"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "44CE72F2-30C7-E55C-8730-450E5CE558AE",
+      "node_type": "file",
+      "label": "/tmp/injectLog.txt",
+      "confidence": null,
+      "source": "leader",
+      "event": "Process 'None pEja72mA' wrote /tmp/injectLog.txt to record outcomes/artifacts of a suspected process-injection attempt.",
+      "reason": "Actions on Objectives (reason: writing an 'injectLog' artifact strongly suggests the attacker is validating/recording the outcome of a process-injection operation, which is typically performed to execute payloads inside another process, access sensitive process memory, or maintain stealth/persistence while achieving the objective)",
+      "related_ioc_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+      "related_ioc_label": "None pEja72mA"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "11C65665-3DC3-11E8-A5CA-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None nginx",
+      "confidence": null,
+      "source": "leader",
+      "event": "nginx-handling inbound HTTP on 128.55.12.73:80 wrote a suspicious transient payload to /tmp/pEja72mA and then initiated outbound HTTP connections to 76.56.184.25:80 and 155.162.39.48:80.",
+      "reason": "Delivery — a web-facing (nginx-labeled) process received inbound HTTP traffic on 128.55.12.73:80 and, in close temporal proximity, wrote a transient artifact to /tmp (/tmp/pEja72mA). This pattern fits delivery of an exploit payload or uploaded dropper via HTTP, prior to later C2/fetch behavior.",
+      "related_ioc_uuid": "E5A15412-68E0-FD54-A068-DD6114FD9040",
+      "related_ioc_label": "/tmp/pEja72mA"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None pEja72mA",
+      "confidence": null,
+      "source": "leader",
+      "event": "Executed /tmp/pEja72mA, read from /dev/random for entropy, wrote /tmp/injectLog.txt, and initiated outbound HTTP traffic to 53.158.101.118:80 (C2 bootstrap during install/init).",
+      "reason": "Installation: after execution from /tmp, the process behaves like an implant preparing/performing setup actions (entropy collection + logging) while also reaching out to external infrastructure, consistent with installing and initializing a malicious component that may later persist.",
+      "related_ioc_uuid": "E5A15412-68E0-FD54-A068-DD6114FD9040",
+      "related_ioc_label": "/tmp/pEja72mA"
+    }
+  ],
+  "follow_up_investigations": [
+    {
+      "ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "11C65665-3DC3-11E8-A5CA-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None nginx",
+        "confidence": null,
+        "source": "leader",
+        "event": "nginx-labeled process established external HTTP sessions (to 76.56.184.25 and 155.162.39.48) and wrote a transient payload/artifact to /tmp/pEja72mA while handling inbound traffic on 128.55.12.73:80.",
+        "reason": "Command and Control (C2) / Exfiltration: the \"None nginx\" subject behaves like an nginx worker but initiates outbound HTTP connections to multiple external IPs and writes a suspicious temp file, consistent with a web-facing process being abused to beacon or fetch second-stage content.",
+        "related_ioc_uuid": "E5A15412-68E0-FD54-A068-DD6114FD9040",
+        "related_ioc_label": "/tmp/pEja72mA"
+      },
+      "story": {
+        "reason": "Delivery — a web-facing (nginx-labeled) process received inbound HTTP traffic on 128.55.12.73:80 and, in close temporal proximity, wrote a transient artifact to /tmp (/tmp/pEja72mA). This pattern fits delivery of an exploit payload or uploaded dropper via HTTP, prior to later C2/fetch behavior.",
+        "event": "nginx-handling inbound HTTP on 128.55.12.73:80 wrote a suspicious transient payload to /tmp/pEja72mA and then initiated outbound HTTP connections to 76.56.184.25:80 and 155.162.39.48:80.",
+        "story": "The confirmed IOC is the subject \"None nginx\" in graph_13. Its neighborhood shows it behaving like a web server process: it writes to /var/log/nginx-access.log and /var/log/nginx-error.log and participates in a server-side flow (128.55.12.73:80 -> 25.159.96.207:58625) consistent with handling an inbound client connection.\n\nWhat makes this nginx-labeled subject malicious is the tight coupling between inbound HTTP handling and creation of a short-lived /tmp artifact. The process performs EVENT_OPEN/WRITE/CLOSE on /tmp/pEja72mA, which is not typical for standard nginx request handling unless specifically configured (e.g., client_body_temp_path), and the filename pattern looks random/transient rather than an nginx-managed temp naming convention. This indicates a likely delivered payload (uploaded content, exploit output, or a staged file) written during or immediately after a suspicious HTTP request.\n\nAfter (or around) that file write activity, the same subject initiates outbound HTTP sessions from the server IP to two distinct external IPs (76.56.184.25:80 and 155.162.39.48:80). Web servers do not ordinarily beacon to arbitrary external HTTP endpoints as part of serving inbound traffic. Combined with the /tmp drop, this suggests a Delivery-to-next-stage transition: the inbound request delivers or triggers creation of /tmp/pEja72mA, and the process then reaches out to external infrastructure to fetch a second stage, report success, or retrieve commands.\n\nLeader focus on Delivery: the clearest Delivery signal here is the inbound connection on 128.55.12.73:80 (peer 25.159.96.207:58625) that likely precedes the /tmp write. To confirm the exact preceding request (method/URI/user-agent/source IP), the most direct pivot is to the nginx access/error logs that this subject wrote, and to the specific netflow representing that inbound session. Separately, to assess whether this is legitimate nginx vs masquerade, pivoting to the subject’s executable metadata (path, hash, parent) is required (not present in this snapshot), but the anomalous outbound HTTP plus /tmp artifact already strongly indicates compromise/abuse.",
+        "related_ioc_uuid": "E5A15412-68E0-FD54-A068-DD6114FD9040",
+        "related_ioc_label": "/tmp/pEja72mA",
+        "new_clues": [
+          {
+            "node_uuid": "937BA111-3F1B-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_13",
+            "label": "128.55.12.73:80->25.159.96.207:58625",
+            "reason": "This is the inbound client session handled by the nginx-labeled subject; it is the best candidate for the request that immediately preceded creation of /tmp/pEja72mA (Delivery confirmation: source IP, timing, request characteristics)."
+          },
+          {
+            "node_uuid": "000536C6-0C8E-175E-8E0C-C1F5FE178C7C",
+            "graph_name": "graph_13",
+            "label": "/var/log/nginx-access.log",
+            "reason": "The subject writes to the access log; parsing the exact timestamp around the /tmp/pEja72mA write should reveal the delivering request (URI, method, source IP, user-agent, status, bytes, possibly upload endpoint)."
+          },
+          {
+            "node_uuid": "CC47847C-4B33-915B-B34B-79E64B9162AE",
+            "graph_name": "graph_13",
+            "label": "/var/log/nginx-error.log",
+            "reason": "Errors around the time of /tmp/pEja72mA creation may capture exploitation artifacts (e.g., malformed requests, upstream errors, module crashes) and help validate whether nginx was exploited or replaced/masqueraded."
+          },
+          {
+            "node_uuid": "937BE863-3F1B-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_13",
+            "label": "128.55.12.73:49722->76.56.184.25:80",
+            "reason": "Outbound HTTP from a webserver process is anomalous; pivoting can identify if it fetched content (second stage) or beaconed after Delivery, and whether the timing matches the /tmp file write."
+          },
+          {
+            "node_uuid": "93A2D6AC-3F1B-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_13",
+            "label": "128.55.12.73:27115->155.162.39.48:80",
+            "reason": "A second distinct outbound HTTP destination suggests staged retrieval or C2 redundancy; correlating with /tmp/pEja72mA creation can validate delivery->fetch workflow."
+          },
+          {
+            "node_uuid": "93A5B33F-3F1B-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_13",
+            "label": "127.0.0.1:20093->127.0.0.1:9000",
+            "reason": "Local loopback traffic implies nginx may be proxying to an internal service (e.g., php-fpm/upstream). If the delivery request targeted an upload/execute endpoint, the upstream on :9000 may be where exploitation occurred, helping confirm the delivery vector."
+          }
+        ],
+        "confidence": 0.78
+      },
+      "new_clues": [
+        {
+          "node_uuid": "937BA111-3F1B-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_13",
+          "label": "128.55.12.73:80->25.159.96.207:58625",
+          "reason": "This is the inbound client session handled by the nginx-labeled subject; it is the best candidate for the request that immediately preceded creation of /tmp/pEja72mA (Delivery confirmation: source IP, timing, request characteristics)."
+        },
+        {
+          "node_uuid": "000536C6-0C8E-175E-8E0C-C1F5FE178C7C",
+          "graph_name": "graph_13",
+          "label": "/var/log/nginx-access.log",
+          "reason": "The subject writes to the access log; parsing the exact timestamp around the /tmp/pEja72mA write should reveal the delivering request (URI, method, source IP, user-agent, status, bytes, possibly upload endpoint)."
+        },
+        {
+          "node_uuid": "CC47847C-4B33-915B-B34B-79E64B9162AE",
+          "graph_name": "graph_13",
+          "label": "/var/log/nginx-error.log",
+          "reason": "Errors around the time of /tmp/pEja72mA creation may capture exploitation artifacts (e.g., malformed requests, upstream errors, module crashes) and help validate whether nginx was exploited or replaced/masqueraded."
+        },
+        {
+          "node_uuid": "937BE863-3F1B-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_13",
+          "label": "128.55.12.73:49722->76.56.184.25:80",
+          "reason": "Outbound HTTP from a webserver process is anomalous; pivoting can identify if it fetched content (second stage) or beaconed after Delivery, and whether the timing matches the /tmp file write."
+        },
+        {
+          "node_uuid": "93A2D6AC-3F1B-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_13",
+          "label": "128.55.12.73:27115->155.162.39.48:80",
+          "reason": "A second distinct outbound HTTP destination suggests staged retrieval or C2 redundancy; correlating with /tmp/pEja72mA creation can validate delivery->fetch workflow."
+        },
+        {
+          "node_uuid": "93A5B33F-3F1B-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_13",
+          "label": "127.0.0.1:20093->127.0.0.1:9000",
+          "reason": "Local loopback traffic implies nginx may be proxying to an internal service (e.g., php-fpm/upstream). If the delivery request targeted an upload/execute endpoint, the upstream on :9000 may be where exploitation occurred, helping confirm the delivery vector."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "E5A15412-68E0-FD54-A068-DD6114FD9040",
+        "node_type": "file",
+        "label": "/tmp/pEja72mA",
+        "confidence": null,
+        "source": "leader",
+        "event": "nginx wrote /tmp/pEja72mA and the resulting file was executed (process pEja72mA).",
+        "reason": "Execution — a transient file in /tmp was written by nginx and then executed as a process, consistent with a dropped payload/webshell leading to code execution.",
+        "related_ioc_uuid": "11C65665-3DC3-11E8-A5CA-3FA3753A265A",
+        "related_ioc_label": "None nginx"
+      },
+      "story": {
+        "reason": "Exploitation — nginx created a transient executable in /tmp and it was immediately executed, indicating successful remote code execution through the web server (payload/dropper written by the exploited service, then launched).",
+        "event": "nginx wrote /tmp/pEja72mA and the dropped file was executed as process pEja72mA.",
+        "story": "The file /tmp/pEja72mA is a high-fidelity exploitation artifact because it bridges the web-facing service (nginx) and a new execution context. Nginx does not normally author and execute random-named binaries/scripts from /tmp; this pattern strongly implies an attacker gained the ability to run commands in the nginx worker context (via webshell, vulnerable module, unsafe CGI/FastCGI handling, deserialization, or command injection in an upstream application) and used that access to stage a payload.\n\nThe observed sequence—nginx opens the file, writes content, closes it, and then a new process (pEja72mA) executes—matches a classic drop-and-exec technique used after initial foothold. The random-looking filename under /tmp suggests the attacker wanted a disposable staging location and to evade casual operator detection. This is best categorized as Exploitation in the kill chain because it represents the concrete point where a remote-facing service’s context is abused to achieve code execution and spawn attacker-controlled code.\n\nNext validation should focus on the contents and type of /tmp/pEja72mA (ELF vs shell script vs downloader) and its runtime behavior: whether it establishes outbound C2, downloads a second stage, or performs local discovery/credential theft. Hashing and detonating the file (or extracting strings) will likely yield follow-on IOCs (domains, URIs, user-agent strings, hardcoded IPs, mutex/lockfiles) that connect this exploitation artifact to persistence and command-and-control phases.",
+        "related_ioc_uuid": "11C65665-3DC3-11E8-A5CA-3FA3753A265A",
+        "related_ioc_label": "None nginx",
+        "new_clues": [
+          {
+            "node_uuid": "11C65665-3DC3-11E8-A5CA-3FA3753A265A",
+            "graph_name": "graph_13",
+            "label": "None nginx",
+            "reason": "The writing process is nginx; tracing its parent process, command line, worker user, listening sockets, and recent request handling can identify the vulnerable endpoint or webshell route that enabled the drop of /tmp/pEja72mA."
+          },
+          {
+            "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_13",
+            "label": "None pEja72mA",
+            "reason": "The executed subject represents the payload runtime; its subsequent child processes, network connections, file writes (e.g., additional /tmp artifacts), and any privilege changes will reveal second-stage behavior and additional IOCs."
+          }
+        ],
+        "confidence": 0.86
+      },
+      "new_clues": [
+        {
+          "node_uuid": "11C65665-3DC3-11E8-A5CA-3FA3753A265A",
+          "graph_name": "graph_13",
+          "label": "None nginx",
+          "reason": "The writing process is nginx; tracing its parent process, command line, worker user, listening sockets, and recent request handling can identify the vulnerable endpoint or webshell route that enabled the drop of /tmp/pEja72mA."
+        },
+        {
+          "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_13",
+          "label": "None pEja72mA",
+          "reason": "The executed subject represents the payload runtime; its subsequent child processes, network connections, file writes (e.g., additional /tmp artifacts), and any privilege changes will reveal second-stage behavior and additional IOCs."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "4FB30E44-3F1C-11E8-A5CB-3FA3753A265A",
+        "node_type": "netflow",
+        "label": "128.55.12.73:63341->53.158.101.118:80",
+        "confidence": null,
+        "source": "leader",
+        "event": "Host 128.55.12.73 initiated an outbound HTTP session (src port 63341) to external address 53.158.101.118:80, consistent with malware callback/C2 over HTTP.",
+        "reason": "Command and Control (C2) / Exfiltration over Web (HTTP) - an internal host (128.55.12.73) initiated an outbound HTTP connection to an external IP (53.158.101.118) from a high ephemeral source port, consistent with a beacon/callback channel or staging for data movement rather than a benign server-to-server flow.",
+        "related_ioc_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+        "related_ioc_label": "None pEja72mA"
+      },
+      "story": {
+        "reason": "Command and Control (C2) - the infected host established an outbound HTTP session to an external IP on port 80, a common pattern for malware beacons/callbacks and HTTP-based tasking rather than normal internal service traffic.",
+        "event": "128.55.12.73 initiated an outbound HTTP connection from ephemeral port 63341 to external 53.158.101.118:80, consistent with C2 callback/beacon traffic associated with process 'pEja72mA'.",
+        "story": "This IOC is a netflow record showing internal host 128.55.12.73 opening an outbound TCP session (src port 63341) to 53.158.101.118 over HTTP (destination port 80). The flow is directly linked in the graph to the subject/process labeled \"None pEja72mA\" via EVENT_RECVFROM/EVENT_SENDTO, indicating that the pEja72mA execution context is responsible for the network communication.\n\nIn the kill chain, this maps best to Command & Control: once malware is running, it often establishes outbound HTTP sessions to a fixed external IP to (1) beacon status, (2) retrieve instructions/payloads, or (3) upload results. The use of a high ephemeral source port is normal for clients, but the risk indicator is the combination of an unknown subject (pEja72mA), an external IP destination, and the direct process-to-network linkage, which is characteristic of a callback channel.\n\nTo determine whether this is periodic beaconing vs. staging/download/exfil, the most valuable next step is to pivot from this netflow edge into full HTTP telemetry for 53.158.101.118:80 (Host header/SNI if present, URI path/query, user-agent, response codes, byte counts, and timing). Correlating those timestamps with the runtime window of pEja72mA will help validate that the process initiated the session and whether it repeated with consistent intervals (beacon) or transferred larger volumes (payload download/exfil).",
+        "related_ioc_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+        "related_ioc_label": "None pEja72mA",
+        "new_clues": [
+          {
+            "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_13",
+            "label": "None pEja72mA",
+            "reason": "This subject is the direct neighbor that generated/received the network events (EVENT_RECVFROM/EVENT_SENDTO). Pivoting on it should reveal additional outbound connections, parent process lineage, and potential dropped files that explain the C2 behavior."
+          },
+          {
+            "node_uuid": "4FB30E44-3F1C-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_13",
+            "label": "128.55.12.73:63341->53.158.101.118:80",
+            "reason": "Use this exact flow as an anchor to query for adjacent HTTP metadata/IDS/proxy events at the same timestamp (Host header, URI, user-agent, response size, repetition). Those features distinguish beaconing from download/exfil and can confirm malware-like patterns."
+          }
+        ],
+        "confidence": 0.74
+      },
+      "new_clues": [
+        {
+          "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_13",
+          "label": "None pEja72mA",
+          "reason": "This subject is the direct neighbor that generated/received the network events (EVENT_RECVFROM/EVENT_SENDTO). Pivoting on it should reveal additional outbound connections, parent process lineage, and potential dropped files that explain the C2 behavior."
+        },
+        {
+          "node_uuid": "4FB30E44-3F1C-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_13",
+          "label": "128.55.12.73:63341->53.158.101.118:80",
+          "reason": "Use this exact flow as an anchor to query for adjacent HTTP metadata/IDS/proxy events at the same timestamp (Host header, URI, user-agent, response size, repetition). Those features distinguish beaconing from download/exfil and can confirm malware-like patterns."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "44CE72F2-30C7-E55C-8730-450E5CE558AE",
+        "node_type": "file",
+        "label": "/tmp/injectLog.txt",
+        "confidence": null,
+        "source": "leader",
+        "event": "Process 'None pEja72mA' wrote /tmp/injectLog.txt, likely recording results/artifacts of a process-injection attempt.",
+        "reason": "Defense Evasion / Credential Access (reason: creation of an injection log in /tmp is consistent with tracking a code-injection workflow and/or capturing sensitive runtime data; the filename strongly implies process injection activity and logging is commonly used to validate/record injection outcomes or harvested artifacts)",
+        "related_ioc_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+        "related_ioc_label": "None pEja72mA"
+      },
+      "story": {
+        "reason": "Actions on Objectives (reason: writing an 'injectLog' artifact strongly suggests the attacker is validating/recording the outcome of a process-injection operation, which is typically performed to execute payloads inside another process, access sensitive process memory, or maintain stealth/persistence while achieving the objective)",
+        "event": "Process 'None pEja72mA' wrote /tmp/injectLog.txt to record outcomes/artifacts of a suspected process-injection attempt.",
+        "story": "The file /tmp/injectLog.txt is an on-host artifact created via an EVENT_WRITE by the process labeled 'None pEja72mA'. The filename and location are highly indicative: attackers commonly write ad-hoc logs into /tmp during active operations to confirm whether code injection succeeded, to record target process identifiers (PIDs), and to capture runtime results (e.g., errors, addresses, tokens, or harvested material) without relying on standard system logging.\n\nGiven the leader guidance to focus on Actions on Objectives, this IOC is best interpreted as evidence of the \"operationalization\" step of an injection workflow—after initial execution and/or defense evasion steps. A process-injection tool typically enumerates candidate target processes, selects a PID (often privileged or long-lived), attempts memory allocation/write/remote thread creation or similar, then logs success/failure and any retrieved data. The creation of an injection-specific log indicates the actor is actively validating their objective-driven action (executing in another process context and potentially accessing sensitive memory/credentials), rather than merely staging tooling.\n\nTo confirm malicious behavior beyond inference, the highest-value validation is to collect and review /tmp/injectLog.txt contents and correlate any PIDs, process names, usernames, or error strings to the process tree around 'None pEja72mA'. If the log contains target PIDs that correspond to authentication/agent processes (e.g., sshd, systemd, browser processes, agent daemons), or indicates token/credential access, it would directly substantiate credential access and/or execution within trusted processes as the operational objective.",
+        "related_ioc_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+        "related_ioc_label": "None pEja72mA",
+        "new_clues": [
+          {
+            "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_13",
+            "label": "None pEja72mA",
+            "reason": "Writer process of /tmp/injectLog.txt; pivoting to its process tree, command line, parent/child processes, and any memory/process-access events is the fastest way to identify the injection target and the attacker’s objective."
+          },
+          {
+            "node_uuid": "44CE72F2-30C7-E55C-8730-450E5CE558AE",
+            "graph_name": "graph_13",
+            "label": "/tmp/injectLog.txt",
+            "reason": "Collect file contents and metadata (timestamps, size, permissions). Contents may include target PID(s), process names, error codes, injected module names, or harvested artifacts that directly confirm injection and objective (credential/material access)."
+          }
+        ],
+        "confidence": 0.78
+      },
+      "new_clues": [
+        {
+          "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_13",
+          "label": "None pEja72mA",
+          "reason": "Writer process of /tmp/injectLog.txt; pivoting to its process tree, command line, parent/child processes, and any memory/process-access events is the fastest way to identify the injection target and the attacker’s objective."
+        },
+        {
+          "node_uuid": "44CE72F2-30C7-E55C-8730-450E5CE558AE",
+          "graph_name": "graph_13",
+          "label": "/tmp/injectLog.txt",
+          "reason": "Collect file contents and metadata (timestamps, size, permissions). Contents may include target PID(s), process names, error codes, injected module names, or harvested artifacts that directly confirm injection and objective (credential/material access)."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None pEja72mA",
+        "confidence": null,
+        "source": "leader",
+        "event": "Executed /tmp/pEja72mA and initiated outbound HTTP traffic to 53.158.101.118:80 while interacting with /dev/random and writing /tmp/injectLog.txt.",
+        "reason": "Command and Control (C2) / Execution: the subject executes a payload from /tmp and immediately performs outbound HTTP communications while generating entropy and writing an injection log, consistent with a running implant establishing C2 and/or staging follow-on actions.",
+        "related_ioc_uuid": "E5A15412-68E0-FD54-A068-DD6114FD9040",
+        "related_ioc_label": "/tmp/pEja72mA"
+      },
+      "story": {
+        "reason": "Installation: after execution from /tmp, the process behaves like an implant preparing/performing setup actions (entropy collection + logging) while also reaching out to external infrastructure, consistent with installing and initializing a malicious component that may later persist.",
+        "event": "Executed /tmp/pEja72mA, read from /dev/random for entropy, wrote /tmp/injectLog.txt, and initiated outbound HTTP traffic to 53.158.101.118:80 (C2 bootstrap during install/init).",
+        "story": "The subject (process) corresponding to pEja72mA is observed executing a payload directly from /tmp, a common staging location for dropped binaries and short-lived installers. Immediately after launch, it interacts repeatedly with /dev/random via open/read/close patterns, strongly suggesting it is generating cryptographic material (session keys, nonces, identifiers) or randomizing runtime behavior to evade signature-based detection.\n\nConcurrently, the process writes to /tmp/injectLog.txt, which is consistent with an installer or injector recording actions taken on the host (e.g., injection attempts, target PIDs, module load results) during initial setup. In parallel, it initiates outbound HTTP communications from 128.55.12.73:63341 to 53.158.101.118:80—behavior consistent with an installation/initialization phase that “phones home” to fetch a configuration, register the new victim, or obtain a second-stage payload.\n\nWhile the graph snapshot does not yet show an explicit persistence mechanism being created (cron/systemd/init, new binaries in stable paths, SSH key modifications), the observed sequence fits an install-and-initialize pattern: run from a temp path, generate entropy, log injector activity, and contact remote infrastructure. The next investigative step is to pivot from this subject into any file writes/execs that touch known persistence locations or indicate a transition from temp execution to a durable implant.",
+        "related_ioc_uuid": "E5A15412-68E0-FD54-A068-DD6114FD9040",
+        "related_ioc_label": "/tmp/pEja72mA",
+        "new_clues": [
+          {
+            "node_uuid": "44CE72F2-30C7-E55C-8730-450E5CE558AE",
+            "graph_name": "graph_13",
+            "label": "/tmp/injectLog.txt",
+            "reason": "Direct artifact of the IOC’s installation/init activity; contents/creation pattern may reveal injected targets, follow-on dropped paths, or explicit persistence steps referenced by the installer."
+          },
+          {
+            "node_uuid": "4FB30E44-3F1C-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_13",
+            "label": "128.55.12.73:63341->53.158.101.118:80",
+            "reason": "Outbound HTTP connection likely used to bootstrap installation (registration/config download or staging); pivoting on this netflow can identify additional subjects, domains, or subsequent payload transfers tied to persistence setup."
+          },
+          {
+            "node_uuid": "416AB837-8E42-6D58-828E-6976586D8E68",
+            "graph_name": "graph_13",
+            "label": "/dev/random",
+            "reason": "Repeated entropy reads immediately after execution are consistent with key/ID generation during implant initialization; correlating timing with network sends can indicate encrypted C2 setup and help link to other similarly behaving installer processes."
+          }
+        ],
+        "confidence": 0.74
+      },
+      "new_clues": [
+        {
+          "node_uuid": "44CE72F2-30C7-E55C-8730-450E5CE558AE",
+          "graph_name": "graph_13",
+          "label": "/tmp/injectLog.txt",
+          "reason": "Direct artifact of the IOC’s installation/init activity; contents/creation pattern may reveal injected targets, follow-on dropped paths, or explicit persistence steps referenced by the installer."
+        },
+        {
+          "node_uuid": "4FB30E44-3F1C-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_13",
+          "label": "128.55.12.73:63341->53.158.101.118:80",
+          "reason": "Outbound HTTP connection likely used to bootstrap installation (registration/config download or staging); pivoting on this netflow can identify additional subjects, domains, or subsequent payload transfers tied to persistence setup."
+        },
+        {
+          "node_uuid": "416AB837-8E42-6D58-828E-6976586D8E68",
+          "graph_name": "graph_13",
+          "label": "/dev/random",
+          "reason": "Repeated entropy reads immediately after execution are consistent with key/ID generation during implant initialization; correlating timing with network sends can indicate encrypted C2 setup and help link to other similarly behaving installer processes."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "800D270A-3F3A-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None ipop3d",
+        "confidence": null,
+        "source": "leader",
+        "event": "Executed /usr/local/libexec/ipop3d, performed DNS query to 128.55.12.10:53, and exchanged POP3 traffic from 128.55.12.73:110 to external client 128.55.12.118:45299.",
+        "reason": "Command and Control (C2) / Actions on Objectives (data movement): ipop3d (POP3 daemon) handled external POP3 session and performed DNS lookups; the network I/O suggests it was used as a service endpoint potentially for unauthorized access/exfil over POP3 rather than a benign local-only process.",
+        "related_ioc_uuid": "800D0FE9-3F3A-11E8-A5CB-3FA3753A265A",
+        "related_ioc_label": "128.55.12.73:110->128.55.12.118:45299"
+      },
+      "story": {
+        "reason": "Actions on Objectives (data access/exfiltration over a service endpoint)",
+        "event": "Executed /usr/local/libexec/ipop3d and serviced an external POP3 session (128.55.12.73:110 -> 128.55.12.118:45299) while performing DNS lookup activity to 128.55.12.10:53, consistent with mailbox access and potential data retrieval/exfiltration via POP3.",
+        "story": "This IOC is the POP3 daemon process (ipop3d) being executed from /usr/local/libexec/ipop3d and then actively participating in network and file activity consistent with servicing a POP3 client. The node’s temporal events show process execution followed by substantial file open/read/close behavior (typical of reading mailbox spools or authentication databases) and a sustained network write to an external endpoint (128.55.12.118:45299) from the server’s POP3 port (128.55.12.73:110). This aligns with the “objective” stage where an actor retrieves data (mail contents) from the target.\n\nThe key malicious concern is not that ipop3d exists, but that it appears to be used as an externally reachable service endpoint for data movement. If 128.55.12.118 is not an expected mail client source, this looks like unauthorized mailbox access (credential misuse or backdoored service) resulting in data being transmitted out over POP3. The additional DNS interaction to 128.55.12.10:53 suggests name resolution during the session (client/host verification, logging, or auxiliary lookups) and provides another pivot to determine if the server is using a nonstandard resolver or if the resolver itself is implicated.\n\nTo validate attacker-control vs legitimate use, the most important missing corroboration is authentication context: which user authenticated (if any), whether the session involved unusual command sequences (e.g., bulk RETR of many messages), and whether the volume/timing of reads correlates with mailbox file access. Given the observed network write from port 110 to an external high port, the most plausible \"Actions on Objectives\" interpretation is data retrieval/exfiltration of email content from local storage via POP3.",
+        "related_ioc_uuid": "800D0FE9-3F3A-11E8-A5CB-3FA3753A265A",
+        "related_ioc_label": "128.55.12.73:110->128.55.12.118:45299",
+        "new_clues": [
+          {
+            "node_uuid": "800D0FE9-3F3A-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_13",
+            "label": "128.55.12.73:110->128.55.12.118:45299",
+            "reason": "Direct evidence of external POP3 session tied to ipop3d; inspect duration/bytes/packet counts and timing to assess bulk mailbox extraction or anomalous client behavior."
+          },
+          {
+            "node_uuid": "80176B1C-3F3A-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_13",
+            "label": "localhost:-1->128.55.12.10:53",
+            "reason": "DNS resolver traffic occurring during ipop3d activity; pivot to determine queried domains and whether resolver choice/queries are anomalous (e.g., lookups for attacker infrastructure or suspicious reverse-DNS)."
+          },
+          {
+            "node_uuid": "C0673518-10D2-B653-9210-73DC43B67299",
+            "graph_name": "graph_13",
+            "label": "/usr/local/libexec/ipop3d",
+            "reason": "Binary on disk that executed; verify integrity (hash/signature), package provenance, timestamps, and whether it was modified/replaced to act as a backdoored POP3 service."
+          },
+          {
+            "node_uuid": "8016D3B1-3F3A-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_13",
+            "label": "None",
+            "reason": "Unlabeled file neighbor associated with SENDTO/OPEN/READ/CLOSE; likely a mailbox/auth/log file touched during POP3 session—identify its path to confirm which mailboxes/accounts were accessed."
+          }
+        ],
+        "confidence": 0.72
+      },
+      "new_clues": [
+        {
+          "node_uuid": "800D0FE9-3F3A-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_13",
+          "label": "128.55.12.73:110->128.55.12.118:45299",
+          "reason": "Direct evidence of external POP3 session tied to ipop3d; inspect duration/bytes/packet counts and timing to assess bulk mailbox extraction or anomalous client behavior."
+        },
+        {
+          "node_uuid": "80176B1C-3F3A-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_13",
+          "label": "localhost:-1->128.55.12.10:53",
+          "reason": "DNS resolver traffic occurring during ipop3d activity; pivot to determine queried domains and whether resolver choice/queries are anomalous (e.g., lookups for attacker infrastructure or suspicious reverse-DNS)."
+        },
+        {
+          "node_uuid": "C0673518-10D2-B653-9210-73DC43B67299",
+          "graph_name": "graph_13",
+          "label": "/usr/local/libexec/ipop3d",
+          "reason": "Binary on disk that executed; verify integrity (hash/signature), package provenance, timestamps, and whether it was modified/replaced to act as a backdoored POP3 service."
+        },
+        {
+          "node_uuid": "8016D3B1-3F3A-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_13",
+          "label": "None",
+          "reason": "Unlabeled file neighbor associated with SENDTO/OPEN/READ/CLOSE; likely a mailbox/auth/log file touched during POP3 session—identify its path to confirm which mailboxes/accounts were accessed."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "8B13F2F0-3F47-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None ipop3d",
+        "confidence": null,
+        "source": "leader",
+        "event": "ipop3d executed and then performed DNS communication to 128.55.12.10:53 and wrote data over a POP3 session from 128.55.12.73:110 to 128.55.12.118:55490, consistent with external command/control or data transfer via POP3.",
+        "reason": "Command and Control / Exfiltration (POP3 daemon used to communicate externally and perform DNS lookups; outbound POP3 traffic to a non-local endpoint suggests remote interaction beyond normal local service behavior)",
+        "related_ioc_uuid": "C0673518-10D2-B653-9210-73DC43B67299",
+        "related_ioc_label": "/usr/local/libexec/ipop3d"
+      },
+      "story": {
+        "reason": "Actions on Objectives",
+        "event": "Executed /usr/local/libexec/ipop3d and used it to resolve an external host via DNS (128.55.12.10:53) and transmit data over a POP3 session (128.55.12.73:110 -> 128.55.12.118:55490), consistent with abuse of POP3 for data movement/exfiltration rather than normal local mail servicing.",
+        "story": "This IOC is the running ipop3d process (a POP3 daemon) launched from a nonstandard location (/usr/local/libexec/ipop3d). After execution, the process immediately performs network activity that looks purposeful: it issues DNS send/receive traffic to 128.55.12.10:53 and then writes application data to a remote endpoint over a POP3 flow from the server-side port 110 (128.55.12.73:110) to an ephemeral remote port (128.55.12.118:55490).\n\nWhile a legitimate POP3 daemon will naturally accept inbound connections on 110, the combination of (1) being executed from /usr/local/libexec (often used by locally-installed/third-party or attacker-dropped binaries), (2) explicit DNS lookups shortly before/around the POP3 session, and (3) an observed EVENT_WRITE from the process into the POP3 netflow suggests this process is actively driving a remote interaction (not merely passively servicing a local mailbox). That pattern is consistent with using POP3 as a covert channel to transfer content (e.g., staged data or command output) under the guise of mail traffic.\n\nIn kill-chain terms, this best fits Actions on Objectives: the process is performing the tangible objective-driven action (network transfer of content) after execution, rather than initial delivery or persistence. The concrete “objective action” here is writing data across a POP3 session to an external host, which is a plausible exfiltration mechanism or remote data relay.",
+        "related_ioc_uuid": "C0673518-10D2-B653-9210-73DC43B67299",
+        "related_ioc_label": "/usr/local/libexec/ipop3d",
+        "new_clues": [
+          {
+            "node_uuid": "C0673518-10D2-B653-9210-73DC43B67299",
+            "graph_name": "graph_13",
+            "label": "/usr/local/libexec/ipop3d",
+            "reason": "Binary provenance is central to deciding if this is a legitimate daemon or a trojanized replacement; check file metadata, hash reputation, signing, install time, and any write/rename events affecting this path."
+          },
+          {
+            "node_uuid": "8B13D608-3F47-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_13",
+            "label": "128.55.12.73:110->128.55.12.118:55490",
+            "reason": "This is the actual POP3 data channel receiving EVENT_WRITE from ipop3d; pivot to identify session duration/volume, any repeated connections, and whether 128.55.12.118 is an expected mail client or an outlier."
+          },
+          {
+            "node_uuid": "8B1F4F0A-3F47-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_13",
+            "label": "localhost:-1->128.55.12.10:53",
+            "reason": "DNS activity can reveal the domain queried immediately before the POP3 session; pivoting may expose C2/exfil destination naming or unusual TXT/NULL query patterns."
+          },
+          {
+            "node_uuid": "8B1E8D6D-3F47-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_13",
+            "label": "None",
+            "reason": "Unlabeled file neighbor involved in repeated OPEN/READ/CLOSE suggests ipop3d accessed local resources (e.g., mailbox, config, credential store, staged data); identifying these file paths can distinguish normal mail-spool reads from suspicious staging/collection."
+          }
+        ],
+        "confidence": 0.78
+      },
+      "new_clues": [
+        {
+          "node_uuid": "C0673518-10D2-B653-9210-73DC43B67299",
+          "graph_name": "graph_13",
+          "label": "/usr/local/libexec/ipop3d",
+          "reason": "Binary provenance is central to deciding if this is a legitimate daemon or a trojanized replacement; check file metadata, hash reputation, signing, install time, and any write/rename events affecting this path."
+        },
+        {
+          "node_uuid": "8B13D608-3F47-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_13",
+          "label": "128.55.12.73:110->128.55.12.118:55490",
+          "reason": "This is the actual POP3 data channel receiving EVENT_WRITE from ipop3d; pivot to identify session duration/volume, any repeated connections, and whether 128.55.12.118 is an expected mail client or an outlier."
+        },
+        {
+          "node_uuid": "8B1F4F0A-3F47-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_13",
+          "label": "localhost:-1->128.55.12.10:53",
+          "reason": "DNS activity can reveal the domain queried immediately before the POP3 session; pivoting may expose C2/exfil destination naming or unusual TXT/NULL query patterns."
+        },
+        {
+          "node_uuid": "8B1E8D6D-3F47-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_13",
+          "label": "None",
+          "reason": "Unlabeled file neighbor involved in repeated OPEN/READ/CLOSE suggests ipop3d accessed local resources (e.g., mailbox, config, credential store, staged data); identifying these file paths can distinguish normal mail-spool reads from suspicious staging/collection."
+        }
+      ]
+    }
+  ],
+  "follow_up_clues": [
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "937BA111-3F1B-11E8-A5CB-3FA3753A265A",
+        "node_type": "netflow",
+        "label": "128.55.12.73:80->25.159.96.207:58625",
+        "predicted_class": "netflow::128.55.12.73:80->25.159.96.207:58625",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "B3DC4891-390A-11E8-BF66-D9AA8AFF4A69",
+          "behavioral_differences": [
+            "No edge-level differences: both netflows connect to subject::None nginx via EVENT_RECVFROM and the same nginx subject performs EVENT_WRITE and EVENT_CLOSE associated with the flow.",
+            "Only difference is remote client IP/port (25.159.96.207:58625 vs 128.55.12.122:43128), which is not inherently anomalous without additional suspicious operations (e.g., exec, unusual file writes) tied to this flow."
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "128.55.12.73:80->128.55.12.122:43128"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 0,
+          "differences": [
+            "No label-matched benign reference nodes available for 128.55.12.73:80->25.159.96.207:58625, so no peer delta can be computed."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Netflow node participates in a standard web-server pattern: EVENT_RECVFROM -> subject::None nginx, then nginx -> EVENT_WRITE, and nginx -> EVENT_CLOSE.",
+          "FAISS-most-similar benign netflow exhibits the identical edge pattern with nginx (EVENT_RECVFROM / EVENT_WRITE / EVENT_CLOSE), indicating this is typical request/response handling."
+        ],
+        "red_flags": [
+          "None present at the netflow-edge level (no direct linkage from this flow to exec, persistence, privilege escalation, or suspicious file nodes in the provided neighbor set)."
+        ],
+        "confidence": 0.66,
+        "notes": "This flow may be temporally proximal to /tmp/pEja72mA creation per investigator hint, but based on the provided graph neighborhood it shows only normal nginx socket receive/write/close behavior. To support an anomaly determination, we would need edges tying this specific flow to atypical downstream actions (e.g., nginx writing an unexpected file, spawning a shell, or contacting suspicious egress)."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "000536C6-0C8E-175E-8E0C-C1F5FE178C7C",
+        "node_type": "file",
+        "label": "/var/log/nginx-access.log",
+        "predicted_class": "file::/var/log/nginx-access.log",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "CC47847C-4B33-915B-B34B-79E64B9162AE",
+          "behavioral_differences": [
+            "Target is /var/log/nginx-access.log with {subject::None nginx *2} -> EVENT_WRITE; nearest benign peer is /var/log/nginx-error.log with {subject::None nginx *15} -> EVENT_WRITE (difference is log type and write volume, not behavior class)."
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "/var/log/nginx-error.log"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 2,
+          "differences": [
+            "graph_5 shows additional EVENT_OPEN from 'None nginx' to /var/log/nginx-access.log; graph_13 view only shows EVENT_WRITE in-neighbors (absence of OPEN edge is not inherently suspicious).",
+            "Write counts vary across benign references (graph_5: nginx *3 writes; graph_13: nginx *2 writes), consistent with normal traffic variability."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Only observed activity is standard nginx subjects writing to the nginx access log: IN EVENT_WRITE from 'None nginx' (neighbor UUIDs 11C65665-3DC3-11E8-A5CA-3FA3753A265A and 11C64B2C-3DC3-11E8-A5CA-3FA3753A265A).",
+          "Benign label-matched references also show nginx writing (and sometimes opening) /var/log/nginx-access.log."
+        ],
+        "red_flags": [
+          "None in this node’s edges: no non-nginx writer, no writes to unusual paths, no chmod/chown/delete/truncate indicators, no unexpected subjects."
+        ],
+        "confidence": 0.78,
+        "notes": "This node is useful for investigation (correlating request metadata around a suspected /tmp write), but the act of nginx writing /var/log/nginx-access.log itself is normal and matches benign baselines."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "CC47847C-4B33-915B-B34B-79E64B9162AE",
+        "node_type": "file",
+        "label": "/var/log/nginx-error.log",
+        "predicted_class": "file::/var/log/nginx-error.log",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "000536C6-0C8E-175E-8E0C-C1F5FE178C7C",
+          "behavioral_differences": [
+            "Target is /var/log/nginx-error.log with {subject::None nginx * 2} -> EVENT_WRITE; nearest benign peer is /var/log/nginx-access.log with {subject::None nginx * 15} -> EVENT_WRITE (difference is log type and write frequency, not actor or operation)."
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "/var/log/nginx-access.log"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 2,
+          "differences": [
+            "graph_5 benign reference includes EVENT_OPEN by 'None nginx' in addition to EVENT_WRITE; target only shows inbound EVENT_WRITE edges.",
+            "graph_10 benign reference shows nginx writing to /var/log/nginx-error.log (and some unknown/unknown noise); target similarly shows nginx writing (count differs)."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Only observed behavior is inbound EVENT_WRITE from nginx subjects (neighbor_uuid 11C65665-3DC3-11E8-A5CA-3FA3753A265A and 11C64B2C-3DC3-11E8-A5CA-3FA3753A265A labeled 'None nginx').",
+          "This matches typical webserver logging patterns seen in benign graphs: nginx writes to /var/log/nginx-error.log and /var/log/nginx-access.log via EVENT_WRITE."
+        ],
+        "red_flags": [
+          "None in the provided edges: no unexpected writer (e.g., shell, unknown binary), no suspicious file ops (truncate/chmod/unlink), no writes from /tmp artifacts, and no indication of log tampering."
+        ],
+        "confidence": 0.83,
+        "notes": "This node is a useful investigation pivot (nginx error logs can contain exploitation traces), but the graph evidence provided reflects normal nginx log writes rather than malicious behavior."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "937BE863-3F1B-11E8-A5CB-3FA3753A265A",
+        "node_type": "netflow",
+        "label": "128.55.12.73:49722->76.56.184.25:80",
+        "predicted_class": "netflow::128.55.12.73:49722->76.56.184.25:80",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "3F93B013-3906-11E8-BF66-D9AA8AFF4A69",
+          "behavioral_differences": [
+            "No edge/behavior differences: both netflows are associated to the same subject 'None nginx' with EVENT_RECVFROM and EVENT_SENDTO relationships."
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "128.55.12.73:23491->116.85.255.25:80"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 0,
+          "differences": [
+            "No label-matched benign references were available for 128.55.12.73:49722->76.56.184.25:80, so no direct per-destination comparison could be performed."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "The only concrete linkage is that the flow node is connected to the nginx subject via EVENT_RECVFROM (netflow -> nginx) and EVENT_SENDTO (nginx -> netflow), matching a known-benign pattern from the FAISS nearest neighbor.",
+          "There are no additional neighbors indicating suspicious follow-on activity (e.g., process exec, file writes, DNS, or persistence) tied to this netflow node in the provided neighborhood."
+        ],
+        "red_flags": [
+          "Outbound HTTP from a webserver process can be suspicious in some environments, but in the provided graph context there is no corroborating activity (no second-stage fetch artifact, no unusual process tree, no file/exec linkage) to make this anomalous on its own."
+        ],
+        "confidence": 0.62,
+        "notes": "With only a 2-edge neighborhood (nginx <-> netflow) and no corroborating nodes/timing provided, this looks like routine nginx-associated HTTP traffic; destination reputation/timing would be needed to elevate."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "93A2D6AC-3F1B-11E8-A5CB-3FA3753A265A",
+        "node_type": "netflow",
+        "label": "128.55.12.73:27115->155.162.39.48:80",
+        "predicted_class": "netflow::128.55.12.73:27115->155.162.39.48:80",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "3F93B013-3906-11E8-BF66-D9AA8AFF4A69",
+          "behavioral_differences": [
+            "Only the remote destination differs (155.162.39.48:80 vs 116.85.255.25:80); edge pattern is identical: netflow is both EVENT_RECVFROM and EVENT_SENDTO linked to the same subject 'None nginx'."
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "128.55.12.73:23491->116.85.255.25:80"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 0,
+          "differences": [
+            "No label-matched benign references available for this exact 5-tuple, so no delta can be established beyond the FAISS behavioral match."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "The netflow node participates in a symmetric nginx socket pattern: OUT EVENT_RECVFROM -> subject 'None nginx' and IN EVENT_SENDTO <- the same subject, consistent with normal web-server HTTP handling.",
+          "FAISS nearest benign node shows the same neighbor/edge structure (EVENT_RECVFROM and EVENT_SENDTO with 'None nginx') for outbound HTTP:80 traffic from the same local IP."
+        ],
+        "red_flags": [
+          "None directly evidenced in this node: no file/process neighbors, no unusual edge types, no persistence/exec chain attached—only standard nginx send/receive socket events."
+        ],
+        "confidence": 0.72,
+        "notes": "The investigator hypothesis about staged retrieval/C2 redundancy is not supported by this node’s graph context alone; additional corroboration would require linking this flow to suspicious processes/files (e.g., /tmp artifact) or abnormal temporal bursts, which are not present in the provided neighbor set."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "93A5B33F-3F1B-11E8-A5CB-3FA3753A265A",
+        "node_type": "netflow",
+        "label": "127.0.0.1:20093->127.0.0.1:9000",
+        "predicted_class": "netflow::127.0.0.1:20093->127.0.0.1:9000",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "1F3094FC-3B48-11E8-B8CE-15D78AC88FB6",
+          "behavioral_differences": [
+            "Only difference is the ephemeral source port (20093 vs 31900); same destination (127.0.0.1:9000) and same nginx-associated edges/IO pattern."
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "127.0.0.1:31900->127.0.0.1:9000"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 0,
+          "differences": [
+            "No exact label-matched benign references were available for 127.0.0.1:20093->127.0.0.1:9000, so no direct delta can be computed beyond FAISS similarity."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Netflow is loopback-to-loopback (127.0.0.1:20093 -> 127.0.0.1:9000), consistent with local proxy/upstream communication rather than external C2/exfil.",
+          "Edges show a normal short connection lifecycle tied to nginx: OUT EVENT_RECVFROM -> subject 'None nginx', and corresponding IN EVENT_WRITE and IN EVENT_CLOSE from the same nginx subject.",
+          "FAISS-most-similar benign node shows identical edge pattern: EVENT_RECVFROM with nginx, then nginx EVENT_WRITE and EVENT_CLOSE, also to 127.0.0.1:9000."
+        ],
+        "red_flags": [
+          "None present in this node’s observed behavior (no external destination, no unusual process other than nginx, no suspicious follow-on operations like exec/spawn/file drops evidenced here)."
+        ],
+        "confidence": 0.78,
+        "notes": "This loopback flow could still be part of an exploit chain (e.g., nginx proxying to an upstream on :9000), but the netflow’s edge-level behavior matches benign nginx->upstream patterns; additional nodes (HTTP request, file writes, process exec) would be needed to elevate it."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "416AB837-8E42-6D58-828E-6976586D8E68",
+        "node_type": "file",
+        "label": "/dev/random",
+        "predicted_class": "file::/dev/random",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "9AAAD6EB-093F-7955-BF09-C26BD579D045",
+          "behavioral_differences": [
+            "Target is a device file (/dev/random) with EVENT_OPEN/READ activity; FAISS neighbor is an executable (/usr/local/bin/alpine) mainly showing pkg reads and alpine executions",
+            "Target shows repeated reads by dd (*130) and python2.7 (*66), whereas FAISS node shows package-manager style access (pkg *6/*7) and high execute count (alpine *201)"
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "/usr/local/bin/alpine"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "graph_13 includes additional readers (nginx, sshd, and process pEja72mA) compared to the benign reference which primarily shows python2.7 and dd",
+            "Read/open volume in graph_13 (dd *130, python2.7 *66) is lower than the benign reference example (dd *432, python2.7 *235)"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "/dev/random is opened/read by common utilities and runtimes: EVENT_OPEN/EVENT_READ by 'None dd' (dd *130) and 'None python2.7' (python2.7 *66)",
+          "Label-matched benign reference shows the same core pattern for /dev/random: EVENT_OPEN/EVENT_READ by dd and python2.7 at substantial counts (dd *432; python2.7 *235)",
+          "Additional accesses by nginx and sshd are plausible for TLS/session/crypto needs and do not by themselves indicate malicious keying material generation"
+        ],
+        "red_flags": [
+          "No direct indication here of staging/exfiltration (this node shows only open/read on /dev/random; no write/exec/network edges on this node)",
+          "Presence of an unknown process name (pEja72mA) touching /dev/random could be suspicious in broader context, but entropy reads alone are common and matched in benign references"
+        ],
+        "confidence": 0.72,
+        "notes": "Based on neighbor-edge patterns, /dev/random reads by dd/python2.7 closely match benign label-peers. To elevate to anomaly, correlate the unknown process (pEja72mA) with subsequent network/connect or persistence behaviors elsewhere in the graph."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "800D0FE9-3F3A-11E8-A5CB-3FA3753A265A",
+        "node_type": "netflow",
+        "label": "128.55.12.73:110->128.55.12.118:45299",
+        "predicted_class": "netflow::128.55.12.73:110->128.55.12.118:45299",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "B46EBFBA-39C2-11E8-B8CE-15D78AC88FB6",
+          "behavioral_differences": [
+            "Target is a netflow (128.55.12.73:110 -> 128.55.12.118:45299) with an inbound EVENT_WRITE edge from subject 'None ipop3d'.",
+            "Most-similar benign node is a file object with EVENT_READ and EVENT_WRITE activity involving 'imapd', i.e., mail-daemon I/O on mailbox-related artifacts rather than a network flow."
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "None"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 0,
+          "differences": [
+            "No label-matched benign netflows for this exact 4-tuple were available; cannot compare duration/bytes/packet patterns against direct peers."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Only observed relationship is: subject 'None ipop3d' ->(EVENT_WRITE)-> netflow 128.55.12.73:110->128.55.12.118:45299, consistent with a POP3 daemon handling a client session.",
+          "No additional neighbor edges indicating follow-on suspicious behavior (e.g., execution, credential access, persistence, lateral movement) are present on this node."
+        ],
+        "red_flags": [
+          "POP3 (port 110) is plaintext and sometimes discouraged, but its presence alone (without unusual volume/timing or suspicious downstream actions) is not an intrinsic attack indicator in this graph context."
+        ],
+        "confidence": 0.62,
+        "notes": "This looks like a straightforward POP3 service interaction attributed to ipop3d. To elevate to ANOMALY would require corroboration such as unusually large bytes/long duration, many sequential POP3 sessions, access from unusual client IPs, or linkage from this session to subsequent suspicious process/file activity—none of which is shown in the provided edges."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "80176B1C-3F3A-11E8-A5CB-3FA3753A265A",
+        "node_type": "netflow",
+        "label": "localhost:-1->128.55.12.10:53",
+        "predicted_class": "netflow::localhost:-1->128.55.12.10:53",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "633E917F-3BEC-11E8-B8CE-15D78AC88FB6",
+          "behavioral_differences": [
+            "Target netflow is associated with subject `None ipop3d` via EVENT_RECVFROM / EVENT_SENDTO / EVENT_CLOSE, whereas the most-similar benign node is associated with `None imapd` with the same edge pattern."
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "localhost:-1->128.55.12.10:53"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 3,
+          "differences": [
+            "All label-matched benign references show the same structural behavior (EVENT_RECVFROM then EVENT_SENDTO and EVENT_CLOSE) but tied to `imapd` instead of `ipop3d`."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Concrete edges for target: netflow `localhost:-1->128.55.12.10:53` has EVENT_RECVFROM from `subject::None ipop3d`, and inbound EVENT_SENDTO and EVENT_CLOSE from the same `ipop3d` subject—consistent with normal UDP DNS request/response then socket close semantics.",
+          "FAISS neighbor (graph_9) and label-matched peers (graph_10) show the identical edge sequence (RECVFROM/SENDTO/CLOSE) to the same resolver IP/port (128.55.12.10:53), indicating this resolver flow pattern is common in benign graphs."
+        ],
+        "red_flags": [
+          "None evidenced in this node: no unusual destination (it is a repeated benign resolver), no extra neighbors suggesting data exfiltration or unusual process chaining, and no deviation from the standard DNS flow lifecycle beyond a different mail daemon."
+        ],
+        "confidence": 0.74,
+        "notes": "The only deviation from benign peers is the initiating process (ipop3d vs imapd). That difference alone is not inherently anomalous without evidence of suspicious domains/queries or abnormal resolver selection; this node contains no domain-level telemetry to substantiate the investigator hint."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "C0673518-10D2-B653-9210-73DC43B67299",
+        "node_type": "file",
+        "label": "/usr/local/libexec/ipop3d",
+        "predicted_class": "file::/usr/local/libexec/ipop3d",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "C939CE42-5CBC-D053-BC5C-0E6373D04654",
+          "behavioral_differences": [
+            "Target shows EVENT_EXECUTE -> subject::None ipop3d * 2; similar node shows EVENT_EXECUTE -> subject::None links * 9 (different binary + higher exec count).",
+            "Both show the same basic package-style interactions: EVENT_OPEN/READ from subject::None pkg and closes; no extra suspicious edge types (e.g., write/modify/network).",
+            "Similar node includes additional OPEN/READ edges without explicit CLOSE in the summary; target’s OPEN/READ each paired with EVENT_CLOSE—this is not inherently suspicious."
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "/usr/local/bin/links"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 3,
+          "differences": [
+            "Benign references for /usr/local/libexec/ipop3d show EVENT_OPEN and EVENT_READ from subject::None pkg (sometimes multiple reads); target matches this and additionally has EVENT_EXECUTE * 2, which is expected for an on-disk daemon binary that runs."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Observed edges are limited to normal lifecycle operations: EVENT_OPEN -> subject::None pkg -> EVENT_CLOSE and EVENT_READ -> subject::None pkg -> EVENT_CLOSE.",
+          "Execution is present but not accompanied by suspicious follow-on behaviors in this node’s neighborhood: EVENT_EXECUTE -> {subject::None ipop3d * 2}.",
+          "Label-matched benign nodes for the same path (/usr/local/libexec/ipop3d) exhibit the same OPEN/READ-by-pkg pattern, consistent with package-managed binaries."
+        ],
+        "red_flags": [
+          "None in the provided edge set (no EVENT_WRITE/MODIFY, no unexpected parent process shown, no persistence/network/socket/file-drop behaviors tied to this node)."
+        ],
+        "confidence": 0.66,
+        "notes": "This node’s behavior is consistent with a package-provided POP3 daemon binary being read/opened (likely for verification/packaging) and executed. Integrity/provenance checks (hash/signature, mtime) are still reasonable but the graph behaviors provided do not themselves indicate tampering."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "8016D3B1-3F3A-11E8-A5CB-3FA3753A265A",
+        "node_type": "file",
+        "label": "None",
+        "predicted_class": "file::None",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "633DE182-3BEC-11E8-B8CE-15D78AC88FB6",
+          "behavioral_differences": [
+            "Target file has an inbound EVENT_SENDTO edge from subject 'None ipop3d'; most-similar benign file has inbound EVENT_SENDTO from 'None imapd'."
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "None"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 0,
+          "differences": [
+            "Label-matched 'None' file references in benign graphs show EVENT_OPEN / EVENT_CLOSE patterns (e.g., by 'find', 'cron', 'imapd', 'python2.7'), whereas the target only shows inbound EVENT_SENDTO from a mail daemon (ipop3d).",
+            "However, the 'None' label is non-specific and spans disparate file types/contexts, so mismatch to those references is not inherently suspicious."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Only observed neighbor relationship is: subject::None ipop3d -> EVENT_SENDTO -> (this file node). No other edges (OPEN/READ/WRITE/CLOSE/EXEC) are present for the file in the provided neighbor query output.",
+          "A near-identical benign embedding match exists where a mail daemon (imapd) performs EVENT_SENDTO to an unlabeled file node, suggesting this pattern can be normal in mail-service telemetry."
+        ],
+        "red_flags": [
+          "None observed from the provided edges; no execution, persistence, privilege escalation, or unusual multi-process access patterns are shown."
+        ],
+        "confidence": 0.63,
+        "notes": "Given the extremely limited edge context (single EVENT_SENDTO), this looks like normal mail-daemon activity (POP3/IMAP). To confirm, retrieve file path/filename and check for additional events (OPEN/READ/WRITE/CLOSE) around the same timestamp."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "C0673518-10D2-B653-9210-73DC43B67299",
+        "node_type": "file",
+        "label": "/usr/local/libexec/ipop3d",
+        "predicted_class": "file::/usr/local/libexec/ipop3d",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "C939CE42-5CBC-D053-BC5C-0E6373D04654",
+          "behavioral_differences": [
+            "Target (/usr/local/libexec/ipop3d) shows EVENT_EXECUTE -> subject::None ipop3d (*2) whereas similar node shows EVENT_EXECUTE -> subject::None links (*9); both are straightforward execution edges from a file node.",
+            "Similar node also has additional repeated EVENT_OPEN/EVENT_READ edges without explicit closes in the summarized view; target has a simpler OPEN/READ then EXECUTE pattern."
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "/usr/local/bin/links"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 3,
+          "differences": [
+            "Benign label-matched references primarily show EVENT_OPEN/EVENT_READ by subject::None pkg; target additionally shows EVENT_EXECUTE by subject::None ipop3d.",
+            "No write/rename/delete-related edges are present on the target, consistent with package-managed binary being read/opened and then executed."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Observed edges are limited to normal access and use: EVENT_OPEN -> subject::None pkg -> EVENT_CLOSE and EVENT_READ -> subject::None pkg -> EVENT_CLOSE.",
+          "Execution is direct and self-consistent with a daemon binary being launched: EVENT_EXECUTE -> subject::None ipop3d (*2).",
+          "Label-matched benign graphs for /usr/local/libexec/ipop3d show the same pkg OPEN/READ behavior pattern; no contradictory malicious operations are evident."
+        ],
+        "red_flags": [
+          "None in provided graph view (no EVENT_WRITE, rename/replace, unlink, unusual parent process chains, or persistence edges shown)."
+        ],
+        "confidence": 0.64,
+        "notes": "This node is a CLUE because provenance matters, but the graph behaviors provided are not intrinsically anomalous: pkg reads/opens the binary and the ipop3d subject executes it. To elevate to ANOMALY would require evidence of replacement/tampering (write/rename into /usr/local/libexec/ipop3d) or suspicious execution context, which is not shown here."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "8B13D608-3F47-11E8-A5CB-3FA3753A265A",
+        "node_type": "netflow",
+        "label": "128.55.12.73:110->128.55.12.118:55490",
+        "predicted_class": "netflow::128.55.12.73:110->128.55.12.118:55490",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "66CF903D-39BE-11E8-B8CE-15D78AC88FB6",
+          "behavioral_differences": [
+            "Target node is a netflow (128.55.12.73:110 -> 128.55.12.118:55490) with a single observed relationship: subject::None ipop3d -> EVENT_WRITE -> netflow.",
+            "Most-similar benign node is a file object involved in mail-server I/O: imapd -> EVENT_WRITE and EVENT_READ -> file; i.e., server-side mail daemon performing read/write operations rather than a network flow.",
+            "Despite type/edge differences (netflow vs file, ipop3d vs imapd), both patterns are consistent with normal mail service behavior (mail daemon writing data to an output sink)."
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "None"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 0,
+          "differences": [
+            "No label-matched benign references for the exact 128.55.12.73:110->128.55.12.118:55490 flow, so no direct baseline comparison is available."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Only concrete edge observed: IN EVENT_WRITE from subject 'None ipop3d' to this netflow, consistent with a POP3 daemon writing response/data to a client connection.",
+          "No additional suspicious neighbor edges are present (e.g., no execution, privilege changes, file drops, unusual cross-process links) in the provided neighborhood."
+        ],
+        "red_flags": [
+          "None evident from the provided graph neighborhood: no repeated fan-out, no unusual process ancestry, no multi-protocol pivot, no evidence of data staging/exfil beyond a standard POP3 service write."
+        ],
+        "confidence": 0.62,
+        "notes": "With only a single EVENT_WRITE-from-ipop3d edge and no session metadata (bytes, duration, counts) or additional graph context, this appears consistent with normal POP3 server-to-client traffic. Re-evaluate if this flow is unusually large/long-lived, highly recurrent to many clients, or correlated with auth failures or atypical client IPs."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "8B1F4F0A-3F47-11E8-A5CB-3FA3753A265A",
+        "node_type": "netflow",
+        "label": "localhost:-1->128.55.12.10:53",
+        "predicted_class": "netflow::localhost:-1->128.55.12.10:53",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "633E917F-3BEC-11E8-B8CE-15D78AC88FB6",
+          "behavioral_differences": [
+            "Target netflow is associated with subject::None ipop3d via EVENT_RECVFROM / EVENT_SENDTO / EVENT_CLOSE, whereas the most-similar benign node is associated with subject::None imapd via the same edges."
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "localhost:-1->128.55.12.10:53"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 0,
+          "differences": [
+            "All 3 benign label-matched references for localhost:-1->128.55.12.10:53 show the netflow tied to subject::None imapd (EVENT_RECVFROM, EVENT_SENDTO, EVENT_CLOSE); the target ties to subject::None ipop3d instead."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "The netflow is strictly DNS (destination port 53) to 128.55.12.10 with normal session lifecycle edges: EVENT_RECVFROM -> subject::None ipop3d and corresponding inbound EVENT_SENDTO and EVENT_CLOSE from the same subject.",
+          "Both the FAISS neighbor and all label-matched benign references exhibit the same edge pattern (RECVFROM/SENDTO/CLOSE) for this DNS flow; only the calling daemon differs (ipop3d vs imapd)."
+        ],
+        "red_flags": [
+          "None evident from graph structure: no additional unusual edges (e.g., repeated bursts, fan-out to many DNS servers, or chaining to suspicious follow-on connections) are shown.",
+          "No indication in provided neighbors of atypical DNS behaviors (TXT/NULL patterns, high-volume lookups, or multiple disparate destinations); only a single DNS server endpoint appears."
+        ],
+        "confidence": 0.67,
+        "notes": "The discrepancy (ipop3d vs imapd) is contextual rather than intrinsically malicious; a POP3 daemon performing DNS lookups can be normal (e.g., resolving mail-related hosts). Additional context like query types/names, volume, and adjacent netflows would be needed to elevate this beyond a benign DNS lookup."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "8B1E8D6D-3F47-11E8-A5CB-3FA3753A265A",
+        "node_type": "file",
+        "label": "None",
+        "predicted_class": "file::None",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "633DE182-3BEC-11E8-B8CE-15D78AC88FB6",
+          "behavioral_differences": [
+            "Target file has an incoming edge from subject::None ipop3d via EVENT_SENDTO; most-similar benign file has incoming edge from subject::None imapd via EVENT_SENDTO.",
+            "No additional file operations (OPEN/READ/WRITE/CLOSE/EXEC) are present on the target beyond the single EVENT_SENDTO relationship."
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "None"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 0,
+          "differences": [
+            "Benign 'None' file references commonly show EVENT_OPEN/EVENT_CLOSE relationships to processes (e.g., find, cron, imapd, python2.7), while this node only shows EVENT_SENDTO from ipop3d.",
+            "However, the absence of open/read/write edges here does not itself indicate maliciousness; it more likely indicates partial telemetry or that this file node is being used as an endpoint placeholder in a SENDTO event."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Only observed relationship is an IN edge: (subject::None ipop3d) -[EVENT_SENDTO]-> (this file node).",
+          "A highly similar benign pattern exists: (subject::None imapd) -[EVENT_SENDTO]-> (file node) in graph_9, suggesting this edge type can occur in normal mail-daemon activity/telemetry."
+        ],
+        "red_flags": [
+          "None observed from available edges (no WRITE, no EXEC, no unusual fan-out, no privilege/ownership context, no persistence indicators)."
+        ],
+        "confidence": 0.62,
+        "notes": "This file node is too underspecified (single SENDTO edge, no path/metadata, no read/write activity) to support an anomaly call. If additional context reveals the file path is a credential store, spool exfil staging location, or shows repeated READ/WRITE patterns, reassess."
+      },
+      "stored_ioc": null
+    }
+  ]
+}

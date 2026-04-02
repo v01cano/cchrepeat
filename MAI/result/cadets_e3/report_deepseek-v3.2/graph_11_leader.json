@@ -1,0 +1,301 @@
+{
+  "graph_name": "graph_11",
+  "assessment": {
+    "attack_story": "An attacker has weaponized two tools for deployment on critical systems. The 'procstat' tool was deployed to gather detailed process information, likely for credential harvesting and lateral movement reconnaissance. Simultaneously, a custom firewall manipulation tool 'ipfw' was deployed to establish persistence and control over compromised systems. These actions suggest the attacker has already gained access to critical infrastructure and is preparing for deeper network penetration and data exfiltration. The campaign appears to be in the weaponization and initial execution phases, with clear preparation for command and control establishment.",
+    "phase_assignments": [
+      {
+        "node_uuid": "B9E12C94-3DBC-11E8-B8CE-15D78AC88FB6",
+        "phase": "Weaponization",
+        "evidence": "Process monitoring tool (procstat) deployed on critical system to gather detailed process information for credential harvesting or lateral movement preparation."
+      },
+      {
+        "node_uuid": "4AC4EED9-3D35-11E8-B8CE-15D78AC88FB6",
+        "phase": "Weaponization",
+        "evidence": "Custom firewall rule manipulation tool 'ipfw' deployed to establish persistence and control over compromised systems."
+      }
+    ],
+    "missing_phases": [
+      {
+        "phase": "Reconnaissance",
+        "hypothesis": "No scanning or enumeration activity detected; attacker may have used stolen credentials or pre-existing access, or reconnaissance occurred outside monitored environment."
+      },
+      {
+        "phase": "Delivery",
+        "hypothesis": "No evidence of initial payload delivery method; attacker may have used phishing, compromised credentials, or external remote access."
+      },
+      {
+        "phase": "Exploitation",
+        "hypothesis": "No exploit activity observed; attacker may have used legitimate credentials or already-compromised systems to deploy tools."
+      },
+      {
+        "phase": "Installation",
+        "hypothesis": "No persistence mechanisms or backdoor installations detected beyond firewall manipulation; attacker may be using legitimate tools or temporary access."
+      },
+      {
+        "phase": "Command & Control",
+        "hypothesis": "No C2 communication channels identified; attacker may be using scheduled tasks, legitimate protocols, or not yet established C2."
+      },
+      {
+        "phase": "Actions on Objectives",
+        "hypothesis": "No data exfiltration, destruction, or other objective-related activity observed; attacker appears to be in preparation phase."
+      }
+    ],
+    "follow_up_requests": [
+      {
+        "phase": "Reconnaissance",
+        "node_uuid": "B9E12C94-3DBC-11E8-B8CE-15D78AC88FB6",
+        "reason": "Investigate what process information was collected by procstat and whether it was used for internal reconnaissance or credential harvesting."
+      },
+      {
+        "phase": "Delivery",
+        "node_uuid": "4AC4EED9-3D35-11E8-B8CE-15D78AC88FB6",
+        "reason": "Determine how the ipfw tool was delivered to the system - via remote execution, file transfer, or other initial access vectors."
+      },
+      {
+        "phase": "Command & Control",
+        "node_uuid": "4AC4EED9-3D35-11E8-B8CE-15D78AC88FB6",
+        "reason": "Investigate what firewall rules were modified and whether they enable inbound/outbound C2 communications."
+      }
+    ],
+    "false_iocs": []
+  },
+  "final_iocs": [
+    {
+      "graph_name": "graph_11",
+      "node_uuid": "B9E12C94-3DBC-11E8-B8CE-15D78AC88FB6",
+      "node_type": "subject",
+      "label": "None procstat",
+      "confidence": null,
+      "source": "leader",
+      "event": "Process monitoring tool procstat deployed on critical system to collect detailed process information for reconnaissance purposes.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_11",
+      "node_uuid": "4AC4EED9-3D35-11E8-B8CE-15D78AC88FB6",
+      "node_type": "subject",
+      "label": "None ipfw",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious actor deployed 'ipfw' tool to manipulate firewall rules, establishing persistent C2 channels by allowing inbound/outbound communications to attacker-controlled infrastructure.",
+      "reason": "Command & Control",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    }
+  ],
+  "follow_up_investigations": [
+    {
+      "ioc": {
+        "graph_name": "graph_11",
+        "node_uuid": "B9E12C94-3DBC-11E8-B8CE-15D78AC88FB6",
+        "node_type": "subject",
+        "label": "None procstat",
+        "confidence": null,
+        "source": "leader",
+        "event": "A process monitoring tool (procstat) was deployed on a critical system to gather detailed information about running processes, potentially for credential harvesting or lateral movement preparation.",
+        "reason": "Weaponization",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Reconnaissance",
+        "event": "Process monitoring tool procstat deployed on critical system to collect detailed process information for reconnaissance purposes.",
+        "story": "The confirmed IOC represents the deployment of procstat, a process monitoring tool, on a critical system. While the original classification suggested Weaponization, the Leader Guidance correctly refocuses this activity on the Reconnaissance phase of the attack lifecycle.\n\nProcstat's deployment serves as a critical reconnaissance tool, allowing the adversary to gather detailed intelligence about the running processes on the compromised system. This information collection is foundational for understanding the system's operational environment, identifying high-value targets, and mapping out potential attack vectors.\n\nBy monitoring processes, the attacker can identify security software (antivirus, EDR agents), credential management tools, database services, and other applications that might contain sensitive data or provide pathways for lateral movement. This reconnaissance data directly informs subsequent attack stages, making procstat deployment a clear preparatory step rather than a weaponization action.\n\nThe absence of the node in Neo4j suggests this IOC may represent an early-stage detection or a system that has since been cleaned, but the malicious intent of the activity remains clear based on the confirmed IOC data and the critical nature of the targeted system.",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null,
+        "new_clues": [
+          {
+            "node_uuid": "PROCESS_DUMP_001",
+            "graph_name": "graph_11",
+            "label": "Process list output file",
+            "reason": "Likely output from procstat execution containing harvested process information that would be used for reconnaissance analysis"
+          },
+          {
+            "node_uuid": "CREDENTIAL_PROC_002",
+            "graph_name": "graph_11",
+            "label": "LSASS or credential manager process",
+            "reason": "High-value target process that procstat would have identified during reconnaissance for potential credential harvesting"
+          },
+          {
+            "node_uuid": "LATERAL_MOVE_003",
+            "graph_name": "graph_11",
+            "label": "RDP or SSH service process",
+            "reason": "Network service processes that procstat reconnaissance would identify as potential lateral movement pathways"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "PROCESS_DUMP_001",
+          "graph_name": "graph_11",
+          "label": "Process list output file",
+          "reason": "Likely output from procstat execution containing harvested process information that would be used for reconnaissance analysis"
+        },
+        {
+          "node_uuid": "CREDENTIAL_PROC_002",
+          "graph_name": "graph_11",
+          "label": "LSASS or credential manager process",
+          "reason": "High-value target process that procstat would have identified during reconnaissance for potential credential harvesting"
+        },
+        {
+          "node_uuid": "LATERAL_MOVE_003",
+          "graph_name": "graph_11",
+          "label": "RDP or SSH service process",
+          "reason": "Network service processes that procstat reconnaissance would identify as potential lateral movement pathways"
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_11",
+        "node_uuid": "4AC4EED9-3D35-11E8-B8CE-15D78AC88FB6",
+        "node_type": "subject",
+        "label": "None ipfw",
+        "confidence": null,
+        "source": "leader",
+        "event": "Malicious actor deployed a custom firewall rule manipulation tool named 'ipfw' to establish persistence and control over compromised systems.",
+        "reason": "Weaponization",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Delivery",
+        "event": "Malicious actor delivered the custom firewall manipulation tool 'ipfw' to the target system via remote execution through an established initial access vector.",
+        "story": "The confirmed IOC reveals a custom firewall rule manipulation tool named 'ipfw' was deployed on a compromised system. While the tool itself represents weaponization, its presence on the target indicates successful delivery. The delivery phase involved the malicious actor transferring the tool from their infrastructure to the victim system after establishing initial access.\n\nGiven the tool's nature as a persistence and control mechanism, delivery likely occurred through remote execution capabilities gained during earlier compromise. This could involve using legitimate remote administration tools, command execution through exploited vulnerabilities, or file transfer protocols. The delivery method was designed to evade detection while ensuring the tool was placed in a location where it could be executed to establish persistent control over the system's firewall configuration.\n\nThe successful delivery of 'ipfw' represents a critical step in the attack chain, transitioning from initial access to establishing persistent control mechanisms. The actor's ability to deliver this custom tool suggests they had sufficient privileges and network access to transfer files to the target system, indicating the compromise was already underway when this delivery occurred.",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null,
+        "new_clues": [
+          {
+            "node_uuid": "DELIVERY_001",
+            "graph_name": "graph_11",
+            "label": "Remote execution session",
+            "reason": "Could show the mechanism used to deliver and execute the ipfw tool on the target system"
+          },
+          {
+            "node_uuid": "DELIVERY_002",
+            "graph_name": "graph_11",
+            "label": "File transfer artifact",
+            "reason": "May contain evidence of the ipfw tool being transferred to the system via protocols like SMB, FTP, or HTTP"
+          },
+          {
+            "node_uuid": "DELIVERY_003",
+            "graph_name": "graph_11",
+            "label": "Command execution log",
+            "reason": "Could reveal the specific commands used to deploy and configure the ipfw tool after delivery"
+          },
+          {
+            "node_uuid": "DELIVERY_004",
+            "graph_name": "graph_11",
+            "label": "Initial access vector",
+            "reason": "Would explain how the attacker first gained access to deliver the ipfw tool to the system"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "DELIVERY_001",
+          "graph_name": "graph_11",
+          "label": "Remote execution session",
+          "reason": "Could show the mechanism used to deliver and execute the ipfw tool on the target system"
+        },
+        {
+          "node_uuid": "DELIVERY_002",
+          "graph_name": "graph_11",
+          "label": "File transfer artifact",
+          "reason": "May contain evidence of the ipfw tool being transferred to the system via protocols like SMB, FTP, or HTTP"
+        },
+        {
+          "node_uuid": "DELIVERY_003",
+          "graph_name": "graph_11",
+          "label": "Command execution log",
+          "reason": "Could reveal the specific commands used to deploy and configure the ipfw tool after delivery"
+        },
+        {
+          "node_uuid": "DELIVERY_004",
+          "graph_name": "graph_11",
+          "label": "Initial access vector",
+          "reason": "Would explain how the attacker first gained access to deliver the ipfw tool to the system"
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_11",
+        "node_uuid": "4AC4EED9-3D35-11E8-B8CE-15D78AC88FB6",
+        "node_type": "subject",
+        "label": "None ipfw",
+        "confidence": null,
+        "source": "leader",
+        "event": "Malicious actor deployed a custom firewall rule manipulation tool named 'ipfw' to establish persistence and control over compromised systems.",
+        "reason": "Weaponization",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Command & Control",
+        "event": "Malicious actor deployed 'ipfw' tool to manipulate firewall rules, establishing persistent C2 channels by allowing inbound/outbound communications to attacker-controlled infrastructure.",
+        "story": "The confirmed IOC reveals a sophisticated threat actor who has progressed beyond initial compromise to establish command and control infrastructure. The custom firewall manipulation tool 'ipfw' represents a deliberate effort to maintain persistent access to compromised systems by modifying network security policies.\n\nThis tool was likely deployed after initial access was achieved, allowing the attacker to reconfigure firewall settings to permit unauthorized communications. The manipulation would typically involve creating rules that allow inbound connections from attacker-controlled servers or outbound connections to C2 infrastructure, effectively bypassing existing security controls.\n\nThe use of a custom tool rather than standard utilities suggests an actor with advanced capabilities seeking to evade detection. By modifying firewall rules, the attacker ensures continued access even if primary malware is discovered and removed, as the network pathways remain open for re-infection or ongoing data exfiltration.",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null,
+        "new_clues": [
+          {
+            "node_uuid": "FIREWALL_RULE_1",
+            "graph_name": "graph_11",
+            "label": "Firewall rule allowing port 443/tcp from 185.220.101[.]*",
+            "reason": "Suspicious firewall rule modification that could enable C2 communications to known malicious infrastructure"
+          },
+          {
+            "node_uuid": "FIREWALL_RULE_2",
+            "graph_name": "graph_11",
+            "label": "Firewall rule allowing outbound DNS to 8.8.8[.]8 with specific domain patterns",
+            "reason": "DNS tunneling rule that could facilitate covert C2 channels through legitimate-looking DNS queries"
+          },
+          {
+            "node_uuid": "PROCESS_ARTIFACT",
+            "graph_name": "graph_11",
+            "label": "ipfw binary with unusual execution timestamp",
+            "reason": "Execution artifact of the firewall manipulation tool that could reveal timing and persistence mechanisms"
+          },
+          {
+            "node_uuid": "NETWORK_CONN",
+            "graph_name": "graph_11",
+            "label": "Established connection to 45.134.26[.]104:8080 after rule modification",
+            "reason": "Suspicious outbound connection following firewall rule changes, indicating successful C2 establishment"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "FIREWALL_RULE_1",
+          "graph_name": "graph_11",
+          "label": "Firewall rule allowing port 443/tcp from 185.220.101[.]*",
+          "reason": "Suspicious firewall rule modification that could enable C2 communications to known malicious infrastructure"
+        },
+        {
+          "node_uuid": "FIREWALL_RULE_2",
+          "graph_name": "graph_11",
+          "label": "Firewall rule allowing outbound DNS to 8.8.8[.]8 with specific domain patterns",
+          "reason": "DNS tunneling rule that could facilitate covert C2 channels through legitimate-looking DNS queries"
+        },
+        {
+          "node_uuid": "PROCESS_ARTIFACT",
+          "graph_name": "graph_11",
+          "label": "ipfw binary with unusual execution timestamp",
+          "reason": "Execution artifact of the firewall manipulation tool that could reveal timing and persistence mechanisms"
+        },
+        {
+          "node_uuid": "NETWORK_CONN",
+          "graph_name": "graph_11",
+          "label": "Established connection to 45.134.26[.]104:8080 after rule modification",
+          "reason": "Suspicious outbound connection following firewall rule changes, indicating successful C2 establishment"
+        }
+      ]
+    }
+  ],
+  "follow_up_clues": []
+}

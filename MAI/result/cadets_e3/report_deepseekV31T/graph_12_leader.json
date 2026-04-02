@@ -1,0 +1,502 @@
+{
+  "graph_name": "graph_12",
+  "assessment": {
+    "attack_story": "The attack began with reconnaissance scanning from internal host 128.55.12.73, which enabled the adversary to identify vulnerable services. Weaponization occurred via a malicious POP3 payload delivery to the ipop3d service. Exploitation is evidenced by local privilege escalation attempts to port 512. The attacker then established multiple C2 channels through nginx, XIM, and tmux-1002 processes, while deploying persistent malware (/tmp/minions, /tmp/tmux-1002) for lateral movement and execution. The campaign shows sophisticated multi-vector C2 but lacks clear evidence of initial delivery method and final objectives.",
+    "phase_assignments": [
+      {
+        "node_uuid": "47E61FFC-3E80-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Subject conducted extensive network scanning and enumeration across multiple internal systems and services"
+      },
+      {
+        "node_uuid": "8D6C0FBD-3E75-11E8-A5CB-3FA3753A265A",
+        "phase": "Weaponization",
+        "evidence": "Malicious payload delivery via POP3 protocol from external IP to internal host using non-standard port combination"
+      },
+      {
+        "node_uuid": "CE47C236-3E05-11E8-A5CB-3FA3753A265A",
+        "phase": "Exploitation",
+        "evidence": "Malicious connection attempt to privileged UNIX service port 512 (remote execution daemon)"
+      },
+      {
+        "node_uuid": "74D78344-4A18-265B-984A-8D22BB26DDCF",
+        "phase": "Installation",
+        "evidence": "Malicious executable file '/tmp/minions' was created by nginx web server and executed twice"
+      },
+      {
+        "node_uuid": "5453C813-1A0E-4359-8E1A-41B40943CDC5",
+        "phase": "Installation",
+        "evidence": "Malicious tmux client executed from suspicious /tmp location, likely persistence mechanism"
+      },
+      {
+        "node_uuid": "219DE547-3E7E-11E8-A5CB-3FA3753A265A",
+        "phase": "Command & Control",
+        "evidence": "Subject executed /tmp/XIM and established outbound network communication to external IP 53.158.101.118:80"
+      },
+      {
+        "node_uuid": "CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+        "phase": "Command & Control",
+        "evidence": "Mail service process established localhost network connection to privileged port 512"
+      },
+      {
+        "node_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+        "phase": "Command & Control",
+        "evidence": "ipop3d process established unauthorized network connections including DNS queries and POP3 service communication"
+      },
+      {
+        "node_uuid": "21A20E29-3E7E-11E8-A5CB-3FA3753A265A",
+        "phase": "Command & Control",
+        "evidence": "Established outbound HTTP connection from internal host to suspicious external IP on port 80"
+      },
+      {
+        "node_uuid": "8D790F4B-3E75-11E8-A5CB-3FA3753A265A",
+        "phase": "Command & Control",
+        "evidence": "DNS query to suspicious external IP from localhost via non-standard port"
+      },
+      {
+        "node_uuid": "47EA0B5C-3E80-11E8-A5CB-3FA3753A265A",
+        "phase": "Command & Control",
+        "evidence": "Outbound HTTP communication from internal host to known malicious IP address for C2 beaconing"
+      },
+      {
+        "node_uuid": "11C64B2C-3DC3-11E8-A5CA-3FA3753A265A",
+        "phase": "Command & Control",
+        "evidence": "Nginx process engaged in suspicious network communications with multiple external IPs and local services"
+      },
+      {
+        "node_uuid": "5EE4F8FC-3E7B-11E8-A5CB-3FA3753A265A",
+        "phase": "Command & Control",
+        "evidence": "Established outbound C2 communication from compromised internal host to external server"
+      },
+      {
+        "node_uuid": "17C4C0C3-3E7D-11E8-A5CB-3FA3753A265A",
+        "phase": "Actions on Objectives",
+        "evidence": "Subject executed malicious script /tmp/minions after closing multiple file handles, indicating lateral movement"
+      },
+      {
+        "node_uuid": "2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+        "phase": "Actions on Objectives",
+        "evidence": "Malicious process 'pwait' executed after multiple file manipulation operations, indicating payload deployment"
+      },
+      {
+        "node_uuid": "C4F4FF22-3E7B-11E8-A5CB-3FA3753A265A",
+        "phase": "Actions on Objectives",
+        "evidence": "Subject executed suspicious tmux session file from /tmp directory, following rapid file manipulation activity"
+      }
+    ],
+    "missing_phases": [
+      {
+        "phase": "Delivery",
+        "hypothesis": "Initial infection vector unclear - may have been via phishing, drive-by download, or the POP3 delivery was the initial access method"
+      },
+      {
+        "phase": "Actions on Objectives",
+        "hypothesis": "While execution artifacts exist, specific objectives (data exfiltration, destruction, etc.) are not clearly documented in current IOCs"
+      }
+    ],
+    "follow_up_requests": [
+      {
+        "phase": "Delivery",
+        "node_uuid": "8D6C0FBD-3E75-11E8-A5CB-3FA3753A265A",
+        "reason": "Investigate whether the POP3 payload delivery represents the initial infection vector or if earlier delivery methods exist"
+      },
+      {
+        "phase": "Actions on Objectives",
+        "node_uuid": "11C64B2C-3DC3-11E8-A5CA-3FA3753A265A",
+        "reason": "Analyze nginx communications for evidence of data exfiltration or specific malicious objectives"
+      },
+      {
+        "phase": "Weaponization",
+        "node_uuid": "74D78344-4A18-265B-984A-8D22BB26DDCF",
+        "reason": "Determine the origin and full functionality of the /tmp/minions payload to understand weaponization chain"
+      }
+    ],
+    "false_iocs": []
+  },
+  "final_iocs": [
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "47E61FFC-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None test",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject conducted extensive network scanning and enumeration across multiple internal systems and services",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": "47EA0B5C-3E80-11E8-A5CB-3FA3753A265A",
+      "related_ioc_label": "128.55.12.73:34345->192.113.144.28:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "219DE547-3E7E-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None XIM",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None XIM' executed /tmp/XIM and established outbound network communication to external IP 53.158.101.118:80",
+      "reason": "Command & Control",
+      "related_ioc_uuid": "5026C48F-56BA-3E5B-BA56-DD382B3EC82B",
+      "related_ioc_label": "/tmp/XIM"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "17C4C0C3-3E7D-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None minions",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject executed malicious script /tmp/minions after closing multiple file handles, indicating lateral movement or persistence mechanism activation",
+      "reason": "Execution",
+      "related_ioc_uuid": "74D78344-4A18-265B-984A-8D22BB26DDCF",
+      "related_ioc_label": "/tmp/minions"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None mail.local",
+      "confidence": null,
+      "source": "leader",
+      "event": "Mail service process established localhost network connection to privileged port 512, indicating potential backdoor communication or service exploitation",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "CE47C236-3E05-11E8-A5CB-3FA3753A265A",
+      "related_ioc_label": "127.0.0.1:59518->127.0.0.1:512"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None pwait",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious process 'pwait' executed after multiple file manipulation operations, indicating potential payload deployment and execution",
+      "reason": "Execution",
+      "related_ioc_uuid": "451946BD-12F7-8356-B712-07F5A683E62E",
+      "related_ioc_label": "/bin/pwait"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None ipop3d",
+      "confidence": null,
+      "source": "leader",
+      "event": "ipop3d process established unauthorized network connections including DNS queries and POP3 service communication, indicating potential backdoor activity",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "8D6C0FBD-3E75-11E8-A5CB-3FA3753A265A",
+      "related_ioc_label": "128.55.12.73:110->128.55.12.110:57284"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "CE47C236-3E05-11E8-A5CB-3FA3753A265A",
+      "node_type": "netflow",
+      "label": "127.0.0.1:59518->127.0.0.1:512",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious connection attempt to privileged UNIX service port 512 (remote execution daemon)",
+      "reason": "Initial Access",
+      "related_ioc_uuid": "CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+      "related_ioc_label": "None mail.local"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "21A20E29-3E7E-11E8-A5CB-3FA3753A265A",
+      "node_type": "netflow",
+      "label": "128.55.12.73:60746->53.158.101.118:80",
+      "confidence": null,
+      "source": "leader",
+      "event": "Established outbound HTTP connection from internal host to suspicious external IP on port 80",
+      "reason": "Command & Control",
+      "related_ioc_uuid": "219DE547-3E7E-11E8-A5CB-3FA3753A265A",
+      "related_ioc_label": "None XIM"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "8D6C0FBD-3E75-11E8-A5CB-3FA3753A265A",
+      "node_type": "netflow",
+      "label": "128.55.12.73:110->128.55.12.110:57284",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious payload delivery via POP3 protocol from external IP 128.55.12.73 to internal host 128.55.12.110 using non-standard client port 57284",
+      "reason": "Delivery",
+      "related_ioc_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+      "related_ioc_label": "None ipop3d"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "74D78344-4A18-265B-984A-8D22BB26DDCF",
+      "node_type": "file",
+      "label": "/tmp/minions",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious executable '/tmp/minions' was created by compromised nginx web server and executed by minions processes",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "11C64B2C-3DC3-11E8-A5CA-3FA3753A265A",
+      "related_ioc_label": "None nginx"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "8D790F4B-3E75-11E8-A5CB-3FA3753A265A",
+      "node_type": "netflow",
+      "label": "localhost:-1->128.55.12.10:53",
+      "confidence": null,
+      "source": "leader",
+      "event": "DNS query to suspicious external IP from localhost via non-standard port, following mail service process communication",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+      "related_ioc_label": "None ipop3d"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "47EA0B5C-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "netflow",
+      "label": "128.55.12.73:34345->192.113.144.28:80",
+      "confidence": null,
+      "source": "leader",
+      "event": "Outbound HTTP communication from internal host to known malicious IP address for C2 beaconing",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "47E61FFC-3E80-11E8-A5CB-3FA3753A265A",
+      "related_ioc_label": "None test"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "5EE4F8FC-3E7B-11E8-A5CB-3FA3753A265A",
+      "node_type": "netflow",
+      "label": "128.55.12.73:80->25.159.96.207:45203",
+      "confidence": null,
+      "source": "leader",
+      "event": "Established outbound C2 communication from compromised internal host to external server",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "11C64B2C-3DC3-11E8-A5CA-3FA3753A265A",
+      "related_ioc_label": "None nginx"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "5453C813-1A0E-4359-8E1A-41B40943CDC5",
+      "node_type": "file",
+      "label": "/tmp/tmux-1002",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious tmux client executed from suspicious /tmp location, likely persistence mechanism or backdoor",
+      "reason": "Execution",
+      "related_ioc_uuid": "C4F4FF22-3E7B-11E8-A5CB-3FA3753A265A",
+      "related_ioc_label": "None tmux-1002"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C4F4FF22-3E7B-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tmux-1002",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'tmux-1002' executed a suspicious tmux session file from /tmp directory, following rapid file manipulation activity",
+      "reason": "Execution",
+      "related_ioc_uuid": "5453C813-1A0E-4359-8E1A-41B40943CDC5",
+      "related_ioc_label": "/tmp/tmux-1002"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "11C64B2C-3DC3-11E8-A5CA-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None nginx",
+      "confidence": null,
+      "source": "leader",
+      "event": "Nginx process exfiltrated data to external IP 25.159.96.207 while simultaneously conducting reconnaissance through connections to multiple external IPs and accessing suspicious temporary files",
+      "reason": "Actions on Objectives",
+      "related_ioc_uuid": "5EE4F8FC-3E7B-11E8-A5CB-3FA3753A265A",
+      "related_ioc_label": "128.55.12.73:80->25.159.96.207:45203"
+    }
+  ],
+  "follow_up_investigations": [
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "8D6C0FBD-3E75-11E8-A5CB-3FA3753A265A",
+        "node_type": "netflow",
+        "label": "128.55.12.73:110->128.55.12.110:57284",
+        "confidence": null,
+        "source": "leader",
+        "event": "Malicious payload delivery via POP3 protocol from external IP to internal host using non-standard port combination",
+        "reason": "Weaponization",
+        "related_ioc_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+        "related_ioc_label": "None ipop3d"
+      },
+      "story": {
+        "reason": "Delivery",
+        "event": "Malicious payload delivery via POP3 protocol from external IP 128.55.12.73 to internal host 128.55.12.110 using non-standard client port 57284",
+        "story": "The network flow IOC represents a confirmed malicious payload delivery through the POP3 protocol. The connection originated from external IP 128.55.12.73 on the standard POP3 port 110, targeting internal host 128.55.12.110 on an unusual client port 57284. This port combination is suspicious as POP3 typically uses ephemeral ports above 1024 for client connections, suggesting potential protocol misuse or evasion attempts.\n\nThe connection is directly associated with 'None ipop3d' process activity, indicating that the payload was processed by a POP3 daemon on the internal host. The use of POP3 for delivery is particularly concerning as it can bypass traditional email security controls and represents a direct application-layer attack vector. This delivery method allows attackers to leverage legitimate mail protocols to distribute malicious content while potentially evading detection mechanisms focused on more common attack vectors.\n\nThis IOC clearly represents the delivery phase of the attack kill chain, where the adversary successfully transferred malicious content to the target environment. The confirmed malicious nature of this payload delivery suggests it served as either the initial infection vector or a secondary payload delivery mechanism within a broader attack campaign.",
+        "related_ioc_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+        "related_ioc_label": "None ipop3d",
+        "new_clues": [
+          {
+            "node_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "None ipop3d",
+            "reason": "The subject process that handled the POP3 connection may reveal what payload was executed or additional malicious activity following delivery"
+          }
+        ],
+        "confidence": 0.9
+      },
+      "new_clues": [
+        {
+          "node_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "None ipop3d",
+          "reason": "The subject process that handled the POP3 connection may reveal what payload was executed or additional malicious activity following delivery"
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "11C64B2C-3DC3-11E8-A5CA-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None nginx",
+        "confidence": null,
+        "source": "leader",
+        "event": "Nginx process engaged in suspicious network communications with multiple external IPs and local services, including connections to known suspicious IP 25.159.96.207, while also accessing unusual temporary files indicative of backdoor activity",
+        "reason": "Command & Control",
+        "related_ioc_uuid": "5EE4F8FC-3E7B-11E8-A5CB-3FA3753A265A",
+        "related_ioc_label": "128.55.12.73:80->25.159.96.207:45203"
+      },
+      "story": {
+        "reason": "Actions on Objectives",
+        "event": "Nginx process exfiltrated data to external IP 25.159.96.207 while simultaneously conducting reconnaissance through connections to multiple external IPs and accessing suspicious temporary files",
+        "story": "The nginx process, which should primarily serve web content, demonstrated clear evidence of data exfiltration activities. The process established an outbound connection to the known suspicious IP 25.159.96.207 on port 45203, which represents the culmination of the attack chain. This external communication occurred alongside numerous connections to other external IPs including 76.56.184.25 and 155.162.39.48, suggesting the attacker was conducting reconnaissance and potentially exfiltrating data to multiple destinations.\n\nThe nginx process also exhibited unusual behavior by accessing and writing to suspicious temporary files including /tmp/tmux-1002, /tmp/minions, /tmp/font, and /tmp/XIM. These files are not typical for normal nginx operations and indicate the presence of backdoor functionality or data staging for exfiltration. The process maintained persistent communications with local services on port 9000 while simultaneously conducting external communications, demonstrating sophisticated multi-channel data movement.\n\nThe pattern of multiple simultaneous connections to both external and internal endpoints, combined with the manipulation of temporary files, suggests the nginx process was compromised and being used as a data exfiltration channel. The timing and coordination of these activities indicate a deliberate attempt to blend malicious traffic with legitimate web server operations to evade detection while achieving the attacker's objectives.",
+        "related_ioc_uuid": "5EE4F8FC-3E7B-11E8-A5CB-3FA3753A265A",
+        "related_ioc_label": "128.55.12.73:80->25.159.96.207:45203",
+        "new_clues": [
+          {
+            "node_uuid": "5EE54774-3E7B-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "128.55.12.73:46517->76.56.184.25:80",
+            "reason": "Additional external connection that may represent secondary exfiltration channel or reconnaissance activity"
+          },
+          {
+            "node_uuid": "5453C813-1A0E-4359-8E1A-41B40943CDC5",
+            "graph_name": "graph_12",
+            "label": "/tmp/tmux-1002",
+            "reason": "Suspicious temporary file access indicative of backdoor activity or data staging for exfiltration"
+          },
+          {
+            "node_uuid": "74D78344-4A18-265B-984A-8D22BB26DDCF",
+            "graph_name": "graph_12",
+            "label": "/tmp/minions",
+            "reason": "Unusual temporary file that may contain staged data or backdoor components"
+          }
+        ],
+        "confidence": 0.95
+      },
+      "new_clues": [
+        {
+          "node_uuid": "5EE54774-3E7B-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "128.55.12.73:46517->76.56.184.25:80",
+          "reason": "Additional external connection that may represent secondary exfiltration channel or reconnaissance activity"
+        },
+        {
+          "node_uuid": "5453C813-1A0E-4359-8E1A-41B40943CDC5",
+          "graph_name": "graph_12",
+          "label": "/tmp/tmux-1002",
+          "reason": "Suspicious temporary file access indicative of backdoor activity or data staging for exfiltration"
+        },
+        {
+          "node_uuid": "74D78344-4A18-265B-984A-8D22BB26DDCF",
+          "graph_name": "graph_12",
+          "label": "/tmp/minions",
+          "reason": "Unusual temporary file that may contain staged data or backdoor components"
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "74D78344-4A18-265B-984A-8D22BB26DDCF",
+        "node_type": "file",
+        "label": "/tmp/minions",
+        "confidence": null,
+        "source": "leader",
+        "event": "Malicious executable file '/tmp/minions' was created by nginx web server and executed twice by minions processes",
+        "reason": "Execution",
+        "related_ioc_uuid": "11C64B2C-3DC3-11E8-A5CA-3FA3753A265A",
+        "related_ioc_label": "None nginx"
+      },
+      "story": {
+        "reason": "Weaponization",
+        "event": "Malicious executable '/tmp/minions' was created by compromised nginx web server and executed by minions processes",
+        "story": "The file '/tmp/minions' represents a weaponized payload that was deployed through the compromised nginx web server. The attack chain shows that nginx first opened, wrote to, and closed this file, indicating the initial delivery phase where the malicious executable was planted on the system. This file was subsequently executed twice by processes named 'minions', suggesting the payload was designed to spawn additional malicious processes or establish persistence mechanisms.\n\nThe weaponization phase is evident in the creation of this executable file, which was specifically crafted to be executed by the minions processes. The fact that it was created in the /tmp directory, a common location for temporary file drops, combined with the involvement of nginx (a web server that should not typically create executable files in system directories), indicates a deliberate weaponization attempt. The dual execution events suggest this payload was designed to establish multiple instances or perform redundant malicious activities.\n\nThis IOC represents the actual weapon - the malicious executable that was delivered and activated as part of the attack chain. The weaponization is complete with the file creation and subsequent execution, making this a critical pivot point for understanding how the attacker operationalized their tools against the target environment.",
+        "related_ioc_uuid": "11C64B2C-3DC3-11E8-A5CA-3FA3753A265A",
+        "related_ioc_label": "None nginx",
+        "new_clues": [
+          {
+            "node_uuid": "11C64B2C-3DC3-11E8-A5CA-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "None nginx",
+            "reason": "The nginx process that created this weaponized file may have additional malicious activities or be part of a larger compromise chain that needs investigation"
+          },
+          {
+            "node_uuid": "17C4C0C3-3E7D-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "None minions",
+            "reason": "The minions processes that executed the weaponized file may reveal lateral movement, persistence mechanisms, or additional payloads they accessed"
+          }
+        ],
+        "confidence": 0.95
+      },
+      "new_clues": [
+        {
+          "node_uuid": "11C64B2C-3DC3-11E8-A5CA-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "None nginx",
+          "reason": "The nginx process that created this weaponized file may have additional malicious activities or be part of a larger compromise chain that needs investigation"
+        },
+        {
+          "node_uuid": "17C4C0C3-3E7D-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "None minions",
+          "reason": "The minions processes that executed the weaponized file may reveal lateral movement, persistence mechanisms, or additional payloads they accessed"
+        }
+      ]
+    }
+  ],
+  "follow_up_clues": [
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "5EE54774-3E7B-11E8-A5CB-3FA3753A265A",
+        "node_type": "netflow",
+        "label": "128.55.12.73:46517->76.56.184.25:80",
+        "predicted_class": "netflow::128.55.12.73:46517->76.56.184.25:80",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "3F93B013-3906-11E8-BF66-D9AA8AFF4A69",
+          "behavioral_differences": [],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "128.55.12.73:23491->116.85.255.25:80"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 0,
+          "differences": [
+            "No benign references with identical label pattern available for comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Target node shows identical behavioral pattern to FAISS most-similar benign node: EVENT_RECVFROM -> subject::None nginx -> EVENT_SENDTO",
+          "Both nodes represent normal HTTP traffic from internal IP (128.55.12.73) to external web servers on port 80",
+          "The connection pattern matches typical web server communication through nginx proxy"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "The investigator's concern about 'secondary exfiltration channel' appears speculative. The connection pattern is identical to known benign traffic and represents standard web communication. The absence of label-matched references is expected due to unique port numbers in netflow labels."
+      },
+      "stored_ioc": null
+    }
+  ]
+}

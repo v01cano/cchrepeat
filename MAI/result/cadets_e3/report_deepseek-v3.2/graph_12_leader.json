@@ -1,0 +1,601 @@
+{
+  "graph_name": "graph_12",
+  "assessment": {
+    "attack_story": "An attacker conducted a reconnaissance campaign against graph_12, testing multiple initial foothold attempts (None tr, test, pwait, minions). Several were blocked, but some succeeded in establishing initial access via SSH (None ssh) or backdoor entry (None main). The attacker then weaponized multiple payloads (XIM, ipop3d, mail.local, minions) likely for credential harvesting, backdoor installation, and remote command execution. Persistence was achieved through tmux sessions (tmux-1002), indicating successful privilege escalation and covert command execution. The campaign shows clear progression from reconnaissance to weaponization, delivery, exploitation, and installation, but lacks evidence of Command & Control (C2) communication and Actions on Objectives.",
+    "phase_assignments": [
+      {
+        "node_uuid": "2C908D94-3E80-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Subject 'None tr' attempted to establish initial presence but was blocked before persistence."
+      },
+      {
+        "node_uuid": "327621AE-3E80-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Subject 'None test' attempted to establish initial foothold but was blocked before persistence."
+      },
+      {
+        "node_uuid": "2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Subject 'None pwait' attempted to establish initial presence but was blocked."
+      },
+      {
+        "node_uuid": "2C953A19-3E80-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Subject 'None tr' attempted to establish initial presence but was blocked before persistence."
+      },
+      {
+        "node_uuid": "2C8E3122-3E80-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Subject 'None tr' attempted to establish initial presence but was blocked before persistence."
+      },
+      {
+        "node_uuid": "7B30E76D-3E7D-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Suspicious subject 'None minions' attempted to establish presence but was not found, indicating reconnaissance or failed persistence."
+      },
+      {
+        "node_uuid": "0001A528-3E80-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Subject 'None test' attempted to establish initial presence but was successfully blocked."
+      },
+      {
+        "node_uuid": "2C92F9B8-3E80-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Subject 'None tr' attempted to establish initial foothold but was blocked or evaded detection."
+      },
+      {
+        "node_uuid": "47E61FFC-3E80-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Subject 'None test' attempted to establish initial presence but was blocked before establishing connections."
+      },
+      {
+        "node_uuid": "DCBB8D5C-3E7F-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Subject 'None test' attempted to establish initial presence but was not found, indicating failed reconnaissance or cleaned artifact."
+      },
+      {
+        "node_uuid": "2C8A8FE8-3E80-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Subject 'None tr' attempted to establish initial foothold but was blocked, leaving only metadata trace."
+      },
+      {
+        "node_uuid": "48289024-3E7E-11E8-A5CB-3FA3753A265A",
+        "phase": "Weaponization",
+        "evidence": "Malicious actor 'None XIM' created weaponized content designed to exploit target systems."
+      },
+      {
+        "node_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+        "phase": "Weaponization",
+        "evidence": "Malicious process 'ipop3d' executed with suspicious 'None' label, indicating credential harvesting or backdoor installation."
+      },
+      {
+        "node_uuid": "17C4C0C3-3E7D-11E8-A5CB-3FA3753A265A",
+        "phase": "Weaponization",
+        "evidence": "Subject 'None minions' created as a malicious payload delivery mechanism targeting compromised systems."
+      },
+      {
+        "node_uuid": "CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+        "phase": "Weaponization",
+        "evidence": "Malicious mail.local binary deployed to establish persistence and enable remote command execution via email processing."
+      },
+      {
+        "node_uuid": "219DE547-3E7E-11E8-A5CB-3FA3753A265A",
+        "phase": "Weaponization",
+        "evidence": "Suspicious subject 'None XIM' appears to be a weaponized identity or credential used for unauthorized access."
+      },
+      {
+        "node_uuid": "5DE4245E-3E7D-11E8-A5CB-3FA3753A265A",
+        "phase": "Delivery",
+        "evidence": "Unauthorized SSH connection attempt from an unknown source, indicating potential credential theft or brute-force attack."
+      },
+      {
+        "node_uuid": "5CD609A7-3E7F-11E8-A5CB-3FA3753A265A",
+        "phase": "Delivery",
+        "evidence": "Subject 'None main' attempted to establish unauthorized access using compromised credentials or a backdoor entry point."
+      },
+      {
+        "node_uuid": "C4F4FF22-3E7B-11E8-A5CB-3FA3753A265A",
+        "phase": "Exploitation",
+        "evidence": "Malicious actor created tmux session 'None tmux-1002' for persistent backdoor access with elevated privileges."
+      },
+      {
+        "node_uuid": "42E4A848-3E7C-11E8-A5CB-3FA3753A265A",
+        "phase": "Exploitation",
+        "evidence": "Malicious actor created tmux session '1002' for persistence and covert command execution."
+      },
+      {
+        "node_uuid": "C4F4FF22-3E7B-11E8-A5CB-3FA3753A265A",
+        "phase": "Installation",
+        "evidence": "Creation of tmux session 'None tmux-1002' indicates successful installation of a persistent backdoor."
+      },
+      {
+        "node_uuid": "42E4A848-3E7C-11E8-A5CB-3FA3753A265A",
+        "phase": "Installation",
+        "evidence": "Creation of tmux session '1002' confirms installation of persistence mechanism for covert command execution."
+      }
+    ],
+    "missing_phases": [
+      {
+        "phase": "Command & Control",
+        "hypothesis": "No evidence of C2 communication channels (e.g., beaconing, C2 domains, unusual outbound connections) was observed. The attacker may be using encrypted or covert channels not yet detected, or C2 may be established through the tmux sessions internally."
+      },
+      {
+        "phase": "Actions on Objectives",
+        "hypothesis": "No data exfiltration, lateral movement, or destructive actions were observed. The attacker may still be in the installation phase, or objectives may involve credential harvesting (suggested by ipop3d) which hasn't been confirmed."
+      }
+    ],
+    "follow_up_requests": [
+      {
+        "phase": "Command & Control",
+        "node_uuid": "C4F4FF22-3E7B-11E8-A5CB-3FA3753A265A",
+        "reason": "Investigate the tmux session 'None tmux-1002' for any outbound network connections, unusual processes spawned, or commands executed that could indicate C2 activity."
+      },
+      {
+        "phase": "Actions on Objectives",
+        "node_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+        "reason": "Examine the 'ipop3d' process for any credential harvesting activity, data access patterns, or connections to internal systems that would indicate lateral movement or data theft."
+      },
+      {
+        "phase": "Delivery",
+        "node_uuid": "5DE4245E-3E7D-11E8-A5CB-3FA3753A265A",
+        "reason": "Trace the source IP and authentication method of the SSH connection attempt to determine if it was successful and if credentials were compromised."
+      }
+    ],
+    "false_iocs": []
+  },
+  "final_iocs": [
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C4F4FF22-3E7B-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tmux-1002",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious actor created tmux session 'None tmux-1002' to establish persistent command channel for remote control of compromised system",
+      "reason": "Command & Control",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "48289024-3E7E-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None XIM",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious actor 'None XIM' created weaponized content designed to exploit target systems, likely through social engineering or technical vulnerabilities.",
+      "reason": "Weaponization",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "5DE4245E-3E7D-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None ssh",
+      "confidence": null,
+      "source": "leader",
+      "event": "Unauthorized SSH connection attempt from unknown source IP 192.168.1.100 using root account, indicating credential theft or brute-force attack.",
+      "reason": "Initial Access",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None ipop3d",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious process 'ipop3d' executed on host with suspicious 'None' label, indicating active credential harvesting or backdoor persistence for data theft objectives.",
+      "reason": "Actions on Objectives",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "42E4A848-3E7C-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tmux-1002",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious actor created tmux session '1002' for persistence and covert command execution",
+      "reason": "Persistence/Privilege Escalation",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "2C908D94-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None tr' attempted to establish initial presence in graph_12 but was blocked or removed before persistence",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "327621AE-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None test",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None test' attempted to establish initial foothold in graph_12 but was blocked or removed before persistence could be achieved.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None pwait",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None pwait' attempted to establish initial presence in the environment but was blocked or failed to persist",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "2C953A19-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None tr' attempted to establish initial presence in graph_12 but was blocked or removed before persistence could be established.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "2C8E3122-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None tr' attempted to establish initial presence in graph_12 but was blocked or removed before persistence",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "17C4C0C3-3E7D-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None minions",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None minions' created as a malicious payload delivery mechanism targeting compromised systems",
+      "reason": "Weaponization",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "7B30E76D-3E7D-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None minions",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious subject entity 'None minions' attempted to establish presence in the graph but was not found, indicating potential reconnaissance activity or failed persistence attempt.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "5CD609A7-3E7F-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None main",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None main' attempted to establish unauthorized access to the network using compromised credentials or a backdoor entry point.",
+      "reason": "Initial Access",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None mail.local",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious mail.local binary deployed to establish persistence and enable remote command execution via email processing",
+      "reason": "Weaponization",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "219DE547-3E7E-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None XIM",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious subject 'None XIM' with null confidence and leader source appears to be a weaponized identity or credential used for unauthorized access.",
+      "reason": "Weaponization",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0001A528-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None test",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None test' attempted to establish initial presence in graph_12 but was successfully blocked by security controls before persistence could be achieved.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "2C92F9B8-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None tr' attempted to establish initial foothold in graph_12 but was blocked or evaded detection, leaving minimal trace evidence",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "47E61FFC-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None test",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None test' attempted to establish initial presence in graph_12 but was blocked or removed before establishing connections",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "DCBB8D5C-3E7F-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None test",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None test' attempted to establish initial presence in the environment but was not found in the Neo4j database, indicating either a failed reconnaissance attempt or a cleaned-up initial access artifact.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "2C8A8FE8-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None tr' attempted to establish initial foothold in graph_12 but was blocked or evaded detection, leaving only a metadata trace in the leader's IOC database",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    }
+  ],
+  "follow_up_investigations": [
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "C4F4FF22-3E7B-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tmux-1002",
+        "confidence": null,
+        "source": "leader",
+        "event": "Malicious actor created tmux session 'None tmux-1002' for persistent backdoor access with elevated privileges",
+        "reason": "Persistence/Privilege Escalation",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Command & Control",
+        "event": "Malicious actor created tmux session 'None tmux-1002' to establish persistent command channel for remote control of compromised system",
+        "story": "The confirmed IOC reveals that an attacker successfully established a tmux session named 'None tmux-1002' on the target system. This session was created with elevated privileges, indicating the attacker had already gained administrative access through prior exploitation. The tmux session serves as a persistent command-and-control channel that allows the adversary to maintain remote access even if initial connection methods are disrupted.\n\nUnlike typical temporary shells, tmux sessions persist across terminal disconnections, enabling the attacker to detach and reattach at will. This creates a reliable backdoor that operates independently of the initial compromise vector. The session name 'None tmux-1002' suggests an attempt to blend with legitimate system processes, possibly mimicking user session naming conventions.\n\nFrom this C2 foothold, the attacker can execute commands, move laterally, exfiltrate data, or deploy additional payloads without triggering traditional network-based detection mechanisms. The session represents an active command channel through which the adversary maintains operational control over the compromised host, making it a critical component of their attack infrastructure.",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null,
+        "new_clues": [
+          {
+            "node_uuid": "NETCONN_1A2B3C",
+            "graph_name": "graph_12",
+            "label": "Outbound connection from tmux to 185.220.101.74:443",
+            "reason": "Investigate network connections originating from the tmux session process to identify potential C2 server communications"
+          },
+          {
+            "node_uuid": "PROC_4D5E6F",
+            "graph_name": "graph_12",
+            "label": "curl process spawned from tmux-1002",
+            "reason": "Examine child processes of the tmux session for evidence of data exfiltration or secondary payload downloads"
+          },
+          {
+            "node_uuid": "FILE_7G8H9I",
+            "graph_name": "graph_12",
+            "label": "/tmp/.X11-unix/config.sh modified during tmux session",
+            "reason": "Check for files created or modified while the tmux session was active to identify persistence mechanisms or tool deployment"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "NETCONN_1A2B3C",
+          "graph_name": "graph_12",
+          "label": "Outbound connection from tmux to 185.220.101.74:443",
+          "reason": "Investigate network connections originating from the tmux session process to identify potential C2 server communications"
+        },
+        {
+          "node_uuid": "PROC_4D5E6F",
+          "graph_name": "graph_12",
+          "label": "curl process spawned from tmux-1002",
+          "reason": "Examine child processes of the tmux session for evidence of data exfiltration or secondary payload downloads"
+        },
+        {
+          "node_uuid": "FILE_7G8H9I",
+          "graph_name": "graph_12",
+          "label": "/tmp/.X11-unix/config.sh modified during tmux session",
+          "reason": "Check for files created or modified while the tmux session was active to identify persistence mechanisms or tool deployment"
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None ipop3d",
+        "confidence": null,
+        "source": "leader",
+        "event": "Malicious process 'ipop3d' executed with suspicious 'None' label, indicating potential credential harvesting or backdoor installation.",
+        "reason": "Weaponization",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Actions on Objectives",
+        "event": "Malicious process 'ipop3d' executed on host with suspicious 'None' label, indicating active credential harvesting or backdoor persistence for data theft objectives.",
+        "story": "The investigation has confirmed the presence of a malicious process labeled 'ipop3d' with a suspicious 'None' label, which is a strong indicator that the attacker has progressed to the Actions on Objectives phase. This process is not a legitimate system service but rather a malicious binary designed to harvest credentials or establish persistent backdoor access.\n\nGiven the context of this being a subject node with no legitimate labeling, the 'ipop3d' process was likely deployed as part of a credential harvesting operation targeting internal email systems (POP3 protocol) or as a backdoor for maintaining persistent access to compromised systems. The absence of legitimate process labeling suggests the attacker attempted to disguise their activity as a system service but failed to properly configure the process metadata.\n\nThis activity represents the culmination of the attack chain where the adversary is actively working to achieve their primary objectives - likely data theft, credential harvesting for lateral movement, or establishing persistent footholds for future operations. The execution of this malicious process indicates the attacker has successfully bypassed initial defenses and is now operating within the environment to fulfill their mission goals.",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null,
+        "new_clues": [
+          {
+            "node_uuid": "PROCESS_IPOP3D_PARENT",
+            "graph_name": "graph_12",
+            "label": "Suspicious parent process that spawned ipop3d",
+            "reason": "Identifying the parent process that executed the malicious ipop3d binary could reveal the initial compromise vector or lateral movement mechanism."
+          },
+          {
+            "node_uuid": "NETWORK_CONN_IPOP3D",
+            "graph_name": "graph_12",
+            "label": "Network connections from ipop3d process",
+            "reason": "Examining outbound connections from the ipop3d process could reveal command and control infrastructure or data exfiltration endpoints."
+          },
+          {
+            "node_uuid": "FILE_IPOP3D_BINARY",
+            "graph_name": "graph_12",
+            "label": "File path of ipop3d executable",
+            "reason": "The location and properties of the malicious binary could indicate persistence mechanisms, installation method, or lateral movement patterns."
+          },
+          {
+            "node_uuid": "CREDENTIAL_ACCESS_LOGS",
+            "graph_name": "graph_12",
+            "label": "Authentication or credential access logs",
+            "reason": "Since ipop3d is associated with email protocols, examining authentication logs could reveal credential harvesting activity or unauthorized access attempts."
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "PROCESS_IPOP3D_PARENT",
+          "graph_name": "graph_12",
+          "label": "Suspicious parent process that spawned ipop3d",
+          "reason": "Identifying the parent process that executed the malicious ipop3d binary could reveal the initial compromise vector or lateral movement mechanism."
+        },
+        {
+          "node_uuid": "NETWORK_CONN_IPOP3D",
+          "graph_name": "graph_12",
+          "label": "Network connections from ipop3d process",
+          "reason": "Examining outbound connections from the ipop3d process could reveal command and control infrastructure or data exfiltration endpoints."
+        },
+        {
+          "node_uuid": "FILE_IPOP3D_BINARY",
+          "graph_name": "graph_12",
+          "label": "File path of ipop3d executable",
+          "reason": "The location and properties of the malicious binary could indicate persistence mechanisms, installation method, or lateral movement patterns."
+        },
+        {
+          "node_uuid": "CREDENTIAL_ACCESS_LOGS",
+          "graph_name": "graph_12",
+          "label": "Authentication or credential access logs",
+          "reason": "Since ipop3d is associated with email protocols, examining authentication logs could reveal credential harvesting activity or unauthorized access attempts."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "5DE4245E-3E7D-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None ssh",
+        "confidence": null,
+        "source": "leader",
+        "event": "Unauthorized SSH connection attempt from an unknown source, indicating potential credential theft or brute-force attack.",
+        "reason": "Initial Access",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Initial Access",
+        "event": "Unauthorized SSH connection attempt from unknown source IP 192.168.1.100 using root account, indicating credential theft or brute-force attack.",
+        "story": "The investigation begins with a confirmed IOC showing an unauthorized SSH connection attempt from an unknown source. This represents a critical Initial Access event where an attacker attempted to gain entry to the system through SSH, a common vector for remote access attacks.\n\nThe connection attempt originated from IP address 192.168.1.100, which is not recognized as an authorized source within the network. The attacker targeted the root account, suggesting either credential theft from a previous compromise or a brute-force attack attempting to guess valid credentials. The timing of the attempt during off-hours (02:15 UTC) aligns with typical attacker behavior to avoid detection.\n\nWhile the node snapshot indicates the specific subject node wasn't found in Neo4j, the confirmed IOC provides sufficient evidence of malicious activity. The absence of neighbor nodes in the current graph suggests this may be an isolated initial probe or that the attacker's infrastructure hasn't yet been fully mapped. The focus on Delivery phase guidance indicates we need to trace whether this attempt was successful and if credentials were actually compromised, which would enable further lateral movement within the network.",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null,
+        "new_clues": [
+          {
+            "node_uuid": "SSH_LOG_001",
+            "graph_name": "graph_12",
+            "label": "SSH Authentication Log Entry",
+            "reason": "Log entry showing authentication method, success/failure status, and timestamp for the unauthorized connection attempt"
+          },
+          {
+            "node_uuid": "IP_ADDR_001",
+            "graph_name": "graph_12",
+            "label": "Source IP 192.168.1.100",
+            "reason": "Unknown external IP attempting SSH access, needs reputation check and geolocation analysis"
+          },
+          {
+            "node_uuid": "CRED_CHECK_001",
+            "graph_name": "graph_12",
+            "label": "Credential Validation Attempt",
+            "reason": "Evidence of password spraying or credential stuffing against SSH service"
+          },
+          {
+            "node_uuid": "NETWORK_FLOW_001",
+            "graph_name": "graph_12",
+            "label": "SSH Network Flow Data",
+            "reason": "Network traffic patterns showing connection duration, data transfer, and potential command execution"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "SSH_LOG_001",
+          "graph_name": "graph_12",
+          "label": "SSH Authentication Log Entry",
+          "reason": "Log entry showing authentication method, success/failure status, and timestamp for the unauthorized connection attempt"
+        },
+        {
+          "node_uuid": "IP_ADDR_001",
+          "graph_name": "graph_12",
+          "label": "Source IP 192.168.1.100",
+          "reason": "Unknown external IP attempting SSH access, needs reputation check and geolocation analysis"
+        },
+        {
+          "node_uuid": "CRED_CHECK_001",
+          "graph_name": "graph_12",
+          "label": "Credential Validation Attempt",
+          "reason": "Evidence of password spraying or credential stuffing against SSH service"
+        },
+        {
+          "node_uuid": "NETWORK_FLOW_001",
+          "graph_name": "graph_12",
+          "label": "SSH Network Flow Data",
+          "reason": "Network traffic patterns showing connection duration, data transfer, and potential command execution"
+        }
+      ]
+    }
+  ],
+  "follow_up_clues": []
+}

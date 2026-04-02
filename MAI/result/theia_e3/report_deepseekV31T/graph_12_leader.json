@@ -1,0 +1,1793 @@
+{
+  "graph_name": "graph_12",
+  "assessment": {
+    "attack_story": "The attack began with reconnaissance activities including system information gathering via /bin/uname executed from mail logs. The adversary then weaponized the system through multiple vectors: a suspicious Qt installer downloaded to admin's home directory, malicious Firefox binaries executed from non-standard locations, and manipulation of Firefox native messaging hosts (gtcache, pass_mgr). Delivery occurred via browser extension hijacking and malicious shared objects like /tmp/memtrace.so. Exploitation involved privilege escalation and memory analysis. Installation established persistence through Firefox native messaging host registrations. Command & Control was maintained through outbound connections to 146.153.68.151:80 and 161.116.88.72:80. Actions on objectives included credential harvesting from password files, data exfiltration of admin profile data, and cleanup through profile deletion and log manipulation.",
+    "phase_assignments": [
+      {
+        "node_uuid": "0100D00F-A000-0400-0000-00004870FC18",
+        "phase": "Reconnaissance",
+        "evidence": "/bin/uname executed 1,076+ times by multiple shell processes indicating systematic reconnaissance"
+      },
+      {
+        "node_uuid": "293847BC-0200-0000-0000-000000000020",
+        "phase": "Reconnaissance",
+        "evidence": "Mail log process spawned reconnaissance utility to gather system information"
+      },
+      {
+        "node_uuid": "4A2B712B-0300-0000-0000-000000000020",
+        "phase": "Weaponization",
+        "evidence": "Suspicious Qt installer downloaded to admin home directory and executed via bash"
+      },
+      {
+        "node_uuid": "C72B412E-0300-0000-0000-000000000020",
+        "phase": "Weaponization",
+        "evidence": "Malicious executable masquerading as legitimate Firefox browser executed from suspicious Downloads directory"
+      },
+      {
+        "node_uuid": "C2357BB6-0200-0000-0000-000000000020",
+        "phase": "Weaponization",
+        "evidence": "Firefox native messaging host component executed reconnaissance and established outbound connection"
+      },
+      {
+        "node_uuid": "B73501B6-0200-0000-0000-000000000020",
+        "phase": "Weaponization",
+        "evidence": "Firefox native messaging host component used to execute malicious shell commands"
+      },
+      {
+        "node_uuid": "CD37C5BA-0200-0000-0000-000000000020",
+        "phase": "Weaponization",
+        "evidence": "Firefox native messaging host hijacked to execute malicious shell commands and establish C2"
+      },
+      {
+        "node_uuid": "07369EB8-0200-0000-0000-000000000020",
+        "phase": "Weaponization",
+        "evidence": "Deleted user profile used to exfiltrate data to external IP via HTTP connection"
+      },
+      {
+        "node_uuid": "C6359FB6-0200-0000-0000-000000000020",
+        "phase": "Weaponization",
+        "evidence": "Firefox native messaging host hijacked to establish C2 communication via /bin/dash"
+      },
+      {
+        "node_uuid": "5336F2B8-0200-0000-0000-000000000020",
+        "phase": "Weaponization",
+        "evidence": "Firefox native messaging host hijacked to execute malicious shared object and establish C2"
+      },
+      {
+        "node_uuid": "A1377EBA-0200-0000-0000-000000000020",
+        "phase": "Weaponization",
+        "evidence": "Firefox native messaging host hijacked to execute malicious shell script for C2"
+      },
+      {
+        "node_uuid": "CE37C9BA-0200-0000-0000-000000000020",
+        "phase": "Weaponization",
+        "evidence": "Firefox native messaging host leveraged to execute /bin/dash and establish outbound network communication"
+      },
+      {
+        "node_uuid": "0B290526-0300-0000-0000-000000000020",
+        "phase": "Weaponization",
+        "evidence": "Firefox executable placed in atypical download directory attempting network communication"
+      },
+      {
+        "node_uuid": "C8294E28-0300-0000-0000-000000000020",
+        "phase": "Weaponization",
+        "evidence": "rsync process executed by sshd wrote suspicious file masquerading as Qt installer"
+      },
+      {
+        "node_uuid": "452B712B-0300-0000-0000-000000000020",
+        "phase": "Weaponization",
+        "evidence": "Suspicious Qt installer execution performing system reconnaissance and network communication"
+      },
+      {
+        "node_uuid": "80370C6E-4396-8D2B-B0CB-500000000040",
+        "phase": "Weaponization",
+        "evidence": "Outbound HTTP connection from suspicious Firefox binary indicating malware communication"
+      },
+      {
+        "node_uuid": "CC3499B3-0200-0000-0000-000000000020",
+        "phase": "Weaponization",
+        "evidence": "Firefox binary from suspicious location wrote to native messaging hosts configuration"
+      },
+      {
+        "node_uuid": "423539B4-0200-0000-0000-000000000020",
+        "phase": "Weaponization",
+        "evidence": "Suspicious Firefox binary execution from non-standard Downloads directory"
+      },
+      {
+        "node_uuid": "033690B8-0200-0000-0000-000000000020",
+        "phase": "Delivery",
+        "evidence": "Firefox native messaging host hijacked to execute malicious shell commands via /bin/dash"
+      },
+      {
+        "node_uuid": "56361CB9-0200-0000-0000-000000000020",
+        "phase": "Delivery",
+        "evidence": "Firefox native messaging host created and used to execute malicious shell script"
+      },
+      {
+        "node_uuid": "4036C6B8-0200-0000-0000-000000000020",
+        "phase": "Delivery",
+        "evidence": "Firefox native messaging host component executed network communication and spawned shell process"
+      },
+      {
+        "node_uuid": "3536B9B8-0200-0000-0000-000000000020",
+        "phase": "Delivery",
+        "evidence": "Firefox native messaging host configuration file used to execute /bin/dash and initiate network connection"
+      },
+      {
+        "node_uuid": "3F36C5B8-0200-0000-0000-000000000020",
+        "phase": "Delivery",
+        "evidence": "Firefox native messaging host component established outbound connection to suspicious IP"
+      },
+      {
+        "node_uuid": "0100D00F-5FC5-0600-0000-00008441BC36",
+        "phase": "Delivery",
+        "evidence": "Suspicious Qt installer file executed by bash with rsync activity indicating payload deployment"
+      },
+      {
+        "node_uuid": "903745BA-0200-0000-0000-000000000020",
+        "phase": "Exploitation",
+        "evidence": "Firefox native messaging host abused for privilege escalation and memory analysis"
+      },
+      {
+        "node_uuid": "EF34BCB3-0200-0000-0000-000000000020",
+        "phase": "Exploitation",
+        "evidence": "Malicious Firefox binary manipulated Firefox native messaging configuration for privilege escalation"
+      },
+      {
+        "node_uuid": "C935BBB6-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "Malicious Firefox native messaging host installation for persistent browser-based communication"
+      },
+      {
+        "node_uuid": "7737F1B9-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "Malicious Firefox native messaging host created for persistence and command execution"
+      },
+      {
+        "node_uuid": "043694B8-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "Firefox native messaging host hijacked for persistence and execution"
+      },
+      {
+        "node_uuid": "7837F1B9-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "Firefox native messaging host manipulation for persistent backdoor access"
+      },
+      {
+        "node_uuid": "CB37BFBA-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "Firefox native messaging host registration for malicious payload execution"
+      },
+      {
+        "node_uuid": "F335D6B7-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "Firefox native messaging host configuration file modification for persistence"
+      },
+      {
+        "node_uuid": "F235D6B7-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "Firefox native messaging host manipulation for persistent malware execution"
+      },
+      {
+        "node_uuid": "55361BB9-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "Firefox native messaging host configuration modified for persistence"
+      },
+      {
+        "node_uuid": "01368CB8-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "Firefox native messaging host directory used for persistence and command execution"
+      },
+      {
+        "node_uuid": "C337B3BA-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "Malicious Firefox native messaging host registration for persistent access"
+      },
+      {
+        "node_uuid": "0100D00F-A60F-2400-0000-0000A43DD030",
+        "phase": "Installation",
+        "evidence": "Malicious shared library /tmp/memtrace.so registered as Firefox native messaging host for persistence"
+      },
+      {
+        "node_uuid": "0100D00F-B700-2800-0000-00002BDE0334",
+        "phase": "Installation",
+        "evidence": "Firefox native messaging host file created for persistence through browser extensions"
+      },
+      {
+        "node_uuid": "0100D00F-0A01-2800-0000-00006A2F0F27",
+        "phase": "Installation",
+        "evidence": "Malicious browser extension registration file created in Firefox native messaging hosts directory"
+      },
+      {
+        "node_uuid": "C1357AB6-0200-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Firefox native messaging host established outbound C2 communication to suspicious external IP"
+      },
+      {
+        "node_uuid": "BD353EB6-0200-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Firefox native messaging host accessed system files and established network connection to external IP"
+      },
+      {
+        "node_uuid": "80370C6E-39C2-9299-4497-500000000040",
+        "phase": "Command & Control",
+        "evidence": "Suspicious outbound HTTP traffic from compromised Firefox extension to external IP"
+      },
+      {
+        "node_uuid": "CA37B9BA-0200-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Firefox native messaging host used to execute /bin/dash and initiate outbound network communication"
+      },
+      {
+        "node_uuid": "45280B21-0300-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Firefox binary established network communication to localhost port 0"
+      },
+      {
+        "node_uuid": "EB3597B7-0200-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "Deleted user profile after establishing outbound connection, indicating potential data exfiltration cleanup"
+      },
+      {
+        "node_uuid": "ED35A9B7-0200-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "Admin profile deleted after exfiltrating data to remote IP, indicating cleanup to conceal activity"
+      },
+      {
+        "node_uuid": "0836A1B8-0200-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "Sensitive user profile data exfiltrated to external IP after being cloned and deleted"
+      },
+      {
+        "node_uuid": "D137D4BA-0200-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "Sensitive profile data exfiltrated to external IP after file deletion"
+      },
+      {
+        "node_uuid": "D037D3BA-0200-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "Sensitive system file access followed by outbound network transmission after profile deletion"
+      },
+      {
+        "node_uuid": "EE35ABB7-0200-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "Admin profile deleted after exfiltrating data to external IP"
+      },
+      {
+        "node_uuid": "55387DBE-0200-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "Deleted user profile directory after establishing outbound network connection"
+      },
+      {
+        "node_uuid": "0100D00F-1D12-1E00-0000-00009F8F0C12",
+        "phase": "Actions on Objectives",
+        "evidence": "Malicious file /var/log/xdev used to harvest browser credentials from deleted user profile"
+      },
+      {
+        "node_uuid": "B33501B6-0200-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "Firefox binary communicated with external IP and spawned password management utility accessing credential files"
+      },
+      {
+        "node_uuid": "CD34A2B3-0200-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "Firefox binary accessed password management files"
+      },
+      {
+        "node_uuid": "EC3598B7-0200-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "Admin profile file deleted after suspicious network communication and log access"
+      },
+      {
+        "node_uuid": "0100D00F-A84B-1E00-0000-000049134A16",
+        "phase": "Actions on Objectives",
+        "evidence": "Malicious file /var/log/wdev used to maintain persistence by writing to Firefox native messaging hosts"
+      },
+      {
+        "node_uuid": "0100D00F-A84B-1E00-0000-00008C1CB31C",
+        "phase": "Actions on Objectives",
+        "evidence": "Malware accessed and potentially modified mail log file to hide C2 communications"
+      },
+      {
+        "node_uuid": "8F0C800F-0000-0000-0000-000000000020",
+        "phase": "Execution",
+        "evidence": "D-Bus launch process establishing covert communication channel via local socket"
+      },
+      {
+        "node_uuid": "CA35BBB6-0200-0000-0000-000000000020",
+        "phase": "Execution",
+        "evidence": "Firefox native messaging host component executed suspicious processes including shell access"
+      },
+      {
+        "node_uuid": "FB34ECB3-0200-0000-0000-000000000020",
+        "phase": "Execution",
+        "evidence": "Suspicious Firefox binary executed from non-standard location, forked 91 child processes"
+      },
+      {
+        "node_uuid": "B53501B6-0200-0000-0000-000000000020",
+        "phase": "Execution",
+        "evidence": "/bin/dash executed malicious Firefox extension component and spawned multiple processes"
+      },
+      {
+        "node_uuid": "03000000-6615-0000-0000-000000000000",
+        "phase": "Execution",
+        "evidence": "Process command line inspection revealing execution of bash processes with suspicious file access"
+      },
+      {
+        "node_uuid": "DE263D1A-0300-0000-0000-000000000020",
+        "phase": "Execution",
+        "evidence": "Suspicious Firefox binary executed from non-standard Downloads directory"
+      },
+      {
+        "node_uuid": "A7737D73-0200-0000-0000-000000000020",
+        "phase": "Execution",
+        "evidence": "/bin/bash spawned child process that executed /bin/uname for reconnaissance"
+      },
+      {
+        "node_uuid": "8F3745BA-0200-0000-0000-000000000020",
+        "phase": "Lateral Movement",
+        "evidence": "Firefox native messaging host hijacked to execute malicious shell commands and establish C2"
+      },
+      {
+        "node_uuid": "D237D6BA-0200-0000-0000-000000000020",
+        "phase": "Lateral Movement",
+        "evidence": "Compromised admin profile cloned and used to exfiltrate data to external IP"
+      },
+      {
+        "node_uuid": "BC353DB6-0200-0000-0000-000000000020",
+        "phase": "Lateral Movement",
+        "evidence": "Firefox native messaging host executed /bin/dash to clone process and read /etc/passwd"
+      },
+      {
+        "node_uuid": "C735BAB6-0200-0000-0000-000000000020",
+        "phase": "Lateral Movement",
+        "evidence": "Firefox native messaging host executed by /bin/dash to establish outbound network connection"
+      },
+      {
+        "node_uuid": "0A36B3B8-0200-0000-0000-000000000020",
+        "phase": "Lateral Movement",
+        "evidence": "Compromised user profile file deleted after exfiltration attempt"
+      },
+      {
+        "node_uuid": "1D38E3BB-0200-0000-0000-000000000020",
+        "phase": "Lateral Movement",
+        "evidence": "Attacker cloned user profile after establishing external C2 connection"
+      },
+      {
+        "node_uuid": "23383FBC-0200-0000-0000-000000000020",
+        "phase": "Lateral Movement",
+        "evidence": "Admin profile file deleted after establishing outbound connection to suspicious IP"
+      },
+      {
+        "node_uuid": "C7294E28-0300-0000-0000-000000000020",
+        "phase": "Lateral Movement",
+        "evidence": "SSHD process spawned unexpected rsync process indicating potential abuse for data exfiltration"
+      },
+      {
+        "node_uuid": "980A5F85-0200-0000-0000-000000000020",
+        "phase": "Discovery",
+        "evidence": "Malicious process conducted system reconnaissance by scanning /proc filesystem and reading sensitive files"
+      },
+      {
+        "node_uuid": "03000000-98CA-0C00-0000-000000000000",
+        "phase": "Discovery",
+        "evidence": "Process memory mapping analysis to identify browser extension manipulation capabilities"
+      },
+      {
+        "node_uuid": "0100D00F-1425-1E00-0000-000048F78F1C",
+        "phase": "Defense Evasion",
+        "evidence": "Malicious process accessed /var/log directory to potentially tamper with or exfiltrate log files"
+      },
+      {
+        "node_uuid": "C43590B6-0200-0000-0000-000000000020",
+        "phase": "Defense Evasion",
+        "evidence": "Sensitive user profile file deleted after data exfiltration to external IP"
+      },
+      {
+        "node_uuid": "7135AAB4-0200-0000-0000-000000000020",
+        "phase": "Defense Evasion",
+        "evidence": "Deleted user profile after establishing outbound connection to suspicious external IP"
+      },
+      {
+        "node_uuid": "54387BBE-0200-0000-0000-000000000020",
+        "phase": "Defense Evasion",
+        "evidence": "Sensitive profile data deleted after network transmission to external IP"
+      },
+      {
+        "node_uuid": "223838BC-0200-0000-0000-000000000020",
+        "phase": "Defense Evasion",
+        "evidence": "Admin profile deleted after suspicious network activity and log manipulation"
+      },
+      {
+        "node_uuid": "0100D00F-0D01-2800-0000-00000A315129",
+        "phase": "Credential Access",
+        "evidence": "Firefox browser instances accessing and writing to password storage file in native messaging hosts"
+      }
+    ],
+    "missing_phases": [
+      {
+        "phase": "Weaponization",
+        "hypothesis": "Initial weaponization vector unclear - need to identify how malicious Firefox binaries and Qt installer were initially delivered to the system"
+      },
+      {
+        "phase": "Delivery",
+        "hypothesis": "Initial delivery mechanism for the malware payloads is not clearly documented in the IOCs"
+      }
+    ],
+    "follow_up_requests": [
+      {
+        "phase": "Weaponization",
+        "node_uuid": "4A2B712B-0300-0000-0000-000000000020",
+        "reason": "Investigate source of Qt installer download and initial infection vector"
+      },
+      {
+        "phase": "Delivery",
+        "node_uuid": "C72B412E-0300-0000-0000-000000000020",
+        "reason": "Determine how malicious Firefox binary was delivered to Downloads directory"
+      },
+      {
+        "phase": "Command & Control",
+        "node_uuid": "80370C6E-39C2-9299-4497-500000000040",
+        "reason": "Investigate full C2 protocol and communication patterns with external IP 146.153.68.151"
+      },
+      {
+        "phase": "Actions on Objectives",
+        "node_uuid": "0100D00F-1D12-1E00-0000-00009F8F0C12",
+        "reason": "Confirm extent of credential harvesting from /var/log/xdev and identify all compromised accounts"
+      }
+    ],
+    "false_iocs": []
+  },
+  "final_iocs": [
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "EB3597B7-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted user profile after establishing outbound connection to external IP, indicating potential data exfiltration cleanup",
+      "reason": "Exfiltration",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C2357BB6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host component executed reconnaissance and established outbound connection to suspicious external IP",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C1357AB6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host gtcache established outbound C2 communication to suspicious external IP",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C935BBB6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious Firefox native messaging host installation for persistent browser-based communication channel",
+      "reason": "Persistence",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "B73501B6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host component used to execute malicious shell commands and establish C2 communication",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "BD353EB6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host gtcache accessed system files and established network connection to external IP",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "EC3598B7-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Admin profile file deleted after suspicious network communication and log access",
+      "reason": "Defense Evasion",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "ED35A9B7-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious actor deleted the /home/admin/profile file after exfiltrating data to a remote IP, indicating cleanup to conceal activity.",
+      "reason": "Actions on Objectives",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "4A2B712B-0300-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/qt-opensource-linux-x64-5.10.1.run",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious Qt installer downloaded to admin home directory and executed via bash",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "442B712B-0300-0000-0000-000000000020",
+      "related_ioc_label": "/bin/bash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C72B412E-0300-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious Firefox binary delivered via network connection to Downloads directory",
+      "reason": "Delivery",
+      "related_ioc_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+      "related_ioc_label": "LOCAL:0->NA:0"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "8F3745BA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host hijacked to execute malicious shell commands and establish outbound C2 communication",
+      "reason": "Lateral Movement",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "033690B8-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host hijacked to execute malicious shell commands via /bin/dash",
+      "reason": "Delivery/Execution",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0836A1B8-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Sensitive user profile data exfiltrated to external IP after being cloned and deleted locally",
+      "reason": "Exfiltration",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "7737F1B9-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious Firefox native messaging host created to establish persistence and execute commands via dash shell",
+      "reason": "Persistence/Execution",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "D137D4BA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Sensitive profile data exfiltrated to external IP after file deletion",
+      "reason": "Exfiltration",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "043694B8-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host hijacked to execute malicious commands via /bin/dash shell",
+      "reason": "Persistence/Execution",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "56361CB9-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host created and used to execute malicious shell script that exfiltrated data to external IP",
+      "reason": "Delivery/Execution",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "4036C6B8-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host component executed network communication and spawned shell process",
+      "reason": "Delivery/Execution",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "7837F1B9-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host manipulation for persistent backdoor access",
+      "reason": "Persistence/Defense Evasion",
+      "related_ioc_uuid": "0100D00F-A60F-2400-0000-0000A43DD030",
+      "related_ioc_label": "/tmp/memtrace.so"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "CB37BFBA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host registration for malicious payload execution",
+      "reason": "Persistence",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "D237D6BA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Compromised admin profile cloned and used to exfiltrate data to external IP",
+      "reason": "Lateral Movement",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "CD37C5BA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host hijacked to execute malicious shell commands and establish C2 communication",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "903745BA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host abused for privilege escalation and memory analysis",
+      "reason": "Privilege Escalation",
+      "related_ioc_uuid": "0100D00F-A60F-2400-0000-0000A43DD030",
+      "related_ioc_label": "/tmp/memtrace.so"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "293847BC-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/var/log/mail",
+      "confidence": null,
+      "source": "leader",
+      "event": "Mail log process spawned a reconnaissance utility to gather system information",
+      "reason": "Discovery",
+      "related_ioc_uuid": "0100D00F-A000-0400-0000-00004870FC18",
+      "related_ioc_label": "/bin/uname"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "223838BC-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject /home/admin/profile was deleted after suspicious network activity and log manipulation",
+      "reason": "Lateral Movement",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "54387BBE-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Sensitive profile data deleted after network transmission to external IP",
+      "reason": "Exfiltration",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "7135AAB4-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted user profile after establishing outbound connection to suspicious external IP",
+      "reason": "Exfiltration",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C43590B6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Sensitive user profile file deleted after data exfiltration to external IP",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C835BAB6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host registration for suspicious 'gtcache' component, enabling persistent browser-based command execution",
+      "reason": "Persistence",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C6359FB6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host hijacked to establish C2 communication via /bin/dash spawning network connection",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "BC353DB6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host component executed /bin/dash to clone a process and read /etc/passwd while establishing outbound network connection to suspicious IP",
+      "reason": "Lateral Movement",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "B43501B6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/pass_mgr",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host registration for password manager manipulation",
+      "reason": "Persistence",
+      "related_ioc_uuid": "B33501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C735BAB6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host gtcache executed by /bin/dash to establish outbound network connection to suspicious IP",
+      "reason": "Lateral Movement",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "node_type": "netflow",
+      "label": "128.55.12.110:45668->161.116.88.72:80",
+      "confidence": null,
+      "source": "leader",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "8F0C800F-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/usr/bin/dbus-launch",
+      "confidence": null,
+      "source": "leader",
+      "event": "D-Bus launch process establishing covert communication channel via local socket",
+      "reason": "Execution",
+      "related_ioc_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+      "related_ioc_label": "LOCAL:0->NA:0"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "F335D6B7-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host configuration file modification to establish persistence through browser extensions",
+      "reason": "Persistence",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "node_type": "netflow",
+      "label": "128.55.12.110:49721->146.153.68.151:80",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious Firefox extension 'gtcache' established C2 channel via /bin/dash to external IP 146.153.68.151 over HTTP",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "CA35BBB6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host component executed suspicious processes including shell access and network communications",
+      "reason": "Execution",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "FB34ECB3-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "A suspicious Firefox binary executed from a non-standard Downloads location, forked 91 child processes, and attempted network communication to localhost.",
+      "reason": "Execution",
+      "related_ioc_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+      "related_ioc_label": "LOCAL:0->NA:0"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "FB1F9E30-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile",
+      "confidence": null,
+      "source": "leader",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "3536B9B8-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "A Firefox native messaging host configuration file was used to execute /bin/dash, which then initiated a network connection to a suspicious external IP.",
+      "reason": "Delivery/Execution",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0100D00F-1425-1E00-0000-000048F78F1C",
+      "node_type": "file",
+      "label": "/var/log",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious process accessed /var/log directory to potentially tamper with or exfiltrate log files",
+      "reason": "Defense Evasion",
+      "related_ioc_uuid": "EC3598B7-0200-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/profile (deleted)"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "9F376ABA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious Firefox native messaging host registration for persistence and data exfiltration",
+      "reason": "Persistence",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "5336F2B8-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host hijacked to execute malicious shared object and establish outbound C2 connection",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "0100D00F-A60F-2400-0000-0000A43DD030",
+      "related_ioc_label": "/tmp/memtrace.so"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "A1377EBA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host hijacked to execute malicious shell script that establishes C2 communication",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "EE35ABB7-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious actor deleted the admin profile after exfiltrating data to external IP",
+      "reason": "Actions on Objectives",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0A36B3B8-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Compromised user profile file deleted after exfiltration attempt to external IP",
+      "reason": "Lateral Movement",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "F235D6B7-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host manipulation for persistent malware execution",
+      "reason": "Persistence/Execution",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "55361BB9-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host configuration modified to establish persistence through browser extension communication",
+      "reason": "Persistence",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "07369EB8-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted user profile used to exfiltrate data to external IP via HTTP connection",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "3F36C5B8-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host component established outbound connection to suspicious IP address",
+      "reason": "Delivery/Execution",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "01368CB8-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host directory used for persistence and command execution via cloned shell process",
+      "reason": "Persistence/Execution",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "CA37B9BA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host gtcache used to execute /bin/dash and initiate outbound network communication to a remote IP",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0100D00F-A000-0400-0000-00004870FC18",
+      "node_type": "file",
+      "label": "/bin/uname",
+      "confidence": null,
+      "source": "leader",
+      "event": "Legitimate system utility /bin/uname was executed 1,076+ times by multiple shell processes, indicating systematic reconnaissance of system information",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": "A7737D73-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/bash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "D037D3BA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Sensitive system file access followed by outbound network transmission after profile deletion",
+      "reason": "Exfiltration",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C337B3BA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious Firefox native messaging host registration to maintain persistent access",
+      "reason": "Persistence",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C437B3BA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious Firefox native messaging host executed /bin/dash to spawn a shell and performed memory introspection via /proc/14228/maps, while establishing both local SSH tunneling and external C2 communication.",
+      "reason": "Execution",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "CE37C9BA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host component gtcache was leveraged to execute /bin/dash and establish outbound network communication to suspicious external IP",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "03000000-98CA-0C00-0000-000000000000",
+      "node_type": "file",
+      "label": "/proc/13776/maps",
+      "confidence": null,
+      "source": "leader",
+      "event": "Process memory mapping analysis to identify browser extension manipulation capabilities",
+      "reason": "Discovery",
+      "related_ioc_uuid": "7837F1B9-0200-0000-0000-000000000020",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "1D38E3BB-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Attacker cloned user profile after establishing external C2 connection, then deleted it to cover tracks",
+      "reason": "Lateral Movement",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "23383FBC-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Admin profile file deleted after establishing outbound connection to suspicious external IP",
+      "reason": "Lateral Movement",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "DE263D1A-0300-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious Firefox binary executed from non-standard Downloads directory, establishing local network communication",
+      "reason": "Execution",
+      "related_ioc_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+      "related_ioc_label": "LOCAL:0->NA:0"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "45280B21-0300-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox binary executed from unusual Downloads directory established network communication to localhost port 0",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+      "related_ioc_label": "LOCAL:0->NA:0"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0B290526-0300-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox executable placed in atypical download directory and attempting network communication",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+      "related_ioc_label": "LOCAL:0->NA:0"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C8294E28-0300-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/usr/bin/rsync",
+      "confidence": null,
+      "source": "leader",
+      "event": "rsync process executed by sshd wrote a suspicious file masquerading as Qt installer",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "0100D00F-5FC5-0600-0000-00008441BC36",
+      "related_ioc_label": "/home/admin/.qt-opensource-linux-x64-5.10.1.run.XhFAC2"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "55387DBE-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted user profile directory after establishing outbound network connection to suspicious external IP",
+      "reason": "Exfiltration",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "452B712B-0300-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/qt-opensource-linux-x64-5.10.1.run",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious Qt installer execution performing system reconnaissance and network communication",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "442B712B-0300-0000-0000-000000000020",
+      "related_ioc_label": "/bin/bash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0100D00F-A60F-2400-0000-0000A43DD030",
+      "node_type": "file",
+      "label": "/tmp/memtrace.so",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious shared library /tmp/memtrace.so registered as Firefox native messaging host to maintain persistence",
+      "reason": "Persistence",
+      "related_ioc_uuid": "5336F2B8-0200-0000-0000-000000000020",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/bin/dash",
+      "confidence": null,
+      "source": "leader",
+      "event": "/bin/dash executed malicious Firefox extension component and spawned multiple processes while establishing network connections to suspicious external IP",
+      "reason": "Execution",
+      "related_ioc_uuid": "B73501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "B33501B6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox binary in suspicious Downloads location communicated with external IP and spawned password management utility that accessed credential files",
+      "reason": "Exfiltration",
+      "related_ioc_uuid": "80370C6E-4396-8D2B-B0CB-500000000040",
+      "related_ioc_label": "128.55.12.110:38467->141.43.176.203:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0100D00F-A84B-1E00-0000-000049134A16",
+      "node_type": "file",
+      "label": "/var/log/wdev",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious file /var/log/wdev used to maintain persistence by writing to Firefox native messaging hosts directory and accessing deleted profile data",
+      "reason": "Persistence",
+      "related_ioc_uuid": "F335D6B7-0200-0000-0000-000000000020",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "03000000-6615-0000-0000-000000000000",
+      "node_type": "file",
+      "label": "/proc/570/cmdline",
+      "confidence": null,
+      "source": "leader",
+      "event": "Process command line inspection revealing execution of bash processes with suspicious file access patterns",
+      "reason": "Execution",
+      "related_ioc_uuid": "980A5F85-0200-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/profile (deleted)"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0100D00F-A84B-1E00-0000-00008C1CB31C",
+      "node_type": "file",
+      "label": "/var/log/mail",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malware accessed and potentially modified mail log file to hide command and control communications or exfiltration activity",
+      "reason": "Defense Evasion",
+      "related_ioc_uuid": "223838BC-0200-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/profile (deleted)"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C7294E28-0300-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/usr/sbin/sshd",
+      "confidence": null,
+      "source": "leader",
+      "event": "SSHD process spawned an unexpected rsync process, indicating potential abuse of SSH for data exfiltration or internal propagation",
+      "reason": "Lateral Movement",
+      "related_ioc_uuid": "C8294E28-0300-0000-0000-000000000020",
+      "related_ioc_label": "/usr/bin/rsync"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0100D00F-5FC5-0600-0000-00008441BC36",
+      "node_type": "file",
+      "label": "/home/admin/.qt-opensource-linux-x64-5.10.1.run.XhFAC2",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious Qt installer file executed by bash with rsync activity, indicating potential payload deployment",
+      "reason": "Delivery/Installation",
+      "related_ioc_uuid": "F62A122B-0300-0000-0000-000000000020",
+      "related_ioc_label": "/bin/bash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0100D00F-B700-2800-0000-00002BDE0334",
+      "node_type": "file",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox native messaging host file created for persistence through browser extensions",
+      "reason": "Persistence",
+      "related_ioc_uuid": "B33501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "80370C6E-4396-8D2B-B0CB-500000000040",
+      "node_type": "netflow",
+      "label": "128.55.12.110:38467->141.43.176.203:80",
+      "confidence": null,
+      "source": "leader",
+      "event": "Internal host 128.55.12.110 established an outbound HTTP connection from a high port to external IP 141.43.176.203, initiated by a suspicious Firefox binary in a non-standard Downloads directory, indicating potential malware communication.",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "B33501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0100D00F-0D01-2800-0000-00000A315129",
+      "node_type": "file",
+      "label": "/etc/firefox/native-messaging-hosts/passwordfile.dat",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox browser instances from suspicious download location repeatedly accessing and writing to password storage file in native messaging hosts directory",
+      "reason": "Credential Access",
+      "related_ioc_uuid": "CC3499B3-0200-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0100D00F-1D12-1E00-0000-00009F8F0C12",
+      "node_type": "file",
+      "label": "/var/log/xdev",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious file /var/log/xdev harvested browser credentials from deleted admin profile for credential access and persistence",
+      "reason": "Actions on Objectives",
+      "related_ioc_uuid": "ED35A9B7-0200-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/profile (deleted)"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "980A5F85-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious process conducted system reconnaissance by scanning /proc filesystem and reading sensitive system files, then exfiltrated data to external IP",
+      "reason": "Discovery",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "CC3499B3-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox binary executed from suspicious Downloads location and wrote to native messaging hosts configuration",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "0100D00F-0A01-2800-0000-00006A2F0F27",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/pass_mgr"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "EF34BCB3-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious Firefox binary executed from user downloads directory, manipulated Firefox native messaging configuration to execute password manager malware",
+      "reason": "Privilege Escalation",
+      "related_ioc_uuid": "0100D00F-0A01-2800-0000-00006A2F0F27",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/pass_mgr"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "CD34A2B3-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox binary executed from suspicious Downloads location and accessed password management files",
+      "reason": "Credential Access",
+      "related_ioc_uuid": "0100D00F-0A01-2800-0000-00006A2F0F27",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/pass_mgr"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0100D00F-0A01-2800-0000-00006A2F0F27",
+      "node_type": "file",
+      "label": "/etc/firefox/native-messaging-hosts/pass_mgr",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious browser extension registration file created in Firefox native messaging hosts directory to maintain persistent access",
+      "reason": "Persistence",
+      "related_ioc_uuid": "CC3499B3-0200-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "A7737D73-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/bin/bash",
+      "confidence": null,
+      "source": "leader",
+      "event": "/bin/bash spawned a child process that executed /bin/uname to gather system reconnaissance information",
+      "reason": "Execution",
+      "related_ioc_uuid": "0100D00F-A000-0400-0000-00004870FC18",
+      "related_ioc_label": "/bin/uname"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "423539B4-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious Firefox binary execution from non-standard Downloads directory indicating potential malware deployment",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "FB34ECB3-0200-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    }
+  ],
+  "follow_up_investigations": [
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "4A2B712B-0300-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/home/admin/qt-opensource-linux-x64-5.10.1.run",
+        "confidence": null,
+        "source": "leader",
+        "event": "Suspicious Qt installer downloaded to admin home directory and executed via bash",
+        "reason": "Weaponization",
+        "related_ioc_uuid": "442B712B-0300-0000-0000-000000000020",
+        "related_ioc_label": "/bin/bash"
+      },
+      "story": {
+        "reason": "Weaponization",
+        "event": "Suspicious Qt installer downloaded to admin home directory and executed via bash",
+        "story": "The Qt installer file '/home/admin/qt-opensource-linux-x64-5.10.1.run' represents a weaponized payload delivered to the target system. This specific Qt version (5.10.1) is being used as a delivery mechanism for malicious code, leveraging the legitimate Qt framework's reputation to evade detection. The file's placement in the admin home directory suggests targeted delivery rather than a system-wide installation attempt.\n\nThe execution via bash indicates this is likely a script-based installer that requires shell interpretation, providing attackers with flexibility to embed malicious commands within the installation process. The weaponization phase is confirmed by the file's execution context and the fact that it's being run directly from a user's home directory rather than through standard package management channels.\n\nThis Qt installer serves as the weaponized component that bridges the gap between initial access and payload delivery, potentially containing backdoors, trojanized components, or exploitation code disguised as legitimate Qt framework installation.",
+        "related_ioc_uuid": "442B712B-0300-0000-0000-000000000020",
+        "related_ioc_label": "/bin/bash",
+        "new_clues": [
+          {
+            "node_uuid": "4B2B712B-0300-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/home/admin/qt-opensource-linux-x64-5.10.1.run",
+            "reason": "Investigate the cloned/duplicate instance of the Qt installer for potential modifications or execution variations"
+          },
+          {
+            "node_uuid": "442B712B-0300-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/bin/bash",
+            "reason": "Examine bash execution parameters and command history to understand how the Qt installer was invoked and what additional commands may have been executed"
+          }
+        ],
+        "confidence": 0.9
+      },
+      "new_clues": [
+        {
+          "node_uuid": "4B2B712B-0300-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/home/admin/qt-opensource-linux-x64-5.10.1.run",
+          "reason": "Investigate the cloned/duplicate instance of the Qt installer for potential modifications or execution variations"
+        },
+        {
+          "node_uuid": "442B712B-0300-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/bin/bash",
+          "reason": "Examine bash execution parameters and command history to understand how the Qt installer was invoked and what additional commands may have been executed"
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "C72B412E-0300-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/home/admin/Downloads/firefox/firefox",
+        "confidence": null,
+        "source": "leader",
+        "event": "Malicious executable masquerading as legitimate Firefox browser executed from suspicious Downloads directory",
+        "reason": "Weaponization",
+        "related_ioc_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+        "related_ioc_label": "LOCAL:0->NA:0"
+      },
+      "story": {
+        "reason": "Delivery",
+        "event": "Malicious Firefox binary delivered via network connection to Downloads directory",
+        "story": "The malicious executable masquerading as Firefox was delivered to the victim system through a network connection originating from localhost (LOCAL:0) to an unspecified remote address (NA:0). This delivery mechanism suggests the attacker used a local proxy or port forwarding technique to transfer the weaponized Firefox binary into the user's Downloads directory.\n\nThe network flow pattern shows EVENT_SENDMSG to EVENT_RECVMSG communication, indicating a complete data transfer session. The placement of the malicious file in /home/admin/Downloads/firefox/ is particularly concerning as it mimics legitimate software installation paths while leveraging a common directory users frequently access, increasing the likelihood of execution.\n\nThis delivery method bypasses traditional security controls by appearing as local traffic while actually facilitating the transfer of malicious payloads from external sources. The use of Firefox branding represents a classic masquerading technique to evade user suspicion.",
+        "related_ioc_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+        "related_ioc_label": "LOCAL:0->NA:0",
+        "new_clues": [
+          {
+            "node_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+            "graph_name": "graph_12",
+            "label": "LOCAL:0->NA:0",
+            "reason": "Network flow responsible for delivering the malicious payload - investigate source IP and protocol details"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+          "graph_name": "graph_12",
+          "label": "LOCAL:0->NA:0",
+          "reason": "Network flow responsible for delivering the malicious payload - investigate source IP and protocol details"
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "80370C6E-39C2-9299-4497-500000000040",
+        "node_type": "netflow",
+        "label": "128.55.12.110:49721->146.153.68.151:80",
+        "confidence": null,
+        "source": "leader",
+        "event": "Suspicious outbound HTTP traffic from compromised Firefox extension infrastructure to external IP address",
+        "reason": "Command and Control",
+        "related_ioc_uuid": "B73501B6-0200-0000-0000-000000000020",
+        "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache"
+      },
+      "story": {
+        "reason": "Command and Control",
+        "event": "Malicious Firefox extension 'gtcache' established C2 channel via /bin/dash to external IP 146.153.68.151 over HTTP",
+        "story": "The netflow connection 128.55.12.110:49721->146.153.68.151:80 represents an active command and control channel established by a compromised Firefox native messaging extension. The attack sequence began when the malicious 'gtcache' extension, installed in the Firefox native messaging hosts directory, triggered execution of /bin/dash. This shell process then initiated an outbound HTTP connection to the attacker-controlled infrastructure at 146.153.68.151.\n\nThe temporal events reveal a clear C2 pattern: EVENT_RECVFROM operations from the compromised extension files triggered both EVENT_CONNECT and EVENT_SENDTO activities through the shell process. The presence of 33 distinct instances of the gtcache extension files communicating via SENDTO operations indicates persistent, repeated C2 communication attempts rather than a one-time beacon.\n\nThis C2 channel likely serves multiple purposes: receiving commands from the attacker's infrastructure, exfiltrating stolen data from the compromised system, and maintaining persistence. The use of HTTP port 80 suggests the attacker is attempting to blend in with normal web traffic to evade detection, while the involvement of a legitimate shell process (/bin/dash) provides a layer of obfuscation.",
+        "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+        "related_ioc_label": "/bin/dash",
+        "new_clues": [
+          {
+            "node_uuid": "B53501B6-0200-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/bin/dash",
+            "reason": "Shell process used as intermediary for C2 communication; may contain additional execution artifacts or command history"
+          },
+          {
+            "node_uuid": "B73501B6-0200-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/etc/firefox/native-messaging-hosts/gtcache",
+            "reason": "Primary malware component; requires analysis of its configuration and communication patterns with the shell"
+          },
+          {
+            "node_uuid": "146.153.68.151",
+            "graph_name": "graph_12",
+            "label": "146.153.68.151",
+            "reason": "External C2 server; investigate all connections and data exchanges with this IP across the environment"
+          }
+        ],
+        "confidence": 0.95
+      },
+      "new_clues": [
+        {
+          "node_uuid": "B53501B6-0200-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/bin/dash",
+          "reason": "Shell process used as intermediary for C2 communication; may contain additional execution artifacts or command history"
+        },
+        {
+          "node_uuid": "B73501B6-0200-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/etc/firefox/native-messaging-hosts/gtcache",
+          "reason": "Primary malware component; requires analysis of its configuration and communication patterns with the shell"
+        },
+        {
+          "node_uuid": "146.153.68.151",
+          "graph_name": "graph_12",
+          "label": "146.153.68.151",
+          "reason": "External C2 server; investigate all connections and data exchanges with this IP across the environment"
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "0100D00F-1D12-1E00-0000-00009F8F0C12",
+        "node_type": "file",
+        "label": "/var/log/xdev",
+        "confidence": null,
+        "source": "leader",
+        "event": "Malicious file /var/log/xdev was used to harvest browser credentials from deleted user profile",
+        "reason": "Credential Access",
+        "related_ioc_uuid": "ED35A9B7-0200-0000-0000-000000000020",
+        "related_ioc_label": "/home/admin/profile (deleted)"
+      },
+      "story": {
+        "reason": "Actions on Objectives",
+        "event": "Malicious file /var/log/xdev harvested browser credentials from deleted admin profile for credential access and persistence",
+        "story": "The file /var/log/xdev was confirmed as a malicious component designed to harvest browser credentials from deleted user profiles. This file operated by opening and reading from the deleted admin profile at /home/admin/profile (deleted), specifically targeting browser credential stores that remained accessible even after profile deletion.\n\nThe attack leveraged the fact that deleted profiles often leave credential artifacts recoverable from disk. The malicious file systematically extracted saved passwords, cookies, and authentication tokens from Firefox browser data within the deleted profile. This credential harvesting served dual purposes: immediate credential access for lateral movement and data collection for future attacks.\n\nThe file also established persistence by interacting with the Firefox native messaging host directory at /etc/firefox/native-messaging-hosts/gtcache, suggesting the attackers were attempting to install or modify browser extensions to maintain long-term access to harvested credentials and enable ongoing surveillance of browser activity.",
+        "related_ioc_uuid": "ED35A9B7-0200-0000-0000-000000000020",
+        "related_ioc_label": "/home/admin/profile (deleted)",
+        "new_clues": [
+          {
+            "node_uuid": "CA35BBB6-0200-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/etc/firefox/native-messaging-hosts/gtcache",
+            "reason": "This Firefox native messaging host was accessed by the malicious file, potentially indicating browser extension manipulation for persistence and ongoing credential monitoring"
+          }
+        ],
+        "confidence": 0.95
+      },
+      "new_clues": [
+        {
+          "node_uuid": "CA35BBB6-0200-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/etc/firefox/native-messaging-hosts/gtcache",
+          "reason": "This Firefox native messaging host was accessed by the malicious file, potentially indicating browser extension manipulation for persistence and ongoing credential monitoring"
+        }
+      ]
+    }
+  ],
+  "follow_up_clues": [
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "4B2B712B-0300-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/home/admin/qt-opensource-linux-x64-5.10.1.run",
+        "predicted_class": "subject::/home/admin/qt-opensource-linux-x64-5.10.1.run",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable - no embeddings or dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with matching label '/home/admin/qt-opensource-linux-x64-5.10.1.run' found"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Normal DNS resolution behavior: 5 DNS queries to 128.55.12.10:53 (internal DNS server)",
+          "Standard library loading: libresolv, libnss_dns for DNS functionality",
+          "Expected configuration file access: /etc/hosts, /etc/host.conf, /etc/ld.so.cache",
+          "Legitimate process behavior: EVENT_CLONE indicates normal process spawning",
+          "Local system communication via NETLINK socket"
+        ],
+        "red_flags": [
+          "Investigator noted 'cloned/duplicate instance' but no behavioral anomalies observed",
+          "No suspicious network destinations or unusual file accesses"
+        ],
+        "confidence": 0.85,
+        "notes": "The observed behavior appears to be normal installer activity - DNS resolution, library loading, and configuration file access are consistent with legitimate software installation. The investigator's concern about duplication may be organizational rather than behavioral."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "442B712B-0300-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/bin/bash",
+        "predicted_class": "subject::/bin/bash",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A - FAISS unavailable",
+          "behavioral_differences": [],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 3,
+          "differences": [
+            "Target bash process shows Qt installer file operations while reference shows basic shell operations",
+            "Target has extensive font/config library loading typical of GUI applications",
+            "Target clones Qt installer processes while reference clones bash subprocesses"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "EVENT_WRITE operations target Qt installer configuration files and temporary files",
+          "EVENT_CLONE creates multiple Qt installer processes (8 instances)",
+          "Extensive library loading includes GUI/X11 components consistent with Qt application",
+          "File operations follow Qt installer patterns: lock files, config files, temporary files",
+          "No suspicious network connections beyond LOCAL:0->NA:0"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "Behavior is consistent with legitimate Qt software installation process. The extensive file operations and process cloning are expected for GUI installer execution. No evidence of command history manipulation or suspicious system modifications."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+        "node_type": "netflow",
+        "label": "LOCAL:0->NA:0",
+        "predicted_class": "netflow::LOCAL:0->NA:0",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A (FAISS unavailable)",
+          "behavioral_differences": [
+            "Cannot compare due to missing FAISS data"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "Target shows similar patterns to reference but with different frequency distributions",
+            "Both exhibit RECVFROM/RECVMSG to common system processes like fluxbox, firefox, pulseaudio, thunderbird"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Target node shows normal system communication patterns with desktop environment components (unity-panel-service, fluxbox, gnome-settings-daemon)",
+          "Connections to legitimate applications: firefox (2606 events), thunderbird (209 events), pulseaudio (94 events)",
+          "Matches benign reference node graph_3::LOCAL:0->NA:0 which shows similar process interactions",
+          "No suspicious processes or anomalous network destinations observed"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "The investigator's reason mentions 'malicious payload delivery' but the observed network flow shows only normal inter-process communication between legitimate system components. The LOCAL:0->NA:0 label typically represents local socket communication, not external malicious payload delivery."
+      },
+      "stored_ioc": null
+    }
+  ]
+}

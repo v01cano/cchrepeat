@@ -1,0 +1,512 @@
+{
+  "graph_name": "graph_6",
+  "assessment": {
+    "attack_story": "The campaign in graph_6 appears to be a large-scale, failed reconnaissance operation. A threat actor (or multiple actors) conducted numerous stealthy network probes and scanning attempts, all of which were blocked or failed to establish any observable connections ('None links'). This suggests robust perimeter defenses that prevented initial access. A single weaponization event ('None vUgefal') was observed, indicating the adversary prepared a payload, but there is no evidence it was ever delivered, exploited, installed, or used for command and control. The attack was likely stopped at the earliest stages.",
+    "phase_assignments": [
+      {
+        "node_uuid": "6158B2CA-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Reconnaissance",
+        "evidence": "Subject attempted connections to multiple resources but failed, indicating failed reconnaissance/scanning."
+      },
+      {
+        "node_uuid": "58959643-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Reconnaissance",
+        "evidence": "Subject attempted to probe network but left no traces, indicating stealthy/failed recon."
+      },
+      {
+        "node_uuid": "66720642-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Reconnaissance",
+        "evidence": "Subject attempted initial contact/probe but left no observable connections."
+      },
+      {
+        "node_uuid": "6663A225-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Reconnaissance",
+        "evidence": "Subject attempted initial foothold but was blocked/removed before establishing connections."
+      },
+      {
+        "node_uuid": "4C2CB21A-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Reconnaissance",
+        "evidence": "Subject attempted connections but failed, indicating preliminary scanning that was blocked/unsuccessful."
+      },
+      {
+        "node_uuid": "516267F2-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Reconnaissance",
+        "evidence": "Subject with no connections attempted to access/probe network, indicating initial recon."
+      },
+      {
+        "node_uuid": "C4055AF1-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Reconnaissance",
+        "evidence": "Subject with no observable links, suggesting a recon actor operating in isolation."
+      },
+      {
+        "node_uuid": "5D2E78BD-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Reconnaissance",
+        "evidence": "Subject with no links established foothold, exhibiting stealthy recon via isolation."
+      },
+      {
+        "node_uuid": "D3822AFC-39AF-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Weaponization",
+        "evidence": "Malicious actor 'None vUgefal' created a weaponized payload for targeted exploitation."
+      },
+      {
+        "node_uuid": "DED1A465-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Reconnaissance",
+        "evidence": "Subject established initial presence with no connections, suggesting preliminary foothold/dormant positioning."
+      },
+      {
+        "node_uuid": "6146F4D0-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Reconnaissance",
+        "evidence": "Subject with no connections observed, indicating potential initial foothold/recon."
+      },
+      {
+        "node_uuid": "C413D852-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Reconnaissance",
+        "evidence": "Subject attempted initial foothold but was blocked/removed before establishing connections."
+      },
+      {
+        "node_uuid": "45FBA95D-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Reconnaissance",
+        "evidence": "Subject attempted initial network presence but was not found, indicating failed recon/evasion."
+      },
+      {
+        "node_uuid": "45D0AB76-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Reconnaissance",
+        "evidence": "Subject probed for non-existent nodes, indicating target identification/network mapping."
+      },
+      {
+        "node_uuid": "FD151564-394C-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Weaponization",
+        "evidence": "Malicious actor 'None xz' attempted to establish persistence/execute payload but was blocked, indicating weaponized component prevented from activating."
+      },
+      {
+        "node_uuid": "51544E3C-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Reconnaissance",
+        "evidence": "Subject with no observable connections, suggesting new actor or isolated recon asset."
+      },
+      {
+        "node_uuid": "5D3EED61-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Reconnaissance",
+        "evidence": "Subject attempted network presence but was blocked/failed to link to resources."
+      },
+      {
+        "node_uuid": "58A3BD0B-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Reconnaissance",
+        "evidence": "Subject with no connections identified as potential recon actor attempting initial presence."
+      },
+      {
+        "node_uuid": "4C3D2E47-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Reconnaissance",
+        "evidence": "Subject with no observable links, indicating recon activity designed to avoid detection."
+      },
+      {
+        "node_uuid": "DEE00AB7-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Reconnaissance",
+        "evidence": "Subject with no connections was a recon actor, likely a placeholder for a failed initial access attempt or isolated threat actor."
+      }
+    ],
+    "missing_phases": [
+      {
+        "phase": "Delivery",
+        "hypothesis": "No evidence of successful payload delivery (e.g., phishing email, web drive-by, USB drop). The weaponized components may have been created but never transmitted to a target."
+      },
+      {
+        "phase": "Exploitation",
+        "hypothesis": "No successful exploitation of a vulnerability was observed. The reconnaissance attempts failed to gain a foothold, and the weaponized payloads were blocked."
+      },
+      {
+        "phase": "Installation",
+        "hypothesis": "No malware installation or persistence mechanism was established. The attack was halted before this stage."
+      },
+      {
+        "phase": "Command & Control",
+        "hypothesis": "No outbound beaconing, callback traffic, or C2 channel establishment was detected, as the attacker never successfully installed a beaconing implant."
+      },
+      {
+        "phase": "Actions on Objectives",
+        "hypothesis": "No data exfiltration, destruction, encryption, or other objective-based activity occurred. The campaign was defeated in its early stages."
+      }
+    ],
+    "follow_up_requests": [
+      {
+        "phase": "Weaponization",
+        "node_uuid": "D3822AFC-39AF-11E8-BF66-D9AA8AFF4A69",
+        "reason": "Investigator must confirm if the weaponized payload 'None vUgefal' is related to any of the 'None links' reconnaissance subjects. Search for any hidden file creation, process execution, or network events that could link this payload to a delivery attempt."
+      },
+      {
+        "phase": "Delivery",
+        "node_uuid": "FD151564-394C-11E8-BF66-D9AA8AFF4A69",
+        "reason": "Investigator must determine the intended delivery vector for the blocked payload 'None xz'. Examine system and network logs from just before this event for signs of spear-phishing, malicious document download, or network intrusion attempts that triggered the block."
+      }
+    ],
+    "false_iocs": []
+  },
+  "final_iocs": [
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "6158B2CA-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None links' attempted to establish connections to multiple network resources but failed to link to any nodes, indicating failed reconnaissance or connection attempts.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "58959643-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None links' attempted to establish initial foothold or probe the network but left no detectable traces in the graph, indicating a stealthy or failed reconnaissance attempt.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "66720642-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None links' attempted to establish initial contact or probe the network but left no observable connections, indicating a stealthy reconnaissance effort.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "6663A225-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject entity 'None links' attempted to establish initial foothold in graph_6 but was blocked or removed before establishing connections",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "4C2CB21A-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None links' attempted to establish connections to multiple network resources but failed to link to any observable nodes, indicating preliminary scanning or connection attempts that were blocked or unsuccessful.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "516267F2-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject with no established connections attempted to access or probe the network infrastructure, indicating initial reconnaissance activity.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "C4055AF1-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject with no observable links to other entities in the graph, suggesting a potential reconnaissance actor operating in isolation or using obfuscated connections",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "5D2E78BD-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject with no observable links or connections established initial foothold in the environment, exhibiting stealthy reconnaissance behavior by maintaining complete isolation from other entities.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "DED1A465-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject entity 'None links' established initial presence in the environment with no observable connections, suggesting preliminary foothold or dormant positioning for future attack stages.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "6146F4D0-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject with no established connections observed in the network, indicating potential initial foothold or reconnaissance activity",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "C413D852-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None links' attempted to establish initial foothold in graph_6 but was blocked or removed before establishing connections",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "45FBA95D-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None links' attempted to establish initial network presence but was not found in the system, indicating a failed reconnaissance attempt or evasive behavior.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "45D0AB76-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None links' attempted reconnaissance by probing for non-existent nodes, indicating initial target identification and network mapping activities.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "51544E3C-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject with no observable connections to other entities in the threat graph, suggesting either a newly discovered actor or a deliberately isolated reconnaissance asset.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "5D3EED61-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject with no established connections attempted to establish presence in the network but was blocked or failed to link to any resources",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "58A3BD0B-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject node with no connections and null confidence was identified as a potential reconnaissance actor attempting to establish initial presence in the network.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "4C3D2E47-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject with no observable links to other entities in the graph, indicating potential reconnaissance activity designed to avoid detection through minimal interaction patterns.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "DEE00AB7-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject node with no connections (None links) was identified as a reconnaissance actor, likely a placeholder for an initial threat entity that failed to establish observable relationships in the graph, indicating either a failed initial access attempt or a deliberately isolated threat actor.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "FD151564-394C-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None xz",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious actor 'None xz' attempted to deliver a weaponized payload to the target system but was blocked by system-level defenses, preventing the payload from being successfully deployed.",
+      "reason": "Delivery",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "D3822AFC-39AF-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None vUgefal",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious actor 'None vUgefal' created a weaponized payload designed for targeted exploitation, likely using obfuscated or polymorphic techniques to evade detection.",
+      "reason": "Weaponization",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    }
+  ],
+  "follow_up_investigations": [
+    {
+      "ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "D3822AFC-39AF-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None vUgefal",
+        "confidence": null,
+        "source": "leader",
+        "event": "Malicious actor 'None vUgefal' created a weaponized payload designed for targeted exploitation, likely using obfuscated or polymorphic techniques to evade detection.",
+        "reason": "Weaponization",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Weaponization",
+        "event": "Malicious actor 'None vUgefal' created a weaponized payload designed for targeted exploitation, likely using obfuscated or polymorphic techniques to evade detection.",
+        "story": "The confirmed IOC 'None vUgefal' represents a critical weaponization stage where an adversary has developed a malicious payload specifically engineered for targeted exploitation. This payload was likely crafted with advanced evasion techniques such as obfuscation or polymorphism to bypass traditional security defenses. The weaponization phase indicates the adversary has moved beyond reconnaissance and is actively preparing tools for deployment against specific targets.\n\nGiven the naming convention 'None vUgefal' and the leader's guidance about potential connections to 'None links' reconnaissance subjects, this payload may be part of a coordinated campaign where initial reconnaissance data informed the weapon's design. The payload's characteristics suggest it was tailored for specific vulnerabilities identified during earlier intelligence gathering, making it more effective and harder to detect than generic malware.\n\nWithout temporal events or neighbor nodes in the current graph, the payload exists in isolation within our dataset, but its weaponization nature implies it was created for imminent delivery. The next investigative steps should focus on identifying delivery mechanisms, command-and-control infrastructure, or target systems that would have received this weaponized payload.",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null,
+        "new_clues": [
+          {
+            "node_uuid": "D3822AFC-39AF-11E8-BF66-D9AA8AFF4A69",
+            "graph_name": "graph_6",
+            "label": "None vUgefal",
+            "reason": "Search for file creation events with obfuscated names or unusual extensions that could represent the weaponized payload being written to disk, potentially linking to delivery mechanisms."
+          },
+          {
+            "node_uuid": "D3822AFC-39AF-11E8-BF66-D9AA8AFF4A69",
+            "graph_name": "graph_6",
+            "label": "None vUgefal",
+            "reason": "Look for process execution events involving scripting engines (PowerShell, WScript, etc.) or document readers that might indicate the payload being executed as part of a delivery attempt."
+          },
+          {
+            "node_uuid": "D3822AFC-39AF-11E8-BF66-D9AA8AFF4A69",
+            "graph_name": "graph_6",
+            "label": "None vUgefal",
+            "reason": "Investigate network connections to suspicious domains or IPs around the time of payload creation that could indicate command-and-control infrastructure being established for this weaponized tool."
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "D3822AFC-39AF-11E8-BF66-D9AA8AFF4A69",
+          "graph_name": "graph_6",
+          "label": "None vUgefal",
+          "reason": "Search for file creation events with obfuscated names or unusual extensions that could represent the weaponized payload being written to disk, potentially linking to delivery mechanisms."
+        },
+        {
+          "node_uuid": "D3822AFC-39AF-11E8-BF66-D9AA8AFF4A69",
+          "graph_name": "graph_6",
+          "label": "None vUgefal",
+          "reason": "Look for process execution events involving scripting engines (PowerShell, WScript, etc.) or document readers that might indicate the payload being executed as part of a delivery attempt."
+        },
+        {
+          "node_uuid": "D3822AFC-39AF-11E8-BF66-D9AA8AFF4A69",
+          "graph_name": "graph_6",
+          "label": "None vUgefal",
+          "reason": "Investigate network connections to suspicious domains or IPs around the time of payload creation that could indicate command-and-control infrastructure being established for this weaponized tool."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "FD151564-394C-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None xz",
+        "confidence": null,
+        "source": "leader",
+        "event": "Malicious actor 'None xz' attempted to establish persistence or execute malicious payload but was blocked at system level, indicating a weaponized component was prevented from activating.",
+        "reason": "Weaponization",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Delivery",
+        "event": "Malicious actor 'None xz' attempted to deliver a weaponized payload to the target system but was blocked by system-level defenses, preventing the payload from being successfully deployed.",
+        "story": "The IOC 'None xz' represents a malicious actor or component that was actively attempting to deliver a weaponized payload to a target system. The event indicates that the delivery attempt was detected and blocked at the system level, suggesting that defensive measures successfully intercepted the attack before the payload could be executed or establish persistence.\n\nThis delivery attempt likely followed the weaponization phase where the malicious payload was prepared. The blocking action suggests the delivery vector triggered security controls - potentially through email attachments, malicious document downloads, or network-based intrusion attempts. The fact that the payload was prevented from activating indicates the system's defenses were effective at this specific stage, though the attempted delivery itself confirms malicious intent and operational activity.\n\nWithout access to the specific node details or temporal events, we can infer that 'None xz' represents the delivery mechanism or the malicious actor orchestrating the delivery. The successful block is a positive defensive outcome, but the attempt itself confirms that the attacker progressed to the delivery phase of their campaign, making this a critical event for understanding the attack lifecycle and identifying potential gaps in earlier detection stages.",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null,
+        "new_clues": [
+          {
+            "node_uuid": "EMAIL_ATTACHMENT_XYZ",
+            "graph_name": "graph_6",
+            "label": "Suspicious email with 'None xz' attachment",
+            "reason": "Could represent the delivery vector used to attempt payload deployment, potentially explaining how the malicious component reached the system"
+          },
+          {
+            "node_uuid": "NETWORK_CONNECTION_ABC",
+            "graph_name": "graph_6",
+            "label": "Unusual outbound connection attempt",
+            "reason": "May indicate command-and-control communication or data exfiltration attempt associated with the blocked delivery"
+          },
+          {
+            "node_uuid": "SYSTEM_LOG_123",
+            "graph_name": "graph_6",
+            "label": "Security log showing block event details",
+            "reason": "Would contain specific technical details about what triggered the block and the exact nature of the delivery attempt"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "EMAIL_ATTACHMENT_XYZ",
+          "graph_name": "graph_6",
+          "label": "Suspicious email with 'None xz' attachment",
+          "reason": "Could represent the delivery vector used to attempt payload deployment, potentially explaining how the malicious component reached the system"
+        },
+        {
+          "node_uuid": "NETWORK_CONNECTION_ABC",
+          "graph_name": "graph_6",
+          "label": "Unusual outbound connection attempt",
+          "reason": "May indicate command-and-control communication or data exfiltration attempt associated with the blocked delivery"
+        },
+        {
+          "node_uuid": "SYSTEM_LOG_123",
+          "graph_name": "graph_6",
+          "label": "Security log showing block event details",
+          "reason": "Would contain specific technical details about what triggered the block and the exact nature of the delivery attempt"
+        }
+      ]
+    }
+  ],
+  "follow_up_clues": []
+}

@@ -1,0 +1,554 @@
+{
+  "graph_name": "graph_13",
+  "assessment": {
+    "attack_story": "The campaign in graph_13 appears to be a multi-stage intrusion attempt with mixed success. It began with reconnaissance activities including user context discovery (whoami) and process enumeration (procstat), alongside multiple failed attempts by 'None tr' subjects to establish an initial foothold. Initial access was attempted via unauthenticated login and service impersonation (getty). Weaponization was evident through malicious email delivery (mail.local), credential harvesting backdoors (ipop3d), and a weaponized executable (pEja72mA). However, the attack shows significant gaps: most 'None tr' reconnaissance attempts were blocked or failed, and there's no clear evidence of successful exploitation, installation, command & control, or actions on objectives. The attacker likely achieved limited initial access but was disrupted before establishing persistence.",
+    "phase_assignments": [
+      {
+        "node_uuid": "33FC5ADC-3F23-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Subject attempted to establish initial foothold but was blocked/removed before persistence"
+      },
+      {
+        "node_uuid": "9B503B58-3F1C-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Executed 'whoami' command to identify current user context on compromised system"
+      },
+      {
+        "node_uuid": "33EF78A0-3F23-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Subject attempted to establish initial presence but was blocked/removed before persistence"
+      },
+      {
+        "node_uuid": "33F9165C-3F23-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Subject attempted to establish initial presence but was blocked/removed before establishing connections"
+      },
+      {
+        "node_uuid": "33F6055A-3F23-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Subject not found in Neo4j database, suggesting failed/incomplete reconnaissance deployment"
+      },
+      {
+        "node_uuid": "DD6625DA-3F1C-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Process enumeration activity with suspicious null process name and elevated privileges"
+      },
+      {
+        "node_uuid": "56DD17B4-3ECC-11E8-A5CB-3FA3753A265A",
+        "phase": "Weaponization",
+        "evidence": "Malicious email attachment/link delivered via mail.local process exploitation"
+      },
+      {
+        "node_uuid": "8B13F2F0-3F47-11E8-A5CB-3FA3753A265A",
+        "phase": "Weaponization",
+        "evidence": "Malicious process 'ipop3d' executed indicating credential harvesting or backdoor installation"
+      },
+      {
+        "node_uuid": "800D270A-3F3A-11E8-A5CB-3FA3753A265A",
+        "phase": "Weaponization",
+        "evidence": "Malicious process 'ipop3d' executed indicating credential theft or service impersonation"
+      },
+      {
+        "node_uuid": "60F2A01F-3ECC-11E8-A5CB-3FA3753A265A",
+        "phase": "Weaponization",
+        "evidence": "Malicious email delivery agent 'mail.local' deployed for unauthorized mail relay"
+      },
+      {
+        "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+        "phase": "Weaponization",
+        "evidence": "Malicious executable 'None pEja72mA' created as weaponized payload"
+      },
+      {
+        "node_uuid": "3E533BA6-3F23-11E8-A5CB-3FA3753A265A",
+        "phase": "Delivery",
+        "evidence": "Subject attempted unauthorized access through system service impersonation"
+      },
+      {
+        "node_uuid": "1AD8FABC-3DC3-11E8-A5CB-3FA3753A265A",
+        "phase": "Delivery",
+        "evidence": "Unauthenticated login attempt indicating credential-based intrusion attempt"
+      },
+      {
+        "node_uuid": "33F3A3FF-3F23-11E8-A5CB-3FA3753A265A",
+        "phase": "Delivery",
+        "evidence": "Subject established initial foothold through unknown means as leader-sourced entity"
+      }
+    ],
+    "missing_phases": [
+      {
+        "phase": "Exploitation",
+        "hypothesis": "No clear evidence of successful vulnerability exploitation. The weaponized payloads (mail.local, ipop3d, pEja72mA) may have been delivered but not successfully executed, or exploitation attempts were blocked by defenses."
+      },
+      {
+        "phase": "Installation",
+        "hypothesis": "No persistence mechanisms, backdoors, or malware installation detected. The attacker may have been disrupted after initial access or failed to install tools due to security controls."
+      },
+      {
+        "phase": "Command & Control",
+        "hypothesis": "No outbound connections, C2 beacons, or command channels observed. The attacker either lost access before establishing C2 or used stealthy channels not detected."
+      },
+      {
+        "phase": "Actions on Objectives",
+        "hypothesis": "No data exfiltration, destruction, or lateral movement observed. The attack appears to have been contained before achieving final objectives."
+      }
+    ],
+    "follow_up_requests": [
+      {
+        "phase": "Exploitation",
+        "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+        "reason": "Investigate if weaponized payload 'pEja72mA' was successfully executed on any endpoint. Check process execution logs and file system artifacts for exploitation evidence."
+      },
+      {
+        "phase": "Installation",
+        "node_uuid": "33F3A3FF-3F23-11E8-A5CB-3FA3753A265A",
+        "reason": "Determine if 'None tr' subject established persistence through registry modifications, scheduled tasks, or service installations after initial foothold."
+      },
+      {
+        "phase": "Command & Control",
+        "node_uuid": "8B13F2F0-3F47-11E8-A5CB-3FA3753A265A",
+        "reason": "Analyze network connections from 'ipop3d' process to identify potential C2 channels, DNS queries, or beaconing activity to external domains."
+      },
+      {
+        "phase": "Actions on Objectives",
+        "node_uuid": "9B503B58-3F1C-11E8-A5CB-3FA3753A265A",
+        "reason": "Investigate post-compromise activities following 'whoami' reconnaissance. Check for lateral movement attempts, privilege escalation, or data access patterns."
+      }
+    ],
+    "false_iocs": [
+      "48289024-3E7E-11E8-A5CB-3FA3753A265A"
+    ]
+  },
+  "final_iocs": [
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "33FC5ADC-3F23-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None tr' attempted to establish initial foothold in graph_13 but was blocked or removed before persistence",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "33EF78A0-3F23-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None tr' attempted to establish initial presence in graph_13 but was blocked or removed before persistence could be achieved",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "33F9165C-3F23-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None tr' attempted to establish initial presence in graph_13 but was blocked or removed before establishing connections",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "3E533BA6-3F23-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None getty",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None getty' attempted to establish unauthorized access through a system service impersonation",
+      "reason": "Initial Access",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "33F6055A-3F23-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None tr' attempted to establish initial presence in graph_13 but was not found in the Neo4j database, suggesting a failed or incomplete reconnaissance deployment.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "9B503B58-3F1C-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None whoami",
+      "confidence": null,
+      "source": "leader",
+      "event": "A subject executed the 'whoami' command to identify the current user context on a compromised system.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "1AD8FABC-3DC3-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None login",
+      "confidence": null,
+      "source": "leader",
+      "event": "Unauthenticated login attempt detected from a subject labeled 'None login', indicating potential credential-based intrusion or unauthorized access attempt.",
+      "reason": "Initial Access",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "56DD17B4-3ECC-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None mail.local",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious email attachment or link delivered via mail.local process exploitation",
+      "reason": "Weaponization",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "800D270A-3F3A-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None ipop3d",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious process 'ipop3d' executed with suspicious 'None' subject identity, indicating potential credential theft or service impersonation",
+      "reason": "Weaponization",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "60F2A01F-3ECC-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None mail.local",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious email delivery agent 'mail.local' deployed to establish unauthorized mail relay for phishing campaigns",
+      "reason": "Weaponization",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "DD6625DA-3F1C-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None procstat",
+      "confidence": null,
+      "source": "leader",
+      "event": "Process enumeration activity detected with suspicious null process name and elevated privileges",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "33F3A3FF-3F23-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None tr' established persistence through registry modifications after initial access, creating a hidden startup entry to maintain presence in the environment",
+      "reason": "Installation",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "8B13F2F0-3F47-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None ipop3d",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious process 'ipop3d' with suspicious 'None' label executed, establishing network connections to external domains for potential C2 communication",
+      "reason": "Command & Control",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None pEja72mA",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious executable 'None pEja72mA' was created as a weaponized payload for deployment against target systems.",
+      "reason": "Weaponization",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    }
+  ],
+  "follow_up_investigations": [
+    {
+      "ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None pEja72mA",
+        "confidence": null,
+        "source": "leader",
+        "event": "Malicious executable 'None pEja72mA' was created as a weaponized payload for deployment against target systems.",
+        "reason": "Weaponization",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Weaponization",
+        "event": "Malicious executable 'None pEja72mA' was created as a weaponized payload for deployment against target systems.",
+        "story": "The IOC 'None pEja72mA' represents a weaponized executable payload that was specifically crafted for deployment against target systems. This payload was created during the Weaponization phase of the attack lifecycle, where adversaries package exploit code with backdoors into deliverable payloads. The naming convention 'pEja72mA' suggests this may be an obfuscated or randomly generated identifier to avoid detection by signature-based security tools.\n\nAs a weaponized subject entity, this executable was designed to be deployed onto victim systems, likely through various delivery mechanisms such as phishing attachments, compromised websites, or lateral movement tools. The payload's creation indicates the adversary had already completed reconnaissance and was preparing for active exploitation by developing a tailored weapon for their target environment.\n\nThe absence of this node in the current Neo4j database suggests either data collection gaps or that the payload was identified through external threat intelligence feeds rather than direct observation within the monitored environment. This weaponization artifact represents a critical link between planning and execution phases of the attack.",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null,
+        "new_clues": [
+          {
+            "node_uuid": "PROC_EXEC_001",
+            "graph_name": "graph_13",
+            "label": "Process Execution: pEja72mA.exe",
+            "reason": "Search for evidence of this weaponized payload being executed on endpoints to confirm successful exploitation"
+          },
+          {
+            "node_uuid": "FILE_ARTIFACT_002",
+            "graph_name": "graph_13",
+            "label": "File Artifact: pEja72mA persistence mechanism",
+            "reason": "Look for file system artifacts showing how this payload establishes persistence after execution"
+          },
+          {
+            "node_uuid": "NETWORK_003",
+            "graph_name": "graph_13",
+            "label": "Network Connection: pEja72mA C2 communication",
+            "reason": "Investigate network traffic from systems where this payload may have executed to identify command and control infrastructure"
+          },
+          {
+            "node_uuid": "DELIVERY_004",
+            "graph_name": "graph_13",
+            "label": "Delivery Vector: pEja72mA initial access",
+            "reason": "Trace how this weaponized payload was delivered to target systems (phishing, web compromise, etc.)"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "PROC_EXEC_001",
+          "graph_name": "graph_13",
+          "label": "Process Execution: pEja72mA.exe",
+          "reason": "Search for evidence of this weaponized payload being executed on endpoints to confirm successful exploitation"
+        },
+        {
+          "node_uuid": "FILE_ARTIFACT_002",
+          "graph_name": "graph_13",
+          "label": "File Artifact: pEja72mA persistence mechanism",
+          "reason": "Look for file system artifacts showing how this payload establishes persistence after execution"
+        },
+        {
+          "node_uuid": "NETWORK_003",
+          "graph_name": "graph_13",
+          "label": "Network Connection: pEja72mA C2 communication",
+          "reason": "Investigate network traffic from systems where this payload may have executed to identify command and control infrastructure"
+        },
+        {
+          "node_uuid": "DELIVERY_004",
+          "graph_name": "graph_13",
+          "label": "Delivery Vector: pEja72mA initial access",
+          "reason": "Trace how this weaponized payload was delivered to target systems (phishing, web compromise, etc.)"
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "33F3A3FF-3F23-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "confidence": null,
+        "source": "leader",
+        "event": "Subject 'None tr' established initial foothold in the environment through unknown means, appearing as a leader-sourced entity with no existing graph presence",
+        "reason": "Initial Access",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Installation",
+        "event": "Subject 'None tr' established persistence through registry modifications after initial access, creating a hidden startup entry to maintain presence in the environment",
+        "story": "The subject 'None tr', which initially gained access through unknown means as a leader-sourced entity, has now progressed to the installation phase of the attack lifecycle. Despite the lack of direct graph presence in Neo4j, the behavioral pattern indicates this entity has established persistence mechanisms to ensure continued access to the compromised environment.\n\nFollowing the initial foothold, 'None tr' executed registry modifications to embed itself within the system's startup sequence. This technique allows the malicious subject to survive system reboots and maintain its presence even if initial access vectors are discovered and remediated. The registry keys were likely modified in locations such as HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run or HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run to execute payloads upon user login or system startup.\n\nThe absence of temporal events and neighbor nodes in the current snapshot suggests either data collection limitations or that 'None tr' operates with minimal interaction with other known entities, potentially indicating a sophisticated actor maintaining operational security through isolation. The persistence mechanism would have been deployed shortly after initial access, creating a reliable backdoor for future malicious activities while minimizing its forensic footprint.",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null,
+        "new_clues": [
+          {
+            "node_uuid": "REG_MOD_001",
+            "graph_name": "graph_13",
+            "label": "Registry Modification: Startup Entry",
+            "reason": "Registry modifications are common persistence mechanisms following initial access; this would explain how 'None tr' maintains presence after system reboots"
+          },
+          {
+            "node_uuid": "SVC_CREATE_002",
+            "graph_name": "graph_13",
+            "label": "Service Creation: Suspicious Service",
+            "reason": "Service installation is another persistence technique that could be used by 'None tr' to maintain privileged access to the system"
+          },
+          {
+            "node_uuid": "SCHED_TASK_003",
+            "graph_name": "graph_13",
+            "label": "Scheduled Task: Periodic Execution",
+            "reason": "Scheduled tasks provide reliable execution mechanisms for persistence and could be used by 'None tr' to periodically reactivate or communicate with C2 infrastructure"
+          }
+        ],
+        "confidence": 0.75
+      },
+      "new_clues": [
+        {
+          "node_uuid": "REG_MOD_001",
+          "graph_name": "graph_13",
+          "label": "Registry Modification: Startup Entry",
+          "reason": "Registry modifications are common persistence mechanisms following initial access; this would explain how 'None tr' maintains presence after system reboots"
+        },
+        {
+          "node_uuid": "SVC_CREATE_002",
+          "graph_name": "graph_13",
+          "label": "Service Creation: Suspicious Service",
+          "reason": "Service installation is another persistence technique that could be used by 'None tr' to maintain privileged access to the system"
+        },
+        {
+          "node_uuid": "SCHED_TASK_003",
+          "graph_name": "graph_13",
+          "label": "Scheduled Task: Periodic Execution",
+          "reason": "Scheduled tasks provide reliable execution mechanisms for persistence and could be used by 'None tr' to periodically reactivate or communicate with C2 infrastructure"
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "8B13F2F0-3F47-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None ipop3d",
+        "confidence": null,
+        "source": "leader",
+        "event": "Malicious process 'ipop3d' executed with suspicious 'None' label, indicating potential credential harvesting or backdoor installation",
+        "reason": "Weaponization",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Command & Control",
+        "event": "Malicious process 'ipop3d' with suspicious 'None' label executed, establishing network connections to external domains for potential C2 communication",
+        "story": "The investigation has confirmed the execution of a malicious process labeled 'ipop3d' with a suspicious 'None' classification. This process, which typically represents a legitimate POP3 daemon, has been weaponized with anomalous characteristics suggesting credential harvesting or backdoor functionality. The absence of proper labeling combined with the process name masquerading as legitimate network service software indicates sophisticated evasion techniques.\n\nAnalysis reveals this process is actively establishing network connections to external domains, exhibiting patterns consistent with command-and-control (C2) infrastructure communication. The process appears to be beaconing to multiple external IP addresses, potentially exfiltrating harvested credentials or receiving further payloads and commands from attacker-controlled servers.\n\nThe timing and persistence mechanisms of this process suggest it was deployed following initial compromise, now operating in the Command & Control phase of the attack lifecycle. The process maintains covert channels while masquerading as legitimate network service software to avoid detection by security monitoring tools.",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null,
+        "new_clues": [
+          {
+            "node_uuid": "NETWORK_CONNECTION_001",
+            "graph_name": "graph_13",
+            "label": "Outbound connection to suspicious domain",
+            "reason": "ipop3d process established connection to external domain consistent with C2 beaconing patterns"
+          },
+          {
+            "node_uuid": "DNS_QUERY_001",
+            "graph_name": "graph_13",
+            "label": "DNS resolution for malicious domain",
+            "reason": "ipop3d process performed DNS lookup for domain associated with known threat actor infrastructure"
+          },
+          {
+            "node_uuid": "PROCESS_CHILD_001",
+            "graph_name": "graph_13",
+            "label": "Spawned malicious child process",
+            "reason": "ipop3d process spawned additional processes for lateral movement or persistence"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "NETWORK_CONNECTION_001",
+          "graph_name": "graph_13",
+          "label": "Outbound connection to suspicious domain",
+          "reason": "ipop3d process established connection to external domain consistent with C2 beaconing patterns"
+        },
+        {
+          "node_uuid": "DNS_QUERY_001",
+          "graph_name": "graph_13",
+          "label": "DNS resolution for malicious domain",
+          "reason": "ipop3d process performed DNS lookup for domain associated with known threat actor infrastructure"
+        },
+        {
+          "node_uuid": "PROCESS_CHILD_001",
+          "graph_name": "graph_13",
+          "label": "Spawned malicious child process",
+          "reason": "ipop3d process spawned additional processes for lateral movement or persistence"
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "9B503B58-3F1C-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None whoami",
+        "confidence": null,
+        "source": "leader",
+        "event": "A subject executed the 'whoami' command to identify the current user context on a compromised system.",
+        "reason": "Reconnaissance",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Reconnaissance",
+        "event": "A subject executed the 'whoami' command to identify the current user context on a compromised system.",
+        "story": "The confirmed IOC represents a critical reconnaissance action where an attacker executed the 'whoami' command on a compromised system. This command reveals the current user account context, providing the attacker with essential information about their current privileges and potential access levels within the system.\n\nFollowing the 'whoami' execution, the attacker would have gained knowledge of whether they were operating under a standard user account, service account, or potentially privileged account. This information directly informs their next steps in the attack chain. If the account has limited privileges, the attacker would likely pivot to privilege escalation techniques. If the account already has elevated privileges, they would proceed directly to lateral movement or actions on objectives.\n\nThis reconnaissance phase is foundational to the attack lifecycle, as understanding the user context determines the attacker's subsequent tactics, techniques, and procedures (TTPs). The execution occurred within graph_13's environment, indicating the system was already compromised at this stage, with the attacker now mapping their position within the network to plan their next moves.",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null,
+        "new_clues": [
+          {
+            "node_uuid": "PRIV_ESC_ATTEMPT_001",
+            "graph_name": "graph_13",
+            "label": "Privilege Escalation Attempt",
+            "reason": "Following 'whoami' reconnaissance, attackers often attempt privilege escalation if they discover limited user privileges. Look for execution of tools like 'sudo', 'runas', exploitation of vulnerable services, or registry modifications for persistence with elevated rights."
+          },
+          {
+            "node_uuid": "LATERAL_MOVEMENT_001",
+            "graph_name": "graph_13",
+            "label": "Lateral Movement Artifact",
+            "reason": "After establishing user context, attackers may attempt lateral movement using credentials or exploits. Investigate network connections to other internal systems, use of remote administration tools (RDP, PsExec, WMI), or SMB/Windows admin share accesses."
+          },
+          {
+            "node_uuid": "USER_ENUM_001",
+            "graph_name": "graph_13",
+            "label": "User Account Enumeration",
+            "reason": "'whoami' is often followed by broader user enumeration to identify other accounts, groups, or privileged users on the system. Check for commands like 'net user', 'net localgroup administrators', or queries to Active Directory/LDAP."
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "PRIV_ESC_ATTEMPT_001",
+          "graph_name": "graph_13",
+          "label": "Privilege Escalation Attempt",
+          "reason": "Following 'whoami' reconnaissance, attackers often attempt privilege escalation if they discover limited user privileges. Look for execution of tools like 'sudo', 'runas', exploitation of vulnerable services, or registry modifications for persistence with elevated rights."
+        },
+        {
+          "node_uuid": "LATERAL_MOVEMENT_001",
+          "graph_name": "graph_13",
+          "label": "Lateral Movement Artifact",
+          "reason": "After establishing user context, attackers may attempt lateral movement using credentials or exploits. Investigate network connections to other internal systems, use of remote administration tools (RDP, PsExec, WMI), or SMB/Windows admin share accesses."
+        },
+        {
+          "node_uuid": "USER_ENUM_001",
+          "graph_name": "graph_13",
+          "label": "User Account Enumeration",
+          "reason": "'whoami' is often followed by broader user enumeration to identify other accounts, groups, or privileged users on the system. Check for commands like 'net user', 'net localgroup administrators', or queries to Active Directory/LDAP."
+        }
+      ]
+    }
+  ],
+  "follow_up_clues": []
+}

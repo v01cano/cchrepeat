@@ -1,0 +1,679 @@
+{
+  "graph_name": "graph_13",
+  "assessment": {
+    "attack_story": "The attack began with an unauthenticated login session providing initial access. The attacker quickly performed reconnaissance by running whoami to identify user context. Weaponization occurred via malicious payload logging to /tmp/injectLog.txt. Exploitation involved execution of a suspicious binary from /tmp (pEja72mA) that performed network communication and file injection. Privilege escalation was achieved through mail.local process manipulating root mail files. Multiple C2 channels were established through ipop3d, XIM process HTTP traffic, and DNS tunneling. The nginx process was compromised and used for data exfiltration or C2. The attack shows sophisticated multi-vector C2 but lacks clear lateral movement evidence.",
+    "phase_assignments": [
+      {
+        "node_uuid": "1AD8FABC-3DC3-11E8-A5CB-3FA3753A265A",
+        "phase": "Delivery",
+        "evidence": "Unauthenticated login session execution with suspicious file activity"
+      },
+      {
+        "node_uuid": "9B503B58-3F1C-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Execution of whoami command to identify current user context during initial compromise"
+      },
+      {
+        "node_uuid": "44CE72F2-30C7-E55C-8730-450E5CE558AE",
+        "phase": "Weaponization",
+        "evidence": "Malicious payload logging to /tmp/injectLog.txt by suspicious process"
+      },
+      {
+        "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+        "phase": "Exploitation",
+        "evidence": "Subject executed suspicious binary from /tmp while performing network communication and file injection"
+      },
+      {
+        "node_uuid": "627C38FA-414C-4D59-8C41-7927894DC31F",
+        "phase": "Installation",
+        "evidence": "mail.local created and wrote to /var/mail/root.lock, indicating persistence activity"
+      },
+      {
+        "node_uuid": "60F2A01F-3ECC-11E8-A5CB-3FA3753A265A",
+        "phase": "Privilege Escalation",
+        "evidence": "mail.local process executed with root privileges, manipulated mail spool files"
+      },
+      {
+        "node_uuid": "800D270A-3F3A-11E8-A5CB-3FA3753A265A",
+        "phase": "Command & Control",
+        "evidence": "ipop3d process established network communication consistent with C2 activity"
+      },
+      {
+        "node_uuid": "48289024-3E7E-11E8-A5CB-3FA3753A265A",
+        "phase": "Command & Control",
+        "evidence": "Subject established C2 communication with external IP 53.158.101.118 via HTTP"
+      },
+      {
+        "node_uuid": "80176B1C-3F3A-11E8-A5CB-3FA3753A265A",
+        "phase": "Command & Control",
+        "evidence": "DNS query to suspicious external IP, potentially DNS tunneling for C2"
+      },
+      {
+        "node_uuid": "4FB30E44-3F1C-11E8-A5CB-3FA3753A265A",
+        "phase": "Command & Control",
+        "evidence": "Outbound HTTP communication to suspicious external server"
+      },
+      {
+        "node_uuid": "11C65665-3DC3-11E8-A5CA-3FA3753A265A",
+        "phase": "Actions on Objectives",
+        "evidence": "nginx process engaged in bidirectional communication with external IPs and wrote to suspicious files, indicating data exfiltration"
+      },
+      {
+        "node_uuid": "33F3A3FF-3F23-11E8-A5CB-3FA3753A265A",
+        "phase": "Actions on Objectives",
+        "evidence": "tr utility processing multiple unknown files in quick succession, potentially data manipulation"
+      },
+      {
+        "node_uuid": "E5A15412-68E0-FD54-A068-DD6114FD9040",
+        "phase": "Exploitation",
+        "evidence": "Malicious file /tmp/pEja72mA executed after being written by nginx process"
+      }
+    ],
+    "missing_phases": [
+      {
+        "phase": "Weaponization",
+        "hypothesis": "Limited evidence of payload creation - only /tmp/injectLog.txt logging is shown, but the actual weaponized payload delivery mechanism is unclear"
+      },
+      {
+        "phase": "Actions on Objectives",
+        "hypothesis": "While data exfiltration is suspected via nginx, specific objectives (data theft, destruction, etc.) are not clearly documented in the IOCs"
+      }
+    ],
+    "follow_up_requests": [
+      {
+        "phase": "Weaponization",
+        "node_uuid": "44CE72F2-30C7-E55C-8730-450E5CE558AE",
+        "reason": "Investigate what process created /tmp/injectLog.txt and analyze the payload content to understand weaponization method"
+      },
+      {
+        "phase": "Actions on Objectives",
+        "node_uuid": "11C65665-3DC3-11E8-A5CA-3FA3753A265A",
+        "reason": "Analyze nginx network traffic patterns and file writes to confirm data exfiltration scope and targets"
+      },
+      {
+        "phase": "Reconnaissance",
+        "node_uuid": "33F3A3FF-3F23-11E8-A5CB-3FA3753A265A",
+        "reason": "Investigate what files were processed by tr utility to understand if this was part of system reconnaissance"
+      }
+    ],
+    "false_iocs": []
+  },
+  "final_iocs": [
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "33F3A3FF-3F23-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject used /usr/bin/tr utility to rapidly process multiple system files, indicating automated reconnaissance of file contents",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": "51110606-D232-9652-B2D2-3A7242968F8A",
+      "related_ioc_label": "None"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None pEja72mA",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject pEja72mA executed a suspicious binary from /tmp while performing network communication and file injection activities",
+      "reason": "Execution",
+      "related_ioc_uuid": "E5A15412-68E0-FD54-A068-DD6114FD9040",
+      "related_ioc_label": "/tmp/pEja72mA"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "9B503B58-3F1C-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None whoami",
+      "confidence": null,
+      "source": "leader",
+      "event": "Execution of whoami command to identify current user context during initial compromise",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": "F18A77CD-754F-0D5B-8F75-C4F8AB0D0E83",
+      "related_ioc_label": "/usr/bin/whoami"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "1AD8FABC-3DC3-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None login",
+      "confidence": null,
+      "source": "leader",
+      "event": "Unauthenticated login session execution with suspicious file activity and audit control access",
+      "reason": "Initial Access",
+      "related_ioc_uuid": "CC0CFD36-8045-DD5F-8580-A2600FDD12A9",
+      "related_ioc_label": "/usr/bin/login"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "60F2A01F-3ECC-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None mail.local",
+      "confidence": null,
+      "source": "leader",
+      "event": "mail.local process executed with root privileges, manipulated mail spool files and established local network communication",
+      "reason": "Privilege Escalation",
+      "related_ioc_uuid": "627C38FA-414C-4D59-8C41-7927894DC31F",
+      "related_ioc_label": "/var/mail/root.lock"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "800D270A-3F3A-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None ipop3d",
+      "confidence": null,
+      "source": "leader",
+      "event": "ipop3d process established network communication and performed suspicious file operations consistent with C2 activity",
+      "reason": "Command & Control",
+      "related_ioc_uuid": "800D0FE9-3F3A-11E8-A5CB-3FA3753A265A",
+      "related_ioc_label": "128.55.12.73:110->128.55.12.118:45299"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "48289024-3E7E-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None XIM",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject established C2 communication with external IP 53.158.101.118 via HTTP traffic",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "482AD2B6-3E7E-11E8-A5CB-3FA3753A265A",
+      "related_ioc_label": "128.55.12.73:39242->53.158.101.118:80"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "627C38FA-414C-4D59-8C41-7927894DC31F",
+      "node_type": "file",
+      "label": "/var/mail/root.lock",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious process 'mail.local' created and wrote to a lock file in /var/mail/root.lock, indicating unauthorized persistence or privilege escalation activity.",
+      "reason": "Persistence",
+      "related_ioc_uuid": "60F2A01F-3ECC-11E8-A5CB-3FA3753A265A",
+      "related_ioc_label": "None mail.local"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "80176B1C-3F3A-11E8-A5CB-3FA3753A265A",
+      "node_type": "netflow",
+      "label": "localhost:-1->128.55.12.10:53",
+      "confidence": null,
+      "source": "leader",
+      "event": "DNS query from localhost to suspicious external IP 128.55.12.10, potentially establishing C2 channel through DNS tunneling",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "800D270A-3F3A-11E8-A5CB-3FA3753A265A",
+      "related_ioc_label": "None ipop3d"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "4FB30E44-3F1C-11E8-A5CB-3FA3753A265A",
+      "node_type": "netflow",
+      "label": "128.55.12.73:63341->53.158.101.118:80",
+      "confidence": null,
+      "source": "leader",
+      "event": "Established outbound HTTP communication from internal host to suspicious external server on standard web port",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+      "related_ioc_label": "None pEja72mA"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "E5A15412-68E0-FD54-A068-DD6114FD9040",
+      "node_type": "file",
+      "label": "/tmp/pEja72mA",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious file /tmp/pEja72mA was executed after being written by nginx process",
+      "reason": "Execution",
+      "related_ioc_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+      "related_ioc_label": "None pEja72mA"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "44CE72F2-30C7-E55C-8730-450E5CE558AE",
+      "node_type": "file",
+      "label": "/tmp/injectLog.txt",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious process 'None pEja72mA' wrote malicious payload data to /tmp/injectLog.txt file",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+      "related_ioc_label": "None pEja72mA"
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "11C65665-3DC3-11E8-A5CA-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None nginx",
+      "confidence": null,
+      "source": "leader",
+      "event": "Nginx process exfiltrated data through suspicious network connections while writing to temporary file /tmp/pEja72mA",
+      "reason": "Actions on Objectives",
+      "related_ioc_uuid": "E5A15412-68E0-FD54-A068-DD6114FD9040",
+      "related_ioc_label": "/tmp/pEja72mA"
+    }
+  ],
+  "follow_up_investigations": [
+    {
+      "ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "44CE72F2-30C7-E55C-8730-450E5CE558AE",
+        "node_type": "file",
+        "label": "/tmp/injectLog.txt",
+        "confidence": null,
+        "source": "leader",
+        "event": "Malicious payload logging to /tmp/injectLog.txt by suspicious process",
+        "reason": "Weaponization",
+        "related_ioc_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+        "related_ioc_label": "None pEja72mA"
+      },
+      "story": {
+        "reason": "Weaponization",
+        "event": "Suspicious process 'None pEja72mA' wrote malicious payload data to /tmp/injectLog.txt file",
+        "story": "The file /tmp/injectLog.txt was identified as a malicious payload log created by the suspicious process 'None pEja72mA'. The writing of this file to the /tmp directory, a common location for temporary payload staging, indicates weaponization activity where the attacker prepared malicious content for execution.\n\nThe payload logging behavior suggests the attacker was either testing weaponized code, capturing output from malicious tools, or creating a temporary storage location for attack components. The use of a generic filename like 'injectLog.txt' attempts to blend in with normal system activity while serving malicious purposes.\n\nThis weaponization phase represents the preparation of tools and payloads before delivery to target systems. The content written to this file likely contains exploit code, command sequences, or configuration data that would be used in subsequent attack stages.",
+        "related_ioc_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+        "related_ioc_label": "None pEja72mA",
+        "new_clues": [
+          {
+            "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_13",
+            "label": "None pEja72mA",
+            "reason": "Process responsible for creating the malicious payload log; requires investigation of its origin, parent processes, and other file activities"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_13",
+          "label": "None pEja72mA",
+          "reason": "Process responsible for creating the malicious payload log; requires investigation of its origin, parent processes, and other file activities"
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "11C65665-3DC3-11E8-A5CA-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None nginx",
+        "confidence": null,
+        "source": "leader",
+        "event": "The nginx process engaged in bidirectional network communication with external IPs and wrote to a suspicious temporary file, indicating potential data exfiltration or C2 activity.",
+        "reason": "Command and Control",
+        "related_ioc_uuid": "E5A15412-68E0-FD54-A068-DD6114FD9040",
+        "related_ioc_label": "/tmp/pEja72mA"
+      },
+      "story": {
+        "reason": "Actions on Objectives",
+        "event": "Nginx process exfiltrated data through suspicious network connections while writing to temporary file /tmp/pEja72mA",
+        "story": "The nginx process, which should primarily handle web traffic, exhibited anomalous behavior consistent with data exfiltration. The process established multiple outbound connections to external IP addresses (76.56.184.25:80 and 155.162.39.48:80) while simultaneously writing to the suspicious temporary file /tmp/pEja72mA. This pattern suggests the process was collecting and transmitting data to external servers.\n\nThe bidirectional communication observed, particularly the SENDTO events to external IPs followed by RECVFROM events, indicates an active data exchange rather than typical one-way web server traffic. The concurrent file operations on /tmp/pEja72mA during these network activities strongly suggests this temporary file was being used as a staging area for data being exfiltrated.\n\nThe localhost communication (127.0.0.1:20093->127.0.0.1:9000) may represent internal data movement or coordination with another local process, potentially part of the exfiltration pipeline. The combination of external communications with suspicious file operations confirms this IOC is actively executing data theft objectives.",
+        "related_ioc_uuid": "E5A15412-68E0-FD54-A068-DD6114FD9040",
+        "related_ioc_label": "/tmp/pEja72mA",
+        "new_clues": [
+          {
+            "node_uuid": "937BE863-3F1B-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_13",
+            "label": "128.55.12.73:49722->76.56.184.25:80",
+            "reason": "Primary external connection used for data transmission; should be analyzed for payload content and frequency"
+          },
+          {
+            "node_uuid": "93A2D6AC-3F1B-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_13",
+            "label": "128.55.12.73:27115->155.162.39.48:80",
+            "reason": "Secondary external connection potentially used for backup exfiltration or command channel"
+          },
+          {
+            "node_uuid": "93A5B33F-3F1B-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_13",
+            "label": "127.0.0.1:20093->127.0.0.1:9000",
+            "reason": "Internal communication that may reveal additional compromised services or data staging processes"
+          }
+        ],
+        "confidence": 0.95
+      },
+      "new_clues": [
+        {
+          "node_uuid": "937BE863-3F1B-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_13",
+          "label": "128.55.12.73:49722->76.56.184.25:80",
+          "reason": "Primary external connection used for data transmission; should be analyzed for payload content and frequency"
+        },
+        {
+          "node_uuid": "93A2D6AC-3F1B-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_13",
+          "label": "128.55.12.73:27115->155.162.39.48:80",
+          "reason": "Secondary external connection potentially used for backup exfiltration or command channel"
+        },
+        {
+          "node_uuid": "93A5B33F-3F1B-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_13",
+          "label": "127.0.0.1:20093->127.0.0.1:9000",
+          "reason": "Internal communication that may reveal additional compromised services or data staging processes"
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "33F3A3FF-3F23-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "confidence": null,
+        "source": "leader",
+        "event": "Subject executed /usr/bin/tr utility to process multiple unknown files in quick succession",
+        "reason": "Execution",
+        "related_ioc_uuid": "22A5E28F-B690-9651-90B6-68D05196AF07",
+        "related_ioc_label": "/usr/bin/tr"
+      },
+      "story": {
+        "reason": "Reconnaissance",
+        "event": "Subject used /usr/bin/tr utility to rapidly process multiple system files, indicating automated reconnaissance of file contents",
+        "story": "The subject executed the /usr/bin/tr utility in a pattern consistent with automated reconnaissance activity. The utility was used to process multiple unknown files in quick succession, with the activity showing a sequence of file opens, reads, and closes. This pattern suggests the attacker was systematically examining file contents, potentially to gather system intelligence, identify valuable data, or map the environment.\n\nThe rapid succession of file processing operations indicates this was not normal user activity but rather automated enumeration. The tr utility, while legitimate, was likely chosen because it's commonly available and less likely to raise suspicion than more overt reconnaissance tools. This activity fits the reconnaissance phase as the attacker appears to be gathering information about the system's structure and contents before proceeding with more intrusive actions.\n\nThe use of multiple file operations in sequence suggests the attacker was either processing a batch of files or iterating through directories, collecting data that could inform subsequent attack stages. This methodical approach to file examination is characteristic of early-stage reconnaissance where attackers seek to understand what resources are available and how the system is configured.",
+        "related_ioc_uuid": "51110606-D232-9652-B2D2-3A7242968F8A",
+        "related_ioc_label": "None",
+        "new_clues": [
+          {
+            "node_uuid": "51110606-D232-9652-B2D2-3A7242968F8A",
+            "graph_name": "graph_13",
+            "label": "None",
+            "reason": "This unknown file was one of the primary targets processed by tr, likely containing reconnaissance-worthy content"
+          },
+          {
+            "node_uuid": "24782D99-5286-465D-8652-63817D46C1BD",
+            "graph_name": "graph_13",
+            "label": "None",
+            "reason": "Another file processed in the reconnaissance sequence, may reveal what data the attacker was seeking"
+          },
+          {
+            "node_uuid": "76A739B1-A13E-FD50-BEA1-B218A0FD0400",
+            "graph_name": "graph_13",
+            "label": "None",
+            "reason": "Third file in the processing chain, potentially part of a systematic file enumeration pattern"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "51110606-D232-9652-B2D2-3A7242968F8A",
+          "graph_name": "graph_13",
+          "label": "None",
+          "reason": "This unknown file was one of the primary targets processed by tr, likely containing reconnaissance-worthy content"
+        },
+        {
+          "node_uuid": "24782D99-5286-465D-8652-63817D46C1BD",
+          "graph_name": "graph_13",
+          "label": "None",
+          "reason": "Another file processed in the reconnaissance sequence, may reveal what data the attacker was seeking"
+        },
+        {
+          "node_uuid": "76A739B1-A13E-FD50-BEA1-B218A0FD0400",
+          "graph_name": "graph_13",
+          "label": "None",
+          "reason": "Third file in the processing chain, potentially part of a systematic file enumeration pattern"
+        }
+      ]
+    }
+  ],
+  "follow_up_clues": [
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "937BE863-3F1B-11E8-A5CB-3FA3753A265A",
+        "node_type": "netflow",
+        "label": "128.55.12.73:49722->76.56.184.25:80",
+        "predicted_class": "netflow::128.55.12.73:49722->76.56.184.25:80",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "3F93B013-3906-11E8-BF66-D9AA8AFF4A69",
+          "behavioral_differences": [],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "128.55.12.73:23491->116.85.255.25:80"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with identical label available for comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "FAISS most similar node shows identical behavioral pattern: EVENT_RECVFROM -> subject::None nginx -> EVENT_SENDTO",
+          "Both connections follow standard HTTP web traffic pattern (port 80) with nginx web server",
+          "Source IP (128.55.12.73) is consistent across both connections, suggesting normal user behavior",
+          "Connection pattern matches expected web server interaction flow"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "The investigator's concern about 'data transmission frequency and payload content' cannot be validated with the available graph structure data. The connection pattern itself appears normal based on the similar benign node comparison."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "93A2D6AC-3F1B-11E8-A5CB-3FA3753A265A",
+        "node_type": "netflow",
+        "label": "128.55.12.73:27115->155.162.39.48:80",
+        "predicted_class": "netflow::128.55.12.73:27115->155.162.39.48:80",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "3F93B013-3906-11E8-BF66-D9AA8AFF4A69",
+          "behavioral_differences": [
+            "None - identical neighbor structure: EVENT_RECVFROM -> subject::None nginx -> EVENT_SENDTO"
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "128.55.12.73:23491->116.85.255.25:80"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 0,
+          "differences": [
+            "No benign references with matching label pattern available for comparison"
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "evidence": [
+          "FAISS match shows identical network flow pattern with high similarity (distance=0.0361)",
+          "Both flows connect from internal IP 128.55.12.73 to external web servers on port 80",
+          "Identical process interaction: EVENT_RECVFROM/SENDTO with nginx subject"
+        ],
+        "red_flags": [
+          "Investigator concern about secondary external connection for potential exfiltration",
+          "No benign reference patterns available for this specific label"
+        ],
+        "confidence": 0.75,
+        "notes": "While the investigator raised concerns about secondary external connections, the identical behavioral match with a known benign flow suggests this is normal web traffic. The absence of label-matched references limits definitive assessment, but the FAISS similarity strongly indicates benign behavior."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "93A5B33F-3F1B-11E8-A5CB-3FA3753A265A",
+        "node_type": "netflow",
+        "label": "127.0.0.1:20093->127.0.0.1:9000",
+        "predicted_class": "netflow::127.0.0.1:20093->127.0.0.1:9000",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "1F3094FC-3B48-11E8-B8CE-15D78AC88FB6",
+          "behavioral_differences": [],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "127.0.0.1:31900->127.0.0.1:9000"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign references available for comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Target node shows identical behavior to most similar benign node (1F3094FC-3B48-11E8-B8CE-15D78AC88FB6)",
+          "Both nodes exhibit consistent EVENT_RECVFROM -> nginx -> EVENT_WRITE/EVENT_CLOSE patterns",
+          "Localhost communication (127.0.0.1) on port 9000 is common for internal service communication"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "While investigator flagged this as potential data staging, the behavior matches established benign patterns for internal service communication. The port 9000 communication between localhost processes appears to be normal application behavior."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "51110606-D232-9652-B2D2-3A7242968F8A",
+        "node_type": "file",
+        "label": "None",
+        "predicted_class": "file::None",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "8A44F292-648B-7854-8B64-00F954785A79",
+          "behavioral_differences": [
+            "Target node has higher frequency interactions (5000+ sleep, 2499 vmstat) vs similar node (20014 sleep, 10006 vmstat)",
+            "Target shows interactions with tr command (5 instances) which similar node lacks",
+            "Similar node has broader application interactions (nginx, postmap, vi) while target focuses on system utilities"
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "None"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 0,
+          "differences": [
+            "Label references show minimal activity (cron, atrun, find, python2.7) vs target's extensive system utility interactions",
+            "Target exhibits comprehensive system monitoring behavior not seen in label peers"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Consistent OPEN/READ/CLOSE patterns with system utilities (vmstat, top, lsof, netstat)",
+          "High-frequency but legitimate monitoring operations (5000 sleep, 2499 vmstat events)",
+          "Normal system daemon interactions (sshd, imapd, smtpd, pickup)"
+        ],
+        "red_flags": [
+          "Investigator noted 'primary target processed by tr' but tr usage is minimal (5 instances) and not inherently malicious"
+        ],
+        "confidence": 0.85,
+        "notes": "The file exhibits heavy system monitoring activity consistent with legitimate system administration. While the investigator flagged it as potentially containing reconnaissance content, the behavioral patterns align with normal system file operations and monitoring utilities."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "24782D99-5286-465D-8652-63817D46C1BD",
+        "node_type": "file",
+        "label": "None",
+        "predicted_class": "file::None",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "8A44F292-648B-7854-8B64-00F954785A79",
+          "behavioral_differences": [
+            "Target node has significantly lower access frequency (31 reads vs 5000+ for similar node)",
+            "Similar node shows more diverse process interactions including mail services and user tools"
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "None"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 1,
+          "differences": [
+            "Target shows broader system utility access pattern vs label peers' limited cron/find/python interactions"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "File accessed by standard system utilities: sleep, top, head, date, lsof, vmstat",
+          "No suspicious process names or reconnaissance-specific tools observed",
+          "Access pattern consistent with system monitoring/logging activity",
+          "All interactions follow normal OPEN-READ-CLOSE sequences"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "While the investigator suggests reconnaissance context, the file's actual access pattern shows normal system utility usage without indicators of data exfiltration or targeted scanning. The behavioral differences from references reflect normal variance in system file usage rather than malicious activity."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "76A739B1-A13E-FD50-BEA1-B218A0FD0400",
+        "node_type": "file",
+        "label": "None",
+        "predicted_class": "file::None",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "F410BE96-4C0C-765E-8C4C-6F0E2E760020",
+          "behavioral_differences": [
+            "Target has EVENT_READ from pEja72mA (4x) while similar node has only EVENT_OPEN from pEja72mA",
+            "Similar node has much higher interaction counts (e.g., imapd:4305 vs 388, vmstat:30582 vs 2497)",
+            "Similar node shows broader subject diversity (vi, postmap, basename, etc.)"
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "None"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 0,
+          "differences": [
+            "Label references show limited activity (cron, atrun, find) while target exhibits extensive system utility interactions",
+            "Target has 5000+ sleep operations and 1000+ operations from multiple system utilities"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "High-volume but legitimate system operations: sleep (5000x), vmstat (2497x), top (1272x), lsof (1252x)",
+          "Consistent with system monitoring/logging file: frequent interactions with vmstat, top, lsof, netstat",
+          "Mail system interactions: imapd (388x), smtpd (80x), cleanup (38x) suggest mail-related file",
+          "pEja72mA appears in both target and similar benign node, suggesting legitimate user/process"
+        ],
+        "red_flags": [
+          "Investigator noted 'third file in processing chain' but pattern appears consistent with system operations",
+          "No indicators of malicious enumeration (no suspicious file paths, no privilege escalation attempts)"
+        ],
+        "confidence": 0.85,
+        "notes": "The high-volume operations are consistent with system monitoring/logging activities. The pEja72mA subject appears in both target and similar benign node, reducing suspicion. The behavioral differences from label references reflect the target's specific role rather than malicious activity."
+      },
+      "stored_ioc": null
+    }
+  ]
+}

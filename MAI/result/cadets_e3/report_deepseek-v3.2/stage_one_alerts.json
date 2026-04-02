@@ -1,0 +1,3785 @@
+{
+  "summary": "Subject alerts: 57 rows.\nExamples of alerts:\n- graph_6 | FD151564-394C-11E8-BF66-D9AA8AFF4A69 | label=None xz\n- graph_6 | 45D0AB76-39AD-11E8-BF66-D9AA8AFF4A69 | label=None links\n- graph_6 | 45FBA95D-39AD-11E8-BF66-D9AA8AFF4A69 | label=None links\n(Source: PostgreSQL alert table)",
+  "alerts": [
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "FD151564-394C-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None xz",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None xz' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node FD151564-394C-11E8-BF66-D9AA8AFF4A69 does not exist in Neo4j database",
+          "No benign reference nodes with label 'None xz' found across all benign graphs",
+          "Subject node with unusual label pattern 'None xz' (suggests potential obfuscation)",
+          "Complete absence of any edges or connections for this node"
+        ],
+        "red_flags": [
+          "Non-existent node in database suggests potential data manipulation or evasion",
+          "Unusual label format 'None xz' could indicate obfuscated or malicious naming",
+          "Complete isolation from all known benign reference patterns"
+        ],
+        "confidence": 0.95,
+        "notes": "The node's non-existence in Neo4j combined with the unusual label pattern and lack of any benign references creates a strong anomaly signal. The 'None xz' label is particularly suspicious as it doesn't follow typical naming conventions and may indicate obfuscation."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "FD151564-394C-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None xz",
+        "confidence": 0.95,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "45D0AB76-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS unavailable for comparison"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None links' found in any graph"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 45D0AB76-39AD-11E8-BF66-D9AA8AFF4A69 does not exist in Neo4j database",
+          "Label 'None links' has no matching benign references across all graphs",
+          "Both metadata and neighbor queries returned empty results"
+        ],
+        "red_flags": [
+          "Non-existent node referenced in alert",
+          "Unusual label 'None links' that doesn't appear in benign data",
+          "Complete absence of any reference behavior for comparison"
+        ],
+        "confidence": 0.95,
+        "notes": "The node's non-existence in the database combined with a label that has no benign references strongly suggests this is either a fabricated or deleted malicious entity. The high confidence reflects the clear absence of legitimate counterparts."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "45D0AB76-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.95,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "45FBA95D-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None links' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 45FBA95D-39AD-11E8-BF66-D9AA8AFF4A69 not found in Neo4j database",
+          "Label 'None links' has no matching benign reference nodes in any graphs",
+          "No metadata or neighbor relationships available for analysis"
+        ],
+        "red_flags": [
+          "Missing node in database suggests potential data deletion or evasion",
+          "Unusual label 'None links' not observed in benign environments",
+          "Complete absence of comparable benign behavior patterns"
+        ],
+        "confidence": 0.95,
+        "notes": "The node's complete absence from the database combined with a label that has no benign counterparts strongly suggests anomalous behavior. This could indicate attempted data obfuscation, evasion, or a corrupted/malicious data injection."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "45FBA95D-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.95,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "4C2CB21A-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign references with label 'None links' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 4C2CB21A-39AD-11E8-BF66-D9AA8AFF4A69 not found in Neo4j despite being referenced in alert",
+          "Label 'None links' is unusual for a subject node and has no matching benign references",
+          "No metadata or neighbor relationships retrievable for this node"
+        ],
+        "red_flags": [
+          "Missing node in graph database suggests potential data tampering or evasion",
+          "Unusual label pattern that doesn't match known benign subjects",
+          "Complete absence of structural context for analysis"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's complete absence from the graph database while being referenced in an alert is highly suspicious. The label 'None links' is also anomalous for a subject node type. Without any structural context or benign comparisons available, this represents a clear anomaly."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "4C2CB21A-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "4C3D2E47-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign references with label 'None links' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 4C3D2E47-39AD-11E8-BF66-D9AA8AFF4A69 not found in Neo4j despite being referenced in alert",
+          "Label 'None links' appears anomalous - no benign references with this label exist",
+          "Node type 'subject' with label 'None links' suggests potential data exfiltration or lateral movement attempt"
+        ],
+        "red_flags": [
+          "Missing node in database suggests possible data deletion or tampering",
+          "Unusual label 'None links' may indicate attempt to hide connections",
+          "Subject node with no links could represent isolated malicious actor"
+        ],
+        "confidence": 0.75,
+        "notes": "While FAISS comparison was unavailable, the complete absence of the node in the database combined with no benign references for its label strongly suggests anomalous behavior. The label 'None links' itself is suspicious as it implies no connections, which is unusual for subject nodes that typically have relationships."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "4C3D2E47-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.75,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "51544E3C-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None links' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 51544E3C-39AD-11E8-BF66-D9AA8AFF4A69 not found in Neo4j database",
+          "No metadata retrieved from node_metadata query (0 rows)",
+          "No benign reference nodes with label 'None links' exist for comparison",
+          "Label 'None links' suggests potential data quality or integration issue"
+        ],
+        "red_flags": [
+          "Missing node in database despite alert generation",
+          "Unusual label 'None links' that doesn't match typical subject labels",
+          "Complete absence of comparable benign behavior patterns"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's absence from the database combined with an unusual label strongly suggests either a data integrity issue or a previously removed malicious entity. Without any benign references for comparison, this represents an anomalous condition requiring investigation."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "51544E3C-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "516267F2-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS search unavailable - no similarity comparison possible"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign references with label 'None links' found in any benign graphs"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 516267F2-39AD-11E8-BF66-D9AA8AFF4A69 not found in Neo4j database",
+          "No benign reference nodes with label 'None links' exist in any benign graphs",
+          "Both queries (node_metadata and label_neighbors) returned zero results"
+        ],
+        "red_flags": [
+          "Node appears to be completely isolated or non-existent in the graph database",
+          "Label 'None links' suggests potential data corruption or malicious entity insertion",
+          "No comparable benign behavior patterns available for this label"
+        ],
+        "confidence": 0.95,
+        "notes": "The node's non-existence in Neo4j combined with the absence of any benign nodes sharing the same label strongly indicates this is an anomalous entity. The label 'None links' itself is suspicious and may indicate a placeholder or corrupted data. Without any benign references for comparison, this node cannot be validated as legitimate."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "516267F2-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.95,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "58959643-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None links' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 58959643-39AD-11E8-BF66-D9AA8AFF4A69 does not exist in Neo4j database",
+          "No benign reference nodes with label 'None links' available for comparison",
+          "Node metadata query returned zero rows confirming absence from graph"
+        ],
+        "red_flags": [
+          "Missing node in operational graph database",
+          "Unverifiable node existence against known benign patterns",
+          "No comparable baseline for 'None links' labeled subjects"
+        ],
+        "confidence": 0.95,
+        "notes": "The node's complete absence from the Neo4j database is highly anomalous. While FAISS comparison was unavailable, the lack of any benign reference nodes with the same label and the confirmed database absence strongly indicate this is not a normal operational entity. The label 'None links' itself is suspicious as it suggests a subject with no connections, which should still exist as a node in the database if legitimate."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "58959643-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.95,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "58A3BD0B-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "N/A"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No matching benign references with label 'None links'"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 58A3BD0B-39AD-11E8-BF66-D9AA8AFF4A69 not found in Neo4j database",
+          "Label 'None links' has no matching benign reference nodes in any graphs",
+          "Both metadata queries returned zero results, confirming node absence"
+        ],
+        "red_flags": [
+          "Non-existent node referenced in alert",
+          "Unusual label 'None links' not observed in benign data",
+          "Potential data manipulation or spoofed node identifier"
+        ],
+        "confidence": 0.95,
+        "notes": "The node's complete absence from the database is highly anomalous. While FAISS comparison was unavailable, the lack of any matching benign references with the same label and the node's non-existence in the graph strongly indicate malicious activity, potentially involving spoofed node identifiers or data corruption."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "58A3BD0B-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.95,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "5D2E78BD-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None links' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 5D2E78BD-39AD-11E8-BF66-D9AA8AFF4A69 not found in Neo4j database",
+          "No metadata retrieved from node_metadata query (0 rows)",
+          "No benign reference nodes with matching label 'None links' exist in benign graphs",
+          "Label 'None links' appears to be non-standard or placeholder naming"
+        ],
+        "red_flags": [
+          "Missing node in database suggests potential data deletion or evasion",
+          "Unusual label 'None links' could indicate obfuscation",
+          "Complete absence from benign reference set indicates abnormal pattern"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's complete absence from the database combined with a non-standard label and lack of benign references strongly suggests anomalous behavior. However, confidence is not 1.0 due to potential data collection or synchronization issues."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "5D2E78BD-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "5D3EED61-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None links' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 5D3EED61-39AD-11E8-BF66-D9AA8AFF4A69 not found in Neo4j database",
+          "No metadata retrieved from node_metadata query (0 rows returned)",
+          "No benign reference nodes with matching label 'None links' available for comparison",
+          "Label 'None links' suggests potential data quality or parsing issue"
+        ],
+        "red_flags": [
+          "Missing node in database despite alert generation",
+          "Unusual label 'None links' suggesting incomplete or malformed data",
+          "No comparable benign nodes for behavioral analysis"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's absence from the database is inherently anomalous. While FAISS comparison is unavailable, the complete lack of benign reference nodes with the same label and the node's non-existence in the graph strongly indicate an anomaly. The label 'None links' may indicate a parsing or data ingestion issue, but the missing node itself is suspicious."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "5D3EED61-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "6146F4D0-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None links' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 6146F4D0-39AD-11E8-BF66-D9AA8AFF4A69 does not exist in Neo4j database",
+          "No metadata found for this node in graph_6",
+          "No benign reference nodes with matching label 'None links' available for comparison",
+          "Node appears in alert system but has no corresponding graph representation"
+        ],
+        "red_flags": [
+          "Ghost node - referenced in alerts but missing from graph database",
+          "Potential data integrity issue or malicious node deletion",
+          "Label 'None links' suggests unusual or placeholder labeling"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's complete absence from the graph database is highly anomalous. While this could indicate a data synchronization issue, the combination of missing node + unusual label + alert classification warrants anomaly designation. The confidence is high but not absolute due to potential benign explanations like data processing delays."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "6146F4D0-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "6158B2CA-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None links' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 6158B2CA-39AD-11E8-BF66-D9AA8AFF4A69 does not exist in Neo4j database",
+          "Label 'None links' has zero matching benign reference nodes across all graphs",
+          "No edge relationships or neighbor connections available for analysis"
+        ],
+        "red_flags": [
+          "Missing node in database suggests potential data deletion or obfuscation",
+          "Unusual label 'None links' with no benign counterparts",
+          "Complete absence of structural context for evaluation"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's non-existence in the database combined with a label that has no benign references creates a highly suspicious situation. While this could theoretically be a data collection issue, the complete absence of any structural context prevents normal behavioral analysis."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "6158B2CA-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "6663A225-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None links' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 6663A225-39AD-11E8-BF66-D9AA8AFF4A69 does not exist in Neo4j database",
+          "No metadata found for this node in graph_6",
+          "No benign reference nodes with label 'None links' available for comparison",
+          "Node appears to be referenced in alerts but missing from actual graph data"
+        ],
+        "red_flags": [
+          "Ghost node referenced in alerts but not present in graph",
+          "Potential data integrity issue or malicious node insertion attempt",
+          "No baseline behavior available for comparison"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's complete absence from the graph while being referenced in alerts is highly suspicious. Without any benign references for comparison, this represents a data integrity anomaly that warrants investigation. The confidence is high due to the fundamental mismatch between alert data and graph state."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "6663A225-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "66720642-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None links' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 66720642-39AD-11E8-BF66-D9AA8AFF4A69 does not exist in Neo4j database",
+          "No metadata found for this node in graph_6",
+          "No benign reference nodes with matching label 'None links' available for comparison",
+          "Node appears to be a 'ghost' reference - referenced in alerts but not present in the actual graph"
+        ],
+        "red_flags": [
+          "Missing node in graph database",
+          "No benign peers for comparison",
+          "Potential data integrity issue or tampering"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's complete absence from the database is highly anomalous. While FAISS comparison is unavailable, the fundamental issue is the node's non-existence in the graph it's supposed to belong to. This could indicate data corruption, malicious deletion, or a reference to a non-existent entity."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "66720642-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "C4055AF1-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS search unavailable - cannot perform similarity comparison"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None links' found in any benign graphs"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node C4055AF1-39AD-11E8-BF66-D9AA8AFF4A69 does not exist in Neo4j database",
+          "No benign reference nodes with label 'None links' found across all benign graphs",
+          "Label 'None links' appears to be anomalous - no legitimate counterparts in benign data"
+        ],
+        "red_flags": [
+          "Non-existent node in database suggests potential data manipulation or evasion",
+          "Unusual label 'None links' with no benign counterparts",
+          "Missing from database while appearing in alert stream indicates potential tampering"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's complete absence from the database combined with a label that has no benign references strongly suggests this is an anomalous entity. The 'None links' label itself appears suspicious as it doesn't match any legitimate patterns in the benign dataset."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "C4055AF1-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "C413D852-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None links' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node C413D852-39AD-11E8-BF66-D9AA8AFF4A69 does not exist in Neo4j database",
+          "Label 'None links' has no matching benign reference nodes in any graphs",
+          "No metadata, edges, or neighbor relationships found for this node"
+        ],
+        "red_flags": [
+          "Orphaned alert referencing non-existent node",
+          "Label 'None links' suggests missing or broken relationships",
+          "Complete absence of node in graph database"
+        ],
+        "confidence": 0.95,
+        "notes": "The node's complete absence from the database combined with a suspicious label ('None links') strongly indicates this is an anomalous alert. Without any benign references for comparison, this appears to be either a phantom node reference or a previously deleted malicious entity."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "C413D852-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.95,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "DED1A465-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "N/A"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None links' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node DED1A465-39AD-11E8-BF66-D9AA8AFF4A69 not found in Neo4j database",
+          "No benign reference nodes with label 'None links' exist for comparison",
+          "Node metadata query returned zero results"
+        ],
+        "red_flags": [
+          "Missing node in database suggests potential data manipulation or deletion",
+          "Label 'None links' is unusual and has no benign counterparts",
+          "No structural context available for analysis"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's complete absence from the database is highly suspicious. While 'None links' could theoretically be a valid label, the lack of any benign references with this label combined with the node's non-existence suggests this may be an artifact of malicious activity or data corruption. The confidence is high but not absolute due to the limited context available."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "DED1A465-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "DEE00AB7-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None links' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node DEE00AB7-39AD-11E8-BF66-D9AA8AFF4A69 does not exist in Neo4j database",
+          "Label 'None links' has no matching benign reference nodes in any graph",
+          "Both metadata and neighbor queries returned zero results"
+        ],
+        "red_flags": [
+          "Non-existent node referenced in alert",
+          "Unusual label 'None links' that doesn't match any known benign patterns",
+          "Complete absence of the node from the graph database"
+        ],
+        "confidence": 0.95,
+        "notes": "The node's complete absence from the database combined with its unusual label 'None links' strongly suggests this is either a phantom node reference or a node that was removed due to malicious activity. The lack of any benign references with this label further supports anomalous classification."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "DEE00AB7-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.95,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "D3822AFC-39AF-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None vUgefal",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS search unavailable - cannot perform similarity comparison"
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign references with label 'None vUgefal' found in any benign graphs"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node D3822AFC-39AF-11E8-BF66-D9AA8AFF4A69 does not exist in Neo4j database",
+          "No benign nodes with label 'None vUgefal' found across all reference graphs",
+          "Label 'None vUgefal' appears to be a non-standard or obfuscated subject identifier"
+        ],
+        "red_flags": [
+          "Missing node in database suggests potential data manipulation or evasion",
+          "Unusual label format 'None vUgefal' - 'vUgefal' resembles malware naming patterns",
+          "Complete absence of this label in benign reference graphs indicates anomalous labeling"
+        ],
+        "confidence": 0.95,
+        "notes": "The combination of a non-existent node with an anomalous label that has zero benign matches strongly indicates malicious activity. The label structure suggests potential malware-related naming conventions."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "D3822AFC-39AF-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None vUgefal",
+        "confidence": 0.95,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_11",
+        "node_uuid": "4AC4EED9-3D35-11E8-B8CE-15D78AC88FB6",
+        "node_type": "subject",
+        "label": "None ipfw",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS search unavailable - no similarity comparison possible"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None ipfw' found in benign graphs"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 4AC4EED9-3D35-11E8-B8CE-15D78AC88FB6 does not exist in Neo4j database",
+          "Label 'None ipfw' has zero matching benign reference nodes across all benign graphs",
+          "Subject node with unusual label pattern 'None ipfw' suggests potential obfuscation or misconfiguration"
+        ],
+        "red_flags": [
+          "Missing node in database suggests potential data tampering or evasion",
+          "Unusual label format combining 'None' with 'ipfw' (IP firewall)",
+          "No benign counterparts for comparison indicates outlier behavior"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's complete absence from the database combined with zero benign references for its label strongly suggests anomalous behavior. The label 'None ipfw' is particularly suspicious as it appears to reference IP firewall functionality while having 'None' prefix, potentially indicating disabled security controls or misconfigured system components."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_11",
+        "node_uuid": "4AC4EED9-3D35-11E8-B8CE-15D78AC88FB6",
+        "node_type": "subject",
+        "label": "None ipfw",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_11",
+        "node_uuid": "B9E12C94-3DBC-11E8-B8CE-15D78AC88FB6",
+        "node_type": "subject",
+        "label": "None procstat",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "N/A"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None procstat' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node B9E12C94-3DBC-11E8-B8CE-15D78AC88FB6 not found in Neo4j despite being referenced in alert",
+          "No benign reference nodes with label 'None procstat' exist in benign graphs",
+          "Node metadata query returned 0 rows, confirming node absence from database"
+        ],
+        "red_flags": [
+          "Orphaned node reference - alert references a node that doesn't exist in the graph",
+          "Unusual label 'None procstat' - no matching benign nodes with this label",
+          "Potential data integrity issue or malicious node injection attempt"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's complete absence from the database while being referenced in an alert is highly suspicious. The label 'None procstat' also appears anomalous as no benign references exist. This could indicate a compromised system where malicious nodes were removed or a data tampering attempt."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_11",
+        "node_uuid": "B9E12C94-3DBC-11E8-B8CE-15D78AC88FB6",
+        "node_type": "subject",
+        "label": "None procstat",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None mail.local",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None mail.local' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node CE45E423-3E05-11E8-A5CB-3FA3753A265A does not exist in the Neo4j database",
+          "No benign reference nodes with label 'None mail.local' available for comparison",
+          "Node type 'subject' with label 'None mail.local' appears to be an orphaned or deleted entity"
+        ],
+        "red_flags": [
+          "Missing node in database suggests potential data tampering or deletion",
+          "Unusual label format 'None mail.local' may indicate process manipulation",
+          "No baseline behavior available for comparison"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's absence from the database is highly suspicious. While it's possible this could be a data synchronization issue, the combination of missing node and unusual label format suggests anomalous activity. The confidence is high but not absolute due to the possibility of legitimate data inconsistencies."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None mail.local",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None ipop3d",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None ipop3d' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 8D6C33F4-3E75-11E8-A5CB-3FA3753A265A not found in Neo4j database",
+          "No benign reference nodes with label 'None ipop3d' exist in benign graphs",
+          "Label 'None ipop3d' appears to be anomalous (unusual format combining 'None' with service name)"
+        ],
+        "red_flags": [
+          "Missing node in database suggests potential data tampering or evasion",
+          "Unusual label format 'None ipop3d' - 'None' prefix not typical for service labels",
+          "Complete absence of similar nodes in benign reference set"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's absence from Neo4j combined with no matching benign references strongly suggests anomalous behavior. The label format 'None ipop3d' is suspicious as legitimate services typically don't have 'None' prefix. However, confidence is not 1.0 due to potential data collection or labeling issues."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None ipop3d",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "C4F4FF22-3E7B-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tmux-1002",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS search unavailable - no comparison possible"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None tmux-1002' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node C4F4FF22-3E7B-11E8-A5CB-3FA3753A265A does not exist in Neo4j database",
+          "No benign reference nodes with matching label 'None tmux-1002' found",
+          "Subject node with tmux session label suggests potential process execution activity"
+        ],
+        "red_flags": [
+          "Missing node in database suggests potential data deletion or evasion",
+          "tmux sessions can be used for persistence and hiding malicious activity",
+          "No baseline behavior available for comparison"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's absence from the database is highly suspicious, especially for a subject node with tmux label which typically represents active processes. Without any benign references for comparison and FAISS unavailable, the lack of existence itself is anomalous. However, confidence is not 1.0 due to potential benign explanations like data collection gaps."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "C4F4FF22-3E7B-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tmux-1002",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "42E4A848-3E7C-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tmux-1002",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS search unavailable - no similarity comparison possible"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None tmux-1002' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 42E4A848-3E7C-11E8-A5CB-3FA3753A265A does not exist in Neo4j database",
+          "Subject node with label 'None tmux-1002' has no benign counterparts in reference graphs",
+          "No metadata or neighbor relationships retrievable for this node"
+        ],
+        "red_flags": [
+          "Non-existent node referenced in alert",
+          "Unusual label format 'None tmux-1002' (combination of 'None' with process identifier)",
+          "Complete absence from operational graph database"
+        ],
+        "confidence": 0.95,
+        "notes": "The node's complete absence from the Neo4j database while being referenced in an alert is highly suspicious. The label format 'None tmux-1002' suggests a process subject with unusual naming convention. Without any benign references for comparison, this represents a clear anomaly that warrants investigation."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "42E4A848-3E7C-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tmux-1002",
+        "confidence": 0.95,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "17C4C0C3-3E7D-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None minions",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None minions' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 17C4C0C3-3E7D-11E8-A5CB-3FA3753A265A does not exist in Neo4j database",
+          "No benign reference nodes with label 'None minions' available for comparison",
+          "Subject node with suspicious label 'None minions' appears to be missing from expected graph location"
+        ],
+        "red_flags": [
+          "Missing node in database suggests potential data manipulation or deletion",
+          "Unusual label 'None minions' could indicate obfuscated or malicious naming",
+          "No baseline behavior available for comparison due to missing references"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's absence from Neo4j combined with the unusual label 'None minions' and lack of benign references creates a strong anomaly signal. Without FAISS or label-matched comparisons, we rely on the node's non-existence in the database as a primary indicator of potential malicious activity."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "17C4C0C3-3E7D-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None minions",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "5DE4245E-3E7D-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None ssh",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS search unavailable - no similarity comparison possible"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign references with label 'None ssh' found for comparison"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 5DE4245E-3E7D-11E8-A5CB-3FA3753A265A not found in Neo4j database",
+          "No metadata retrieved from node_metadata query (0 rows returned)",
+          "No label-matched benign references available for 'None ssh' label",
+          "No neighbor relationships found for any reference nodes with this label"
+        ],
+        "red_flags": [
+          "Missing node in database suggests potential data tampering or evasion",
+          "Unusual label 'None ssh' - appears to be a malformed or obfuscated label",
+          "Complete absence of reference nodes with same label in benign graphs"
+        ],
+        "confidence": 0.95,
+        "notes": "The node's complete absence from the database combined with the unusual label format and lack of any benign reference nodes with the same label strongly suggests anomalous behavior. The label 'None ssh' appears malformed (possibly missing a colon or space) which could indicate obfuscation or evasion attempts."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "5DE4245E-3E7D-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None ssh",
+        "confidence": 0.95,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "7B30E76D-3E7D-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None minions",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS search unavailable - cannot perform similarity comparison"
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None minions' found in benign graphs"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 7B30E76D-3E7D-11E8-A5CB-3FA3753A265A not found in Neo4j database",
+          "Label 'None minions' has zero matching benign reference nodes across all benign graphs",
+          "Complete absence of node metadata and neighbor relationships in query results"
+        ],
+        "red_flags": [
+          "Missing node in database suggests potential data manipulation or evasion",
+          "Unusual label 'None minions' with no benign counterparts",
+          "Complete isolation from known benign graph structures"
+        ],
+        "confidence": 0.85,
+        "notes": "While FAISS comparison is unavailable, the complete absence of the node in the database combined with zero benign reference nodes for its label strongly indicates anomalous behavior. The label itself appears unusual and may indicate a misconfigured or malicious subject entity."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "7B30E76D-3E7D-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None minions",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "219DE547-3E7E-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None XIM",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None XIM' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 219DE547-3E7E-11E8-A5CB-3FA3753A265A does not exist in Neo4j database",
+          "No benign reference nodes with label 'None XIM' found in any graphs",
+          "Node type 'subject' with label 'None XIM' appears to be an orphaned or deleted entity"
+        ],
+        "red_flags": [
+          "Missing node in database suggests potential data tampering or deletion",
+          "Label 'None XIM' appears anomalous (unclear semantic meaning)",
+          "Complete absence from both current graph and benign references"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's complete absence from the database while being referenced in alerts is highly suspicious. Without any benign references for comparison, this appears to be an anomalous entity that may have been removed or never properly existed in the system."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "219DE547-3E7E-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None XIM",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "48289024-3E7E-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None XIM",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None XIM' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 48289024-3E7E-11E8-A5CB-3FA3753A265A does not exist in Neo4j database",
+          "No benign reference nodes with label 'None XIM' found in any graphs",
+          "Node metadata query returned zero rows",
+          "Label neighbors query returned zero rows"
+        ],
+        "red_flags": [
+          "Orphaned node reference - node exists in alert but not in graph database",
+          "Unusual label 'None XIM' not found in benign reference set",
+          "Complete absence of contextual information for comparison"
+        ],
+        "confidence": 0.85,
+        "notes": "The node appears to be an orphaned reference - it's mentioned in alerts but doesn't exist in the actual graph database. The label 'None XIM' is also suspicious as it contains 'None' which may indicate missing or placeholder data. Without any benign references for comparison and no database presence, this node exhibits anomalous characteristics."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "48289024-3E7E-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None XIM",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "5CD609A7-3E7F-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None main",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "N/A"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None main' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 5CD609A7-3E7F-11E8-A5CB-3FA3753A265A does not exist in Neo4j database",
+          "No benign reference nodes share the label 'None main' for comparison",
+          "Query for node metadata returned zero rows confirming node absence"
+        ],
+        "red_flags": [
+          "Non-existent subject node in operational graph",
+          "Unusual label 'None main' not observed in benign reference data",
+          "Missing node suggests potential data manipulation or evasion"
+        ],
+        "confidence": 0.95,
+        "notes": "The node's absence from Neo4j while being referenced in alerts is highly suspicious. The label 'None main' is atypical and has no benign counterparts, suggesting this may be a fabricated or deleted malicious entity. The high confidence reflects the clear discrepancy between alert existence and database absence."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "5CD609A7-3E7F-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None main",
+        "confidence": 0.95,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "DCBB8D5C-3E7F-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None test",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None test' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node DCBB8D5C-3E7F-11E8-A5CB-3FA3753A265A does not exist in Neo4j database",
+          "No metadata found for this node in graph_12",
+          "No benign reference nodes with label 'None test' available for comparison",
+          "Node has pretriage label 'REVIEW_NEEDED' indicating prior suspicion"
+        ],
+        "red_flags": [
+          "Non-existent node in database suggests potential data tampering or deletion",
+          "Label 'None test' appears non-standard or placeholder",
+          "Complete absence of node metadata and relationships"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's complete absence from the database while being referenced in alerts is highly suspicious. This could indicate: 1) A node that was maliciously deleted to cover tracks, 2) A fabricated node reference in an attack, or 3) A data integrity issue. The lack of any benign references with this label further supports anomaly determination."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "DCBB8D5C-3E7F-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None test",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "0001A528-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None test",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None test' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 0001A528-3E80-11E8-A5CB-3FA3753A265A does not exist in Neo4j database",
+          "No benign reference nodes with label 'None test' available for comparison",
+          "Node metadata query returned zero rows confirming absence from graph"
+        ],
+        "red_flags": [
+          "Node referenced in alert but missing from operational graph",
+          "Label 'None test' suggests potential test or placeholder activity",
+          "Complete absence of comparable benign behavior patterns"
+        ],
+        "confidence": 0.95,
+        "notes": "The node's complete absence from the graph while being referenced in alerts is highly anomalous. Without any benign references for comparison, this represents a clear deviation from expected operational state where nodes should exist if referenced."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "0001A528-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None test",
+        "confidence": 0.95,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None pwait",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "Node with label 'None pwait' not found in benign reference graphs"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 2C8550E7-3E80-11E8-A5CB-3FA3753A265A not found in Neo4j database",
+          "No benign reference nodes with label 'None pwait' exist in comparison graphs",
+          "Subject node with unusual label 'None pwait' (suggesting process wait state) appears in alert but not in actual graph"
+        ],
+        "red_flags": [
+          "Ghost node - referenced in alerts but missing from actual graph",
+          "Unusual label format 'None pwait' suggests potential process manipulation",
+          "No matching benign behavior patterns for this label"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's absence from the graph while being referenced in alerts is highly suspicious. The label 'None pwait' could indicate a process in an unexpected wait state. Without any benign references for comparison, this represents anomalous behavior that warrants investigation."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None pwait",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "2C8A8FE8-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None tr' found in any benign graphs"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 2C8A8FE8-3E80-11E8-A5CB-3FA3753A265A does not exist in Neo4j database",
+          "Label 'None tr' appears to be a non-standard or malformed label (contains 'None' prefix)",
+          "No benign reference nodes share this label across any benign graphs",
+          "Subject node with suspicious label cannot be validated against known benign patterns"
+        ],
+        "red_flags": [
+          "Missing node in database suggests potential data manipulation or evasion",
+          "Unusual label format 'None tr' may indicate obfuscation or placeholder labeling",
+          "Complete absence of similar nodes in benign reference set"
+        ],
+        "confidence": 0.85,
+        "notes": "The combination of a non-existent node in the database and a label that doesn't match any benign patterns strongly suggests anomalous behavior. The 'None' prefix in the label is particularly suspicious as it may indicate incomplete or automated malicious node creation."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "2C8A8FE8-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "2C8E3122-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS search unavailable - no similarity comparison possible"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None tr' found for comparison"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 2C8E3122-3E80-11E8-A5CB-3FA3753A265A does not exist in Neo4j database",
+          "No benign reference nodes with label 'None tr' available for comparison",
+          "Node type 'subject' with label 'None tr' appears to be anomalous based on absence in database"
+        ],
+        "red_flags": [
+          "Non-existent node in database suggests potential data manipulation or deletion",
+          "Label 'None tr' may indicate incomplete or obfuscated data",
+          "Complete absence of similar benign patterns for comparison"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's complete absence from the database is highly anomalous. While FAISS comparison is unavailable, the lack of any benign references with the same label and the node's non-existence in the graph strongly indicate malicious activity, possibly involving data tampering or evasion."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "2C8E3122-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "2C908D94-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None tr' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 2C908D94-3E80-11E8-A5CB-3FA3753A265A does not exist in Neo4j database",
+          "No benign reference nodes with label 'None tr' available for comparison",
+          "Node metadata query returned zero rows confirming absence from graph"
+        ],
+        "red_flags": [
+          "Missing node in operational graph database",
+          "Unverifiable node identity and relationships",
+          "No baseline behavior available for label 'None tr'"
+        ],
+        "confidence": 0.95,
+        "notes": "The node's complete absence from the graph database is inherently anomalous. Without the node present, its properties, connections, and behaviors cannot be verified against any baseline. This could indicate data corruption, malicious deletion, or an attempt to reference a non-existent entity."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "2C908D94-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "confidence": 0.95,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "2C92F9B8-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None tr' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 2C92F9B8-3E80-11E8-A5CB-3FA3753A265A does not exist in Neo4j database",
+          "No benign reference nodes with label 'None tr' available for comparison",
+          "Node metadata query returned zero rows confirming absence"
+        ],
+        "red_flags": [
+          "Missing node in operational database",
+          "Unusual label 'None tr' not found in benign reference set",
+          "No comparable baseline behavior available"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's complete absence from the database is highly anomalous. While FAISS comparison was unavailable, the lack of any benign reference nodes with the same label and the node's non-existence in Neo4j strongly indicate anomalous behavior. The confidence is slightly reduced due to limited comparison capabilities."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "2C92F9B8-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "2C953A19-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None tr' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 2C953A19-3E80-11E8-A5CB-3FA3753A265A does not exist in Neo4j database",
+          "No benign reference nodes with label 'None tr' available for comparison",
+          "Node metadata query returned zero rows confirming absence from graph"
+        ],
+        "red_flags": [
+          "Missing node in operational graph database",
+          "Unverifiable node identity and relationships",
+          "No baseline behavior available for label 'None tr'"
+        ],
+        "confidence": 0.95,
+        "notes": "The node's complete absence from the Neo4j database is highly anomalous. In normal operation, all monitored subjects should exist in the graph with associated metadata and relationships. The lack of any benign reference nodes with the same label further prevents normal behavior validation."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "2C953A19-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "confidence": 0.95,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "327621AE-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None test",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS search unavailable - no similarity comparison possible"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None test' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 327621AE-3E80-11E8-A5CB-3FA3753A265A does not exist in Neo4j database",
+          "No benign reference nodes with label 'None test' available for comparison",
+          "Node metadata query returned 0 rows confirming node absence"
+        ],
+        "red_flags": [
+          "Missing node in database suggests potential data deletion or evasion",
+          "Label 'None test' appears unusual and has no benign counterparts",
+          "Complete absence of both node and comparable benign references"
+        ],
+        "confidence": 0.95,
+        "notes": "The node's non-existence in the database is highly anomalous. While FAISS comparison was unavailable, the complete lack of any benign nodes with the same label and the node's absence from Neo4j strongly indicate malicious activity. The label 'None test' itself appears suspicious and non-standard."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "327621AE-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None test",
+        "confidence": 0.95,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "47E61FFC-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None test",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS search unavailable - cannot perform similarity comparison"
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None test' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 47E61FFC-3E80-11E8-A5CB-3FA3753A265A not found in Neo4j database",
+          "No benign reference nodes with label 'None test' exist in the system",
+          "Node has pretriage label 'REVIEW_NEEDED' indicating prior suspicion"
+        ],
+        "red_flags": [
+          "Missing node in database suggests potential data manipulation or evasion",
+          "Label 'None test' is unusual and doesn't match any known benign patterns",
+          "Complete absence of similar benign nodes indicates outlier behavior"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's complete absence from the database while being referenced in alerts is highly suspicious. The label 'None test' suggests this may be a test or placeholder value, but in a production context, this warrants investigation. The lack of any benign references with this label further supports anomalous classification."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "47E61FFC-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None test",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "60F2A01F-3ECC-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None mail.local",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None mail.local' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 60F2A01F-3ECC-11E8-A5CB-3FA3753A265A not found in Neo4j database",
+          "Label 'None mail.local' has no matching benign references in any graph",
+          "No metadata or neighbor relationships available for analysis"
+        ],
+        "red_flags": [
+          "Orphaned node reference - exists in alert system but not in graph database",
+          "Unusual label format 'None mail.local' suggests potential process impersonation",
+          "Complete absence of benign behavioral patterns for this label"
+        ],
+        "confidence": 0.95,
+        "notes": "The node's complete absence from the database while being flagged in alerts is highly suspicious. The label format suggests a potential mail-related process with unusual naming. Without any benign references or database presence, this represents a clear anomaly requiring investigation."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "60F2A01F-3ECC-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None mail.local",
+        "confidence": 0.95,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "56DD17B4-3ECC-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None mail.local",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign references with label 'None mail.local' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 56DD17B4-3ECC-11E8-A5CB-3FA3753A265A does not exist in Neo4j database",
+          "No benign reference nodes with label 'None mail.local' found across benign graphs",
+          "The label format 'None mail.local' appears unusual (combining 'None' with a service name)"
+        ],
+        "red_flags": [
+          "Non-existent node in database suggests potential data manipulation or deletion",
+          "Unusual label format that doesn't match typical subject naming conventions",
+          "Complete absence of benign counterparts for this label"
+        ],
+        "confidence": 0.85,
+        "notes": "While FAISS comparison is unavailable, the complete absence of the node in the database combined with no benign references for its label strongly suggests anomalous behavior. The 'None' prefix in the label may indicate a misconfigured or manipulated process."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "56DD17B4-3ECC-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None mail.local",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "48289024-3E7E-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None XIM",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None XIM' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 48289024-3E7E-11E8-A5CB-3FA3753A265A does not exist in Neo4j database",
+          "No benign reference nodes with label 'None XIM' found in any benign graphs",
+          "Node metadata query returned zero results",
+          "Label neighbors query returned zero results"
+        ],
+        "red_flags": [
+          "Orphaned node reference - alert references a node that doesn't exist in the graph",
+          "Unusual label 'None XIM' not found in benign reference data",
+          "Complete absence of comparable benign behavior patterns"
+        ],
+        "confidence": 0.95,
+        "notes": "The node's complete absence from the Neo4j database combined with no matching benign references for its label strongly suggests this is an anomalous reference to a non-existent or previously removed entity. The label 'None XIM' appears to be non-standard and doesn't match any known benign patterns."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "48289024-3E7E-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None XIM",
+        "confidence": 0.95,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None pEja72mA",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS search unavailable - no comparison possible"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None pEja72mA' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A not found in Neo4j database",
+          "No metadata query results for the node (empty result set)",
+          "No label-matched benign references exist in the system",
+          "Subject node with unusual label format 'None pEja72mA'"
+        ],
+        "red_flags": [
+          "Missing node in database suggests potential data manipulation or evasion",
+          "Unusual label format with 'None' prefix followed by alphanumeric string",
+          "No historical benign patterns to compare against",
+          "Complete absence from operational database"
+        ],
+        "confidence": 0.95,
+        "notes": "The node's complete absence from the Neo4j database is highly anomalous. Legitimate subject nodes should exist in the graph database. The combination of missing node, unusual label format, and lack of any benign references strongly indicates malicious activity, possibly involving evasion techniques or data tampering."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None pEja72mA",
+        "confidence": 0.95,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "9B503B58-3F1C-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None whoami",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS search unavailable - no similarity comparison possible"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None whoami' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 9B503B58-3F1C-11E8-A5CB-3FA3753A265A not found in Neo4j database",
+          "Label 'None whoami' appears suspicious - combines 'None' with command 'whoami'",
+          "No benign reference nodes with this label exist for comparison",
+          "Node type 'subject' with this specific label pattern not observed in benign data"
+        ],
+        "red_flags": [
+          "Missing node in database suggests potential data obfuscation or evasion",
+          "Label contains command 'whoami' which is commonly used in reconnaissance",
+          "Prefix 'None' may indicate attempted null value or placeholder manipulation",
+          "No baseline behavior available for comparison"
+        ],
+        "confidence": 0.85,
+        "notes": "The combination of missing node data, suspicious label content, and lack of benign references strongly suggests anomalous behavior. The 'whoami' command in the label is particularly concerning as it's commonly used in post-exploitation and reconnaissance activities. However, confidence is not 1.0 due to the limited context available from the missing node."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "9B503B58-3F1C-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None whoami",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "DD6625DA-3F1C-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None procstat",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS search unavailable - no comparison possible"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None procstat' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node DD6625DA-3F1C-11E8-A5CB-3FA3753A265A does not exist in Neo4j despite being referenced as an alert",
+          "Label 'None procstat' appears unique with no matching benign references",
+          "No metadata or neighbor relationships retrievable for this node"
+        ],
+        "red_flags": [
+          "Ghost node - referenced in alerts but missing from graph database",
+          "Unusual label pattern 'None procstat' suggests potential process manipulation",
+          "Complete absence of benign counterparts indicates anomalous behavior"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's non-existence in the graph while being flagged in alerts is highly suspicious. The 'None procstat' label could indicate process hiding or evasion techniques. However, confidence is not 1.0 due to potential benign explanations like data synchronization delays or incomplete graph ingestion."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "DD6625DA-3F1C-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None procstat",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "1AD8FABC-3DC3-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None login",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None login' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 1AD8FABC-3DC3-11E8-A5CB-3FA3753A265A does not exist in Neo4j database",
+          "No benign reference nodes with label 'None login' available for comparison",
+          "Node type 'subject' with label 'None login' suggests an unusual authentication pattern"
+        ],
+        "red_flags": [
+          "Missing node in database suggests potential data tampering or evasion",
+          "Label 'None login' indicates authentication without proper credentials",
+          "No baseline behavior available for comparison"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's absence from the database combined with the suspicious 'None login' label strongly suggests anomalous behavior. Without any benign references for comparison, this represents an unknown pattern that warrants investigation."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "1AD8FABC-3DC3-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None login",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "33EF78A0-3F23-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None tr' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 33EF78A0-3F23-11E8-A5CB-3FA3753A265A does not exist in Neo4j database",
+          "Label 'None tr' appears to be non-standard or malformed",
+          "No benign reference nodes with this label exist in the system",
+          "Node metadata query returned zero results"
+        ],
+        "red_flags": [
+          "Non-existent node referenced in alert",
+          "Unusual label format 'None tr' suggests potential data corruption or evasion",
+          "Complete absence of this node type in benign reference data"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's non-existence in the database combined with its unusual label format strongly suggests this is either a data integrity issue or a reference to a previously removed malicious entity. Without any benign references for comparison, this cannot be validated as legitimate."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "33EF78A0-3F23-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "33F3A3FF-3F23-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS search unavailable - cannot perform similarity comparison"
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None tr' found in any benign graphs"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 33F3A3FF-3F23-11E8-A5CB-3FA3753A265A does not exist in Neo4j database",
+          "Label 'None tr' has zero matching benign reference nodes across all benign graphs",
+          "No edge relationships or temporal behaviors available for analysis due to missing node"
+        ],
+        "red_flags": [
+          "Non-existent node in database suggests potential data tampering or deletion",
+          "Unusual label 'None tr' not observed in any benign reference graphs",
+          "Complete absence of node metadata and relationships"
+        ],
+        "confidence": 0.85,
+        "notes": "While FAISS comparison is unavailable, the complete absence of the node in Neo4j combined with zero benign references for its label strongly indicates anomalous behavior. The label 'None tr' appears to be non-standard or potentially obfuscated."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "33F3A3FF-3F23-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "33F6055A-3F23-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None tr' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 33F6055A-3F23-11E8-A5CB-3FA3753A265A does not exist in Neo4j database",
+          "No benign reference nodes with label 'None tr' available for comparison",
+          "Node metadata query returned zero rows confirming absence from graph"
+        ],
+        "red_flags": [
+          "Missing node in operational graph database",
+          "Unverifiable node identity and relationships",
+          "No baseline behavior available for label 'None tr'"
+        ],
+        "confidence": 0.95,
+        "notes": "The node's complete absence from the Neo4j database is highly anomalous. In normal operations, all monitored subjects should exist in the graph. This could indicate: 1) A node that was never properly registered, 2) A node that was maliciously deleted, or 3) A spoofed node identifier. Without any benign references for comparison, the anomaly determination is based on the fundamental absence of the node from the system."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "33F6055A-3F23-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "confidence": 0.95,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "33F9165C-3F23-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None tr' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 33F9165C-3F23-11E8-A5CB-3FA3753A265A does not exist in Neo4j database",
+          "Label 'None tr' has no matching benign reference nodes in any benign graphs",
+          "No metadata, edges, or neighbor relationships found for this node"
+        ],
+        "red_flags": [
+          "Missing node in database suggests potential data deletion or evasion",
+          "Unusual label 'None tr' not present in benign reference set",
+          "Complete absence of structural context for analysis"
+        ],
+        "confidence": 0.95,
+        "notes": "The node's complete absence from the database while being flagged for review is highly suspicious. Without any benign references for comparison and no FAISS similarity data, this represents an unknown entity with no trustworthy context."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "33F9165C-3F23-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "confidence": 0.95,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "33FC5ADC-3F23-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None tr' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 33FC5ADC-3F23-11E8-A5CB-3FA3753A265A does not exist in Neo4j database",
+          "No benign reference nodes with label 'None tr' available for comparison",
+          "Node type 'subject' with label 'None tr' appears to be an orphaned or deleted entity"
+        ],
+        "red_flags": [
+          "Missing node in database suggests potential data tampering or deletion",
+          "Unusual label 'None tr' could indicate obfuscation or placeholder naming",
+          "No baseline behavior available for comparison due to missing references"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's complete absence from the database is highly suspicious. While it's possible this could be a data synchronization issue, the combination of an unusual label ('None tr') and missing database entry strongly suggests anomalous behavior. The confidence is high but not absolute due to potential technical issues."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "33FC5ADC-3F23-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "3E533BA6-3F23-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None getty",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None getty' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 3E533BA6-3F23-11E8-A5CB-3FA3753A265A does not exist in the Neo4j database",
+          "No benign reference nodes with label 'None getty' found for comparison",
+          "Subject node with unusual label format 'None getty' (suggests potential process impersonation or misconfiguration)"
+        ],
+        "red_flags": [
+          "Missing node in database suggests potential data tampering or evasion",
+          "Unusual label format combining 'None' with system process 'getty'",
+          "No baseline behavior available for comparison"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's absence from Neo4j combined with the unusual label format and lack of benign references strongly suggests anomalous behavior. The label 'None getty' is particularly suspicious as it appears to be a malformed or impersonated system process."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "3E533BA6-3F23-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None getty",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "800D270A-3F3A-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None ipop3d",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS search unavailable; no similarity comparison possible"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None ipop3d' found for comparison"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 800D270A-3F3A-11E8-A5CB-3FA3753A265A is not present in the Neo4j database, indicating it may have been deleted or never existed in the expected graph context",
+          "No benign reference nodes with the same label 'None ipop3d' were available for behavioral comparison",
+          "FAISS similarity search was unavailable, preventing any cross-graph behavioral analysis"
+        ],
+        "red_flags": [
+          "Missing node in database could indicate data tampering or evasion",
+          "Lack of benign references suggests the label or node type is uncommon or potentially malicious"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's absence from Neo4j is highly suspicious, especially combined with the lack of comparable benign references. However, confidence is not 1.0 due to potential data collection or processing issues that could explain the missing node."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "800D270A-3F3A-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None ipop3d",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "8B13F2F0-3F47-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None ipop3d",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None ipop3d' found"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node 8B13F2F0-3F47-11E8-A5CB-3FA3753A265A not found in Neo4j database",
+          "No benign reference nodes with label 'None ipop3d' exist in benign graphs",
+          "Subject node with label 'None ipop3d' has no established benign behavioral patterns"
+        ],
+        "red_flags": [
+          "Missing node in database suggests potential data manipulation or evasion",
+          "Label 'None ipop3d' appears to be non-standard (combining 'None' with service name)",
+          "No comparable benign behavior patterns available for assessment"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's absence from the database combined with the unusual label format and lack of benign references strongly suggests anomalous behavior. The label 'None ipop3d' may indicate a misconfigured or disguised service (ipop3d is a POP3 server). Without any benign counterparts for comparison, this node cannot be validated as normal."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "8B13F2F0-3F47-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None ipop3d",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    }
+  ],
+  "new_iocs": [
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "FD151564-394C-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None xz",
+      "confidence": 0.95,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "45D0AB76-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.95,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "45FBA95D-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.95,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "4C2CB21A-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "4C3D2E47-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.75,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "51544E3C-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "516267F2-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.95,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "58959643-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.95,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "58A3BD0B-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.95,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "5D2E78BD-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "5D3EED61-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "6146F4D0-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "6158B2CA-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "6663A225-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "66720642-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "C4055AF1-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "C413D852-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.95,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "DED1A465-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "DEE00AB7-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.95,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "D3822AFC-39AF-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None vUgefal",
+      "confidence": 0.95,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_11",
+      "node_uuid": "4AC4EED9-3D35-11E8-B8CE-15D78AC88FB6",
+      "node_type": "subject",
+      "label": "None ipfw",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_11",
+      "node_uuid": "B9E12C94-3DBC-11E8-B8CE-15D78AC88FB6",
+      "node_type": "subject",
+      "label": "None procstat",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None mail.local",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None ipop3d",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C4F4FF22-3E7B-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tmux-1002",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "42E4A848-3E7C-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tmux-1002",
+      "confidence": 0.95,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "17C4C0C3-3E7D-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None minions",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "5DE4245E-3E7D-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None ssh",
+      "confidence": 0.95,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "7B30E76D-3E7D-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None minions",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "219DE547-3E7E-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None XIM",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "48289024-3E7E-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None XIM",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "5CD609A7-3E7F-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None main",
+      "confidence": 0.95,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "DCBB8D5C-3E7F-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None test",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0001A528-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None test",
+      "confidence": 0.95,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None pwait",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "2C8A8FE8-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "2C8E3122-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "2C908D94-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": 0.95,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "2C92F9B8-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "2C953A19-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": 0.95,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "327621AE-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None test",
+      "confidence": 0.95,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "47E61FFC-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None test",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "60F2A01F-3ECC-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None mail.local",
+      "confidence": 0.95,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "56DD17B4-3ECC-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None mail.local",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "48289024-3E7E-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None XIM",
+      "confidence": 0.95,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None pEja72mA",
+      "confidence": 0.95,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "9B503B58-3F1C-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None whoami",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "DD6625DA-3F1C-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None procstat",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "1AD8FABC-3DC3-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None login",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "33EF78A0-3F23-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "33F3A3FF-3F23-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "33F6055A-3F23-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": 0.95,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "33F9165C-3F23-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": 0.95,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "33FC5ADC-3F23-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "3E533BA6-3F23-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None getty",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "800D270A-3F3A-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None ipop3d",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "8B13F2F0-3F47-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None ipop3d",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "graph_name": "graph_11",
+  "assessment": {
+    "attack_story": "An attacker has gained initial access to a system and is conducting post-compromise activities. The attack began with process enumeration using procstat for reconnaissance, followed by an attempt to disable the ipfw firewall system for defense evasion. This suggests the attacker is establishing persistence and preparing for further malicious activities by removing security controls.",
+    "phase_assignments": [
+      {
+        "node_uuid": "B9E12C94-3DBC-11E8-B8CE-15D78AC88FB6",
+        "phase": "Reconnaissance",
+        "evidence": "Subject executed procstat to enumerate system processes and opened multiple unknown files for reconnaissance (related to /usr/bin/procstat)"
+      },
+      {
+        "node_uuid": "4AC4EED9-3D35-11E8-B8CE-15D78AC88FB6",
+        "phase": "Installation",
+        "evidence": "Subject attempted to disable or modify the ipfw firewall system, indicating attempts to establish persistence by removing security controls"
+      }
+    ],
+    "missing_phases": [
+      {
+        "phase": "Weaponization",
+        "hypothesis": "No weaponized payload or malicious document observed; attacker may have used existing system tools"
+      },
+      {
+        "phase": "Delivery",
+        "hypothesis": "Initial access vector not visible in current IOCs; could be phishing, exploit, or stolen credentials"
+      },
+      {
+        "phase": "Exploitation",
+        "hypothesis": "No exploit activity captured; attacker may have used legitimate access or already exploited system"
+      },
+      {
+        "phase": "Command & Control",
+        "hypothesis": "No outbound connections or C2 communications observed; attacker may be using intermittent connections"
+      },
+      {
+        "phase": "Actions on Objectives",
+        "hypothesis": "No data exfiltration, destruction, or other objective-related activities detected yet"
+      }
+    ],
+    "follow_up_requests": [
+      {
+        "phase": "Command & Control",
+        "node_uuid": "B9E12C94-3DBC-11E8-B8CE-15D78AC88FB6",
+        "reason": "Investigate network connections and process communications from the procstat execution to identify potential C2 channels"
+      },
+      {
+        "phase": "Delivery",
+        "node_uuid": "4AC4EED9-3D35-11E8-B8CE-15D78AC88FB6",
+        "reason": "Trace back from the firewall modification attempt to identify the initial access vector and entry point"
+      },
+      {
+        "phase": "Exploitation",
+        "node_uuid": "B04785D4-90EE-F75A-AE90-D0C3FAF7EB5E",
+        "reason": "Examine the procstat binary and related file accesses for signs of exploitation or privilege escalation"
+      }
+    ],
+    "false_iocs": []
+  },
+  "final_iocs": [
+    {
+      "graph_name": "graph_11",
+      "node_uuid": "4AC4EED9-3D35-11E8-B8CE-15D78AC88FB6",
+      "node_type": "subject",
+      "label": "None ipfw",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject executed command to disable ipfw firewall via file modification",
+      "reason": "Delivery",
+      "related_ioc_uuid": "1633500B-D34B-8058-8BD3-ABB7D880915E",
+      "related_ioc_label": "None"
+    },
+    {
+      "graph_name": "graph_11",
+      "node_uuid": "B9E12C94-3DBC-11E8-B8CE-15D78AC88FB6",
+      "node_type": "subject",
+      "label": "None procstat",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject executed procstat to enumerate processes and opened multiple unknown files, establishing potential C2 communication channels",
+      "reason": "Command & Control",
+      "related_ioc_uuid": "B04785D4-90EE-F75A-AE90-D0C3FAF7EB5E",
+      "related_ioc_label": "/usr/bin/procstat"
+    }
+  ],
+  "follow_up_investigations": [
+    {
+      "ioc": {
+        "graph_name": "graph_11",
+        "node_uuid": "B9E12C94-3DBC-11E8-B8CE-15D78AC88FB6",
+        "node_type": "subject",
+        "label": "None procstat",
+        "confidence": null,
+        "source": "leader",
+        "event": "Subject executed procstat to enumerate system processes and opened multiple unknown files for reconnaissance",
+        "reason": "Discovery",
+        "related_ioc_uuid": "B04785D4-90EE-F75A-AE90-D0C3FAF7EB5E",
+        "related_ioc_label": "/usr/bin/procstat"
+      },
+      "story": {
+        "reason": "Command & Control",
+        "event": "Subject executed procstat to enumerate processes and opened multiple unknown files, establishing potential C2 communication channels",
+        "story": "The investigation reveals that the subject node executed /usr/bin/procstat to perform system reconnaissance by enumerating running processes, consistent with initial discovery activities. However, the temporal analysis shows this execution was immediately followed by the opening and reading of 10+ unknown files, indicating the reconnaissance data was being processed and potentially exfiltrated.\n\nThe pattern of multiple file operations following process enumeration suggests the attacker was establishing communication channels to relay the gathered intelligence back to a command and control server. The combination of process discovery with subsequent file I/O operations aligns with C2 beaconing behavior, where reconnaissance data is packaged and transmitted through established channels.\n\nThis activity represents the transition from initial discovery to active command and control operations, demonstrating how the attacker is maintaining persistence and communication with their infrastructure after gathering initial system intelligence.",
+        "related_ioc_uuid": "B04785D4-90EE-F75A-AE90-D0C3FAF7EB5E",
+        "related_ioc_label": "/usr/bin/procstat",
+        "new_clues": [
+          {
+            "node_uuid": "51110606-D232-9652-B2D2-3A7242968F8A",
+            "graph_name": "graph_11",
+            "label": "Unknown file accessed post-reconnaissance",
+            "reason": "Potential C2 data exfiltration channel - file was opened immediately after procstat execution"
+          },
+          {
+            "node_uuid": "26D41332-09C4-7255-8409-C52F1572ADD3",
+            "graph_name": "graph_11",
+            "label": "Unknown file read operation",
+            "reason": "Suspicious file read following reconnaissance, possibly reading C2 instructions or configuration"
+          },
+          {
+            "node_uuid": "76A739B1-A13E-FD50-BEA1-B218A0FD0400",
+            "graph_name": "graph_11",
+            "label": "Unknown communication file",
+            "reason": "One of multiple files opened in sequence, indicating coordinated C2 channel establishment"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "51110606-D232-9652-B2D2-3A7242968F8A",
+          "graph_name": "graph_11",
+          "label": "Unknown file accessed post-reconnaissance",
+          "reason": "Potential C2 data exfiltration channel - file was opened immediately after procstat execution"
+        },
+        {
+          "node_uuid": "26D41332-09C4-7255-8409-C52F1572ADD3",
+          "graph_name": "graph_11",
+          "label": "Unknown file read operation",
+          "reason": "Suspicious file read following reconnaissance, possibly reading C2 instructions or configuration"
+        },
+        {
+          "node_uuid": "76A739B1-A13E-FD50-BEA1-B218A0FD0400",
+          "graph_name": "graph_11",
+          "label": "Unknown communication file",
+          "reason": "One of multiple files opened in sequence, indicating coordinated C2 channel establishment"
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_11",
+        "node_uuid": "4AC4EED9-3D35-11E8-B8CE-15D78AC88FB6",
+        "node_type": "subject",
+        "label": "None ipfw",
+        "confidence": null,
+        "source": "leader",
+        "event": "Subject attempted to disable or modify the ipfw firewall system",
+        "reason": "Defense Evasion",
+        "related_ioc_uuid": "1633500B-D34B-8058-8BD3-ABB7D880915E",
+        "related_ioc_label": "None"
+      },
+      "story": {
+        "reason": "Delivery",
+        "event": "Subject executed command to disable ipfw firewall via file modification",
+        "story": "The investigation reveals that a subject entity identified as 'None ipfw' successfully executed a command or process that attempted to disable or modify the ipfw firewall system. This action represents the delivery mechanism through which the attacker established their initial foothold on the system.\n\nThe firewall modification attempt serves as a clear indicator of malicious intent, as legitimate administrative activities would typically follow established change management procedures rather than attempting to disable critical security controls. The timing and nature of this action suggest it was part of an orchestrated attack sequence designed to weaken the system's defenses before proceeding with further malicious activities.\n\nThis delivery phase represents the critical moment when the attacker's capabilities transitioned from external preparation to active execution within the target environment. The successful modification of firewall rules would have created the necessary conditions for subsequent attack stages, including command and control establishment and lateral movement.",
+        "related_ioc_uuid": "1633500B-D34B-8058-8BD3-ABB7D880915E",
+        "related_ioc_label": "None",
+        "new_clues": [
+          {
+            "node_uuid": "1633500B-D34B-8058-8BD3-ABB7D880915E",
+            "graph_name": "graph_11",
+            "label": "None",
+            "reason": "File entity likely contains the script or command used to disable ipfw; examining its contents and creation details may reveal delivery method and source"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "1633500B-D34B-8058-8BD3-ABB7D880915E",
+          "graph_name": "graph_11",
+          "label": "None",
+          "reason": "File entity likely contains the script or command used to disable ipfw; examining its contents and creation details may reveal delivery method and source"
+        }
+      ]
+    }
+  ],
+  "follow_up_clues": [
+    {
+      "alert": {
+        "graph_name": "graph_11",
+        "node_uuid": "51110606-D232-9652-B2D2-3A7242968F8A",
+        "node_type": "file",
+        "label": "None",
+        "predicted_class": "file::None",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "8A44F292-648B-7854-8B64-00F954785A79",
+          "behavioral_differences": [
+            "Target node shows broader process interaction (sshd, bash, wget, alpine, procstat) vs similar node's more limited process set",
+            "Similar node has additional benign processes (postmap, vi, basename, pw, cut, stty, pwd_mkdb, screen, csh, locale, ping, nginx, ipfw, links)",
+            "Both show high-frequency access patterns from system utilities (sleep, vmstat, top, head, date, lsof)"
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "None"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 3,
+          "differences": [
+            "Target node has much broader process interaction scope compared to label-matched references",
+            "References show limited interaction (cron, atrun, imapd, find, python2.7) while target interacts with 50+ system processes",
+            "All label-matched nodes show file closure patterns consistent with target's EVENT_CLOSE behavior"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "File accessed by standard system utilities: sleep (5245x), vmstat (2624x), top (1320x), head (1312x)",
+          "Mail system processes: smtpd, local, proxymap, anvil, trivial-rewrite, cleanup, imapd",
+          "User activity processes: sshd, bash, resizewin, fortune, alpine, wget",
+          "System administration: procstat, ls, ifconfig, grep, sudo, netstat, dmesg"
+        ],
+        "red_flags": [
+          "Investigator noted 'procstat execution before file open' but procstat appears among many other benign processes",
+          "No evidence of data exfiltration patterns or unusual process chains"
+        ],
+        "confidence": 0.85,
+        "notes": "The file exhibits normal system file behavior with broad access from legitimate system utilities and user processes. The high-frequency access patterns are consistent with system logs or configuration files. While the investigator flagged procstat activity, it appears in context with numerous other benign operations."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_11",
+        "node_uuid": "26D41332-09C4-7255-8409-C52F1572ADD3",
+        "node_type": "file",
+        "label": "None",
+        "predicted_class": "file::None",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "8A44F292-648B-7854-8B64-00F954785A79",
+          "behavioral_differences": [
+            "Target node has higher frequency of operations (2222 vmstat, 4440 sleep vs 10006 vmstat, 20014 sleep in similar node)",
+            "Similar node shows more diverse process interactions (sudo, vi, postmap, kill, cron) while target has more focused system monitoring processes",
+            "Both show identical pattern of OPEN/READ/CLOSE operations from system utilities"
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "None"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 2,
+          "differences": [
+            "Target shows extensive system monitoring operations while references show limited cron/atrun interactions",
+            "Target has broader process diversity than reference nodes which focus on cron/scheduled tasks"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Consistent OPEN/READ/CLOSE patterns from legitimate system utilities (vmstat, top, lsof, date)",
+          "No unusual process chains or privilege escalation patterns",
+          "Operations align with normal system monitoring and maintenance activities",
+          "High-frequency operations from vmstat/sleep/top suggest automated monitoring rather than malicious activity"
+        ],
+        "red_flags": [
+          "Investigator noted 'suspicious file read following reconnaissance' but no actual reconnaissance activity is visible in the node behavior",
+          "High frequency operations could be misinterpreted as excessive file access"
+        ],
+        "confidence": 0.85,
+        "notes": "The file appears to be a system file being monitored by legitimate system utilities. The high frequency of operations is consistent with automated monitoring scripts rather than malicious activity. The investigator's concern about reconnaissance appears unsupported by the actual behavioral evidence."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_11",
+        "node_uuid": "76A739B1-A13E-FD50-BEA1-B218A0FD0400",
+        "node_type": "file",
+        "label": "None",
+        "predicted_class": "file::None",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "F410BE96-4C0C-765E-8C4C-6F0E2E760020",
+          "behavioral_differences": [
+            "Target node has EVENT_OPEN->EVENT_CLOSE pattern with fewer total operations (4,824 vs 154,000+ in similar node)",
+            "Similar node shows broader subject diversity including cron, python2.7, and network-related processes",
+            "Both share core system processes: vmstat, sleep, top, lsof, sshd, bash"
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "None"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 2,
+          "differences": [
+            "Target node shows more diverse subject interactions than label references",
+            "References show simpler patterns (cron/atrun or single-subject opens)",
+            "Target's multi-process access pattern is more complex but consistent with system files"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "File accessed by legitimate system processes: vmstat, sleep, top, lsof, sshd, bash",
+          "No suspicious process interactions - all subjects are known system utilities",
+          "Temporal pattern shows sustained, regular access consistent with system monitoring",
+          "EVENT_OPEN->EVENT_CLOSE pattern indicates normal file operations"
+        ],
+        "red_flags": [
+          "Investigator noted 'coordinated C2 channel establishment' but evidence doesn't support this",
+          "No anomalous processes or network-related file operations observed"
+        ],
+        "confidence": 0.85,
+        "notes": "The file shows normal system file behavior accessed by multiple legitimate processes. The investigator's C2 suspicion appears unfounded based on the actual process interactions observed."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_11",
+        "node_uuid": "1633500B-D34B-8058-8BD3-ABB7D880915E",
+        "node_type": "file",
+        "label": "None",
+        "predicted_class": "file::None",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "05B4B80C-F68B-5F5A-8BF6-7DD7DA5FC848",
+          "behavioral_differences": [
+            "Target node has extensive interaction with multiple subjects (sh, dd, cp, lsof, python2.7, etc.) across OPEN/READ/WRITE/CLOSE events",
+            "Most similar node shows minimal activity with only lsof and syslogd interactions",
+            "Target has higher frequency operations (e.g., top * 1351, lsof * 1147) vs. similar node's single-digit event counts"
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "None"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 3,
+          "differences": [
+            "Target shows more diverse subject interactions compared to label peers",
+            "Target has higher frequency operations and broader event types (OPEN, READ, WRITE, CLOSE)",
+            "Label peers show simpler patterns (mainly EVENT_CLOSE from cron/atrun/imapd)"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "File accessed by multiple legitimate system utilities: sh, dd, cp, lsof, python2.7, sshd, ps, awk",
+          "Operations follow normal file access patterns (OPEN→READ→CLOSE, OPEN→WRITE→CLOSE)",
+          "No suspicious process chains or anomalous execution patterns observed",
+          "All interacting subjects are standard system components"
+        ],
+        "red_flags": [
+          "None - the investigator's suspicion about 'script to disable ipfw' is not supported by the observed behavior"
+        ],
+        "confidence": 0.85,
+        "notes": "While the file shows high activity levels, all interactions are with legitimate system utilities. The pattern resembles a system file being monitored or accessed by various system maintenance processes rather than malicious activity."
+      },
+      "stored_ioc": null
+    }
+  ]
+}

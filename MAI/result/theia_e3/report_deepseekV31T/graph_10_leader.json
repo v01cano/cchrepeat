@@ -1,0 +1,1249 @@
+{
+  "graph_name": "graph_10",
+  "assessment": {
+    "attack_story": "The attack began with reconnaissance activities from suspicious binaries like unity-2d-panel and a malicious Firefox download, which scanned system files. Weaponization involved multiple malicious executables ('clean', 'crashreporter') being deployed from the Downloads folder. These executables established C2 channels to 161.116.88.72, performed privilege escalation via sudo/udev manipulation, and exfiltrated sensitive data including /etc/passwd and admin profiles before deleting themselves for evasion.",
+    "phase_assignments": [
+      {
+        "node_uuid": "27071100-0000-0000-0000-000000000020",
+        "phase": "Reconnaissance",
+        "evidence": "Suspicious network reconnaissance from legitimate system binary unity-2d-panel"
+      },
+      {
+        "node_uuid": "5818FF2A-0000-0000-0000-000000000020",
+        "phase": "Reconnaissance",
+        "evidence": "Malicious Firefox binary read /etc/passwd and /etc/group files"
+      },
+      {
+        "node_uuid": "D0187D2D-0000-0000-0000-000000000020",
+        "phase": "Weaponization",
+        "evidence": "Suspicious executable 'clean' deleted after establishing outbound connection"
+      },
+      {
+        "node_uuid": "00061000-0000-0000-0000-000000000020",
+        "phase": "Weaponization",
+        "evidence": "Python 2.7 spawned 10 clones for automated malicious execution"
+      },
+      {
+        "node_uuid": "E913141F-0000-0000-0000-000000000020",
+        "phase": "Weaponization",
+        "evidence": "Crashreporter binary executed from Downloads, spawned multiple instances"
+      },
+      {
+        "node_uuid": "32142B1F-0000-0000-0000-000000000020",
+        "phase": "Delivery",
+        "evidence": "Crashreporter spawned from untrusted Downloads location"
+      },
+      {
+        "node_uuid": "81169128-0000-0000-0000-000000000020",
+        "phase": "Delivery",
+        "evidence": "Malicious crashreporter executed after being spawned by suspicious Firefox"
+      },
+      {
+        "node_uuid": "A413041F-0000-0000-0000-000000000020",
+        "phase": "Exploitation",
+        "evidence": "Crashreporter performed network connection and executed dbus-launch"
+      },
+      {
+        "node_uuid": "EB13141F-0000-0000-0000-000000000020",
+        "phase": "Exploitation",
+        "evidence": "Crashreporter spawned D-Bus launcher after network connection"
+      },
+      {
+        "node_uuid": "0758775E-0000-0000-0000-000000000020",
+        "phase": "Privilege Escalation",
+        "evidence": "Sudo modified kernel memory and spawned bash with elevated privileges"
+      },
+      {
+        "node_uuid": "3B010E00-0000-0000-0000-000000000020",
+        "phase": "Privilege Escalation",
+        "evidence": "Upstart-udev-bridge exploited via LOCAL socket for privilege escalation"
+      },
+      {
+        "node_uuid": "6818A92B-0000-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "'clean' established C2 to 161.116.88.72 over HTTP"
+      },
+      {
+        "node_uuid": "8018A52C-0000-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Deleted 'clean' established outbound connection to suspicious IP"
+      },
+      {
+        "node_uuid": "0A00063C-D141-0A00-063C-000000000040",
+        "phase": "Command & Control",
+        "evidence": "/bin/bash established covert Netlink socket communication"
+      },
+      {
+        "node_uuid": "6D18C82B-0000-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "'clean' exfiltrated /etc/passwd data then deleted itself"
+      },
+      {
+        "node_uuid": "D1187E2D-0000-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "'clean' executed network exfiltration after system directory access"
+      },
+      {
+        "node_uuid": "1A20AE30-0000-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "Admin profile exfiltrated to 161.116.88.72 over HTTP"
+      },
+      {
+        "node_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+        "phase": "Actions on Objectives",
+        "evidence": "Outbound HTTP connection from 'clean' indicating data exfiltration"
+      },
+      {
+        "node_uuid": "7E18A32C-0000-0000-0000-000000000020",
+        "phase": "Defense Evasion",
+        "evidence": "'clean' deleted itself to hide evidence after execution"
+      },
+      {
+        "node_uuid": "26200C31-0000-0000-0000-000000000020",
+        "phase": "Defense Evasion",
+        "evidence": "Profile file deleted after exfiltration to external IP"
+      },
+      {
+        "node_uuid": "FB1F9E30-0000-0000-0000-000000000020",
+        "phase": "Lateral Movement",
+        "evidence": "'profile' binary established C2 while spawning deleted instances"
+      },
+      {
+        "node_uuid": "79188C2C-0000-0000-0000-000000000020",
+        "phase": "Lateral Movement",
+        "evidence": "'clean' cloned itself, accessed /root directory before connection"
+      },
+      {
+        "node_uuid": "7D18A12C-0000-0000-0000-000000000020",
+        "phase": "Lateral Movement",
+        "evidence": "'clean' accessed /root/Documents before network connection"
+      }
+    ],
+    "missing_phases": [
+      {
+        "phase": "Installation",
+        "hypothesis": "No clear evidence of persistence mechanisms or backdoor installation; attacker may have used fileless techniques or the malware was cleaned up before persistence was established"
+      },
+      {
+        "phase": "Weaponization",
+        "hypothesis": "While weaponization is partially covered, the initial payload delivery method (e.g., phishing attachment, drive-by download) is not clearly identified"
+      }
+    ],
+    "follow_up_requests": [
+      {
+        "phase": "Delivery",
+        "node_uuid": "5818FF2A-0000-0000-0000-000000000020",
+        "reason": "Investigate how the malicious Firefox binary was initially delivered to the Downloads folder"
+      },
+      {
+        "phase": "Installation",
+        "node_uuid": "0758775E-0000-0000-0000-000000000020",
+        "reason": "Check for persistence mechanisms or scheduled tasks created by the sudo privilege escalation"
+      },
+      {
+        "phase": "Command & Control",
+        "node_uuid": "0A00063C-D141-0A00-063C-000000000040",
+        "reason": "Investigate the purpose and content of Netlink socket communications for additional C2 channels"
+      },
+      {
+        "phase": "Weaponization",
+        "node_uuid": "00061000-0000-0000-0000-000000000020",
+        "reason": "Analyze the Python script content and SaltStack module access for weaponization details"
+      }
+    ],
+    "false_iocs": []
+  },
+  "final_iocs": [
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "4E18B22A-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "0758775E-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/usr/bin/sudo",
+      "confidence": null,
+      "source": "leader",
+      "event": "Sudo process modified kernel parameters and established persistent shell access via terminal device",
+      "reason": "Installation",
+      "related_ioc_uuid": "0658775E-0000-0000-0000-000000000020",
+      "related_ioc_label": "/bin/bash"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "00061000-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/usr/bin/python2.7",
+      "confidence": null,
+      "source": "leader",
+      "event": "Python 2.7 process weaponized to spawn 10 identical clones in rapid succession, indicating automated malicious script deployment",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "D310331C-0000-0000-0000-000000000020",
+      "related_ioc_label": "/usr/bin/python2.7"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "D0187D2D-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious executable file '/home/admin/clean' was deleted after establishing outbound network connection to external IP",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "6D18C82B-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'clean' exfiltrated data to a remote IP after reading sensitive system file /etc/passwd, then deleted itself to evade detection.",
+      "reason": "Actions on Objectives",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "32142B1F-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/crashreporter",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious crashreporter process spawned from untrusted Downloads location and established network communication",
+      "reason": "Execution",
+      "related_ioc_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+      "related_ioc_label": "LOCAL:0->NA:0"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "81169128-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/crashreporter",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious crashreporter binary executed network communication and system reconnaissance after being spawned by suspicious Firefox binary",
+      "reason": "Execution",
+      "related_ioc_uuid": "80169128-0000-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "A413041F-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/crashreporter",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious crashreporter executable launched from Downloads folder, performed network connection and executed dbus-launch",
+      "reason": "Execution",
+      "related_ioc_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+      "related_ioc_label": "LOCAL:0->NA:0"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "FB1F9E30-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malware profile binary executed and established C2 communication while spawning multiple deleted process instances",
+      "reason": "Lateral Movement",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "D1187E2D-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious binary '/home/admin/clean' executed network exfiltration to external IP after process cloning and system directory access",
+      "reason": "Actions on Objectives",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "8018A52C-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted binary 'clean' established outbound connection to suspicious IP 161.116.88.72:80 after file system reconnaissance",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "E913141F-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/crashreporter",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious crashreporter binary executed from Downloads directory, spawned multiple instances and performed system reconnaissance",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "E813141F-0000-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "6818A92B-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious process /home/admin/clean established C2 communication with external IP 161.116.88.72 over HTTP while spawning multiple deleted clones",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "79188C2C-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious process '/home/admin/clean' executed, cloned itself, accessed /root directory, and established outbound network connection before being deleted",
+      "reason": "Lateral Movement",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "29202531-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Compromised admin profile deleted after sensitive data exfiltration",
+      "reason": "Lateral Movement",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "27071100-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/usr/bin/unity-2d-panel",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious network reconnaissance activity from a legitimate system binary",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+      "related_ioc_label": "LOCAL:0->NA:0"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "3B010E00-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/sbin/upstart-udev-bridge",
+      "confidence": null,
+      "source": "leader",
+      "event": "Upstart-udev-bridge process engaged in suspicious network communication via LOCAL socket, potentially exploiting udev subsystem for privilege escalation",
+      "reason": "Privilege Escalation",
+      "related_ioc_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+      "related_ioc_label": "LOCAL:0->NA:0"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "D618C22D-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious deletion of a system cleaning script after accessing shared system directories",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "6818A92B-0000-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/clean"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "7E18A32C-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious executable 'clean' was executed from /home/admin/ directory and subsequently deleted to hide evidence",
+      "reason": "Defense Evasion",
+      "related_ioc_uuid": "6818A92B-0000-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/clean"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "1A20AE30-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted user profile file was exfiltrated to external IP address 161.116.88.72 over HTTP",
+      "reason": "Exfiltration",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "78188B2C-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "A suspicious process 'clean' was deleted after establishing an outbound connection to a remote IP, indicating potential cleanup after data exfiltration.",
+      "reason": "Lateral Movement",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "8718032D-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted executable 'clean' established network connection to external IP before removal",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "CE186C2D-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious executable 'clean' was created in admin's home directory, executed to establish outbound C2 communication, then deleted to evade detection",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "7F18A52C-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Process '/home/admin/clean' deleted after establishing an outbound network connection to a remote IP, indicating potential cleanup after data exfiltration or payload delivery.",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "84169128-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/crashreporter",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious Firefox crashreporter binary executed from Downloads directory and initiated network communication",
+      "reason": "Execution",
+      "related_ioc_uuid": "FEFFFFFF-0000-FFFF-FFFF-000000000040",
+      "related_ioc_label": "LOCAL:0->NA:0"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "A213041F-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/crashreporter",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious crashreporter binary executed from suspicious Downloads location, spawned multiple child processes and performed system reconnaissance",
+      "reason": "Execution",
+      "related_ioc_uuid": "A113041F-0000-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "EB13141F-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/crashreporter",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious Firefox crashreporter binary executed from Downloads directory, performed network connection and spawned D-Bus launcher",
+      "reason": "Execution",
+      "related_ioc_uuid": "0100D00F-7001-1C00-0000-00004867BF18",
+      "related_ioc_label": "/usr/bin/dbus-launch"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "6918A92B-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious process '/home/admin/clean' established outbound network communication to suspicious external IP while attempting to gather system information",
+      "reason": "Command & Control",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "8318AC2C-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject '/home/admin/clean (deleted)' executed network communication to a remote IP after cloning itself and accessing system directory /etc, indicating potential C2 activity.",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "7D18A12C-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious process '/home/admin/clean' executed, cloned itself, accessed sensitive directory /root/Documents, then established outbound network connection before being deleted",
+      "reason": "Lateral Movement",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "1B20AF30-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Sensitive profile data deleted after outbound network transfer to suspicious external IP",
+      "reason": "Lateral Movement/Data Exfiltration",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "8118AB2C-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious executable '/home/admin/clean' was executed, established outbound C2 connection, then deleted to cover tracks",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "26200C31-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious process deleted its profile file after exfiltrating data to external IP",
+      "reason": "Defense Evasion",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "7B18A02C-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/clean (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "A deleted executable '/home/admin/clean' was cloned and then used to send network traffic to a remote IP address.",
+      "reason": "Lateral Movement",
+      "related_ioc_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45226->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "A113041F-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Firefox binary executed from suspicious Downloads location, spawned crash reporter processes, and wrote crash data to Firefox profile",
+      "reason": "Execution",
+      "related_ioc_uuid": "A213041F-0000-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/crashreporter"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "node_type": "netflow",
+      "label": "128.55.12.110:45668->161.116.88.72:80",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspected data exfiltration of admin profile information to external IP 161.116.88.72 via HTTP",
+      "reason": "Exfiltration",
+      "related_ioc_uuid": "1A20AE30-0000-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/profile (deleted)"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "D241214E-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/usr/bin/sudo",
+      "confidence": null,
+      "source": "leader",
+      "event": "Sudo process modified kernel memory parameters and spawned bash shell with elevated privileges",
+      "reason": "Privilege Escalation",
+      "related_ioc_uuid": "D141214E-0000-0000-0000-000000000020",
+      "related_ioc_label": "/bin/bash"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "80370C6E-AAB0-A174-5848-500000000040",
+      "node_type": "netflow",
+      "label": "128.55.12.110:45226->161.116.88.72:80",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious process /home/admin/clean established outbound HTTP connection to external IP 161.116.88.72 after receiving data, indicating potential data exfiltration",
+      "reason": "Exfiltration",
+      "related_ioc_uuid": "6818A92B-0000-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/clean"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "1A06D3A8-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/usr/bin/python2.7",
+      "confidence": null,
+      "source": "leader",
+      "event": "Python interpreter spawning child process and accessing SaltStack infrastructure files for potential command execution",
+      "reason": "Execution",
+      "related_ioc_uuid": "0100D00F-8783-1E00-0000-0000FA6F3D28",
+      "related_ioc_label": "/usr/lib/python2.7/dist-packages/salt/modules"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "D141214E-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/bin/bash",
+      "confidence": null,
+      "source": "leader",
+      "event": "/bin/bash spawned by SSH session executed sudo to gain elevated privileges",
+      "reason": "Privilege Escalation",
+      "related_ioc_uuid": "D241214E-0000-0000-0000-000000000020",
+      "related_ioc_label": "/usr/bin/sudo"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "2F142B1F-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/crashreporter",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious crashreporter binary executed from non-standard Firefox download location, spawning clones and gathering system information",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "2E142B1F-0000-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "5818FF2A-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious Firefox binary delivered to Downloads folder via suspicious download activity",
+      "reason": "Delivery",
+      "related_ioc_uuid": "4E18B22A-0000-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_10",
+      "node_uuid": "0A00063C-D141-0A00-063C-000000000040",
+      "node_type": "netflow",
+      "label": "NETLINK:16849->NETLINK:0",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious /bin/bash process established Netlink socket communication (PID 16849) for covert C2 channel",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "D141214E-0000-0000-0000-000000000020",
+      "related_ioc_label": "/bin/bash"
+    }
+  ],
+  "follow_up_investigations": [
+    {
+      "ioc": {
+        "graph_name": "graph_10",
+        "node_uuid": "5818FF2A-0000-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/home/admin/Downloads/firefox/firefox",
+        "confidence": null,
+        "source": "leader",
+        "event": "Malicious Firefox binary executed from Downloads folder, performed system reconnaissance by reading /etc/passwd and /etc/group files, then exfiltrated data to external IP",
+        "reason": "Reconnaissance",
+        "related_ioc_uuid": "80370C6E-42AD-9299-4497-500000000040",
+        "related_ioc_label": "128.55.12.110:44354->146.153.68.151:80"
+      },
+      "story": {
+        "reason": "Delivery",
+        "event": "Malicious Firefox binary delivered to Downloads folder via suspicious download activity",
+        "story": "The malicious Firefox binary located at /home/admin/Downloads/firefox/firefox represents the delivery phase of the attack chain. This executable was placed in the user's Downloads folder, which is a common location for initial payload delivery through social engineering or drive-by downloads. The binary's presence in a non-standard Firefox installation path (/Downloads/firefox/) rather than system application directories is highly suspicious and indicative of malware delivery.\n\nThe delivery mechanism likely involved user interaction, such as clicking a malicious link or downloading a trojanized application masquerading as legitimate Firefox software. The fact that this binary subsequently performed reconnaissance activities (reading /etc/passwd and /etc/group) and exfiltrated data confirms its malicious nature. The delivery vector successfully bypassed initial detection by leveraging a trusted application name and user-accessible directory.",
+        "related_ioc_uuid": "4E18B22A-0000-0000-0000-000000000020",
+        "related_ioc_label": "/home/admin/Downloads/firefox/firefox",
+        "new_clues": [
+          {
+            "node_uuid": "0100D00F-74C4-0600-0000-0000BA7B1101",
+            "graph_name": "graph_10",
+            "label": "/home/admin",
+            "reason": "Investigate user home directory for additional download artifacts, browser history, or other files that may reveal the initial delivery vector"
+          },
+          {
+            "node_uuid": "4E18B22A-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/home/admin/Downloads/firefox/firefox",
+            "reason": "Analyze the binary's metadata, creation timestamp, and parent process to determine delivery method and timeline"
+          }
+        ],
+        "confidence": 0.95
+      },
+      "new_clues": [
+        {
+          "node_uuid": "0100D00F-74C4-0600-0000-0000BA7B1101",
+          "graph_name": "graph_10",
+          "label": "/home/admin",
+          "reason": "Investigate user home directory for additional download artifacts, browser history, or other files that may reveal the initial delivery vector"
+        },
+        {
+          "node_uuid": "4E18B22A-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/home/admin/Downloads/firefox/firefox",
+          "reason": "Analyze the binary's metadata, creation timestamp, and parent process to determine delivery method and timeline"
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_10",
+        "node_uuid": "0758775E-0000-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/usr/bin/sudo",
+        "confidence": null,
+        "source": "leader",
+        "event": "Sudo process modified kernel memory parameters and spawned bash shell while accessing sensitive system files",
+        "reason": "Privilege Escalation",
+        "related_ioc_uuid": "0658775E-0000-0000-0000-000000000020",
+        "related_ioc_label": "/bin/bash"
+      },
+      "story": {
+        "reason": "Installation",
+        "event": "Sudo process modified kernel parameters and established persistent shell access via terminal device",
+        "story": "The /usr/bin/sudo process demonstrated clear installation phase behavior by modifying system kernel parameters through /proc/sys/vm/dirty_ratio, which can be used to optimize system performance for malicious activities or disable security features. The process then established persistent access by writing to /dev/pts/2, indicating terminal session control, and spawned a bash shell that could serve as a backdoor.\n\nThe sequence shows the attacker leveraging elevated privileges to modify system configuration while simultaneously creating an execution environment through the bash shell. The access to sensitive files like /etc/passwd and system libraries suggests the attacker was preparing the system for ongoing access and potential further exploitation.\n\nThis installation activity follows the initial privilege escalation and establishes the foothold necessary for maintaining persistent access to the compromised system, characteristic of the installation phase in the cyber kill chain.",
+        "related_ioc_uuid": "0658775E-0000-0000-0000-000000000020",
+        "related_ioc_label": "/bin/bash",
+        "new_clues": [
+          {
+            "node_uuid": "0B000000-0500-0000-0000-000000000000",
+            "graph_name": "graph_10",
+            "label": "/dev/pts/2",
+            "reason": "Terminal device used for persistent shell access; should be checked for ongoing malicious activity and session persistence"
+          },
+          {
+            "node_uuid": "03000000-4820-0000-0000-000000000000",
+            "graph_name": "graph_10",
+            "label": "/proc/sys/vm/dirty_ratio",
+            "reason": "Kernel parameter modification indicates system tuning for malicious purposes; check for other system parameter changes"
+          },
+          {
+            "node_uuid": "0100D00F-AA00-1C00-0000-0000488A1C0C",
+            "graph_name": "graph_10",
+            "label": "/sbin/sysctl",
+            "reason": "System control utility execution suggests broader system configuration changes beyond the observed dirty_ratio modification"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "0B000000-0500-0000-0000-000000000000",
+          "graph_name": "graph_10",
+          "label": "/dev/pts/2",
+          "reason": "Terminal device used for persistent shell access; should be checked for ongoing malicious activity and session persistence"
+        },
+        {
+          "node_uuid": "03000000-4820-0000-0000-000000000000",
+          "graph_name": "graph_10",
+          "label": "/proc/sys/vm/dirty_ratio",
+          "reason": "Kernel parameter modification indicates system tuning for malicious purposes; check for other system parameter changes"
+        },
+        {
+          "node_uuid": "0100D00F-AA00-1C00-0000-0000488A1C0C",
+          "graph_name": "graph_10",
+          "label": "/sbin/sysctl",
+          "reason": "System control utility execution suggests broader system configuration changes beyond the observed dirty_ratio modification"
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_10",
+        "node_uuid": "0A00063C-D141-0A00-063C-000000000040",
+        "node_type": "netflow",
+        "label": "NETLINK:16849->NETLINK:0",
+        "confidence": null,
+        "source": "leader",
+        "event": "Malicious process /bin/bash establishing covert communication channel via Netlink sockets",
+        "reason": "Command and Control",
+        "related_ioc_uuid": "D141214E-0000-0000-0000-000000000020",
+        "related_ioc_label": "/bin/bash"
+      },
+      "story": {
+        "reason": "Command and Control",
+        "event": "Malicious /bin/bash process established Netlink socket communication (PID 16849) for covert C2 channel",
+        "story": "The Netlink socket connection from PID 16849 to the kernel (NETLINK:0) represents a sophisticated command and control channel established by the compromised /bin/bash process. Netlink sockets, typically used for kernel-user space communication, are being abused here to create a stealthy communication pathway that bypasses traditional network monitoring tools.\n\nThis covert channel allows the attacker to maintain persistent control over the compromised system while evading detection. The bidirectional communication pattern (RECVMSG to SENDTO) indicates active data exchange between the malicious process and the attacker's infrastructure, potentially transmitting stolen data or receiving new commands.\n\nThe use of Netlink sockets for C2 is particularly concerning as it operates at a lower level than standard network sockets, making it harder to detect with conventional security controls. The connection to PID 0 (kernel) suggests the malware may be attempting to manipulate kernel parameters or establish rootkit-like capabilities.",
+        "related_ioc_uuid": "D141214E-0000-0000-0000-000000000020",
+        "related_ioc_label": "/bin/bash",
+        "new_clues": [
+          {
+            "node_uuid": "D141214E-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/bin/bash",
+            "reason": "Source process responsible for establishing the Netlink C2 channel; requires investigation of process ancestry and execution context"
+          },
+          {
+            "node_uuid": "0A00063C-D141-0A00-063C-000000000040",
+            "graph_name": "graph_10",
+            "label": "NETLINK:16849->NETLINK:0",
+            "reason": "Investigate additional Netlink socket communications and associated process activities for complete C2 pattern analysis"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "D141214E-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/bin/bash",
+          "reason": "Source process responsible for establishing the Netlink C2 channel; requires investigation of process ancestry and execution context"
+        },
+        {
+          "node_uuid": "0A00063C-D141-0A00-063C-000000000040",
+          "graph_name": "graph_10",
+          "label": "NETLINK:16849->NETLINK:0",
+          "reason": "Investigate additional Netlink socket communications and associated process activities for complete C2 pattern analysis"
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_10",
+        "node_uuid": "00061000-0000-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/usr/bin/python2.7",
+        "confidence": null,
+        "source": "leader",
+        "event": "Python 2.7 process spawned 10 identical clones in rapid succession, indicating automated script execution for malicious purposes",
+        "reason": "Weaponization",
+        "related_ioc_uuid": "D310331C-0000-0000-0000-000000000020",
+        "related_ioc_label": "/usr/bin/python2.7"
+      },
+      "story": {
+        "reason": "Weaponization",
+        "event": "Python 2.7 process weaponized to spawn 10 identical clones in rapid succession, indicating automated malicious script deployment",
+        "story": "The /usr/bin/python2.7 process exhibited clear weaponization behavior when it spawned 10 identical clones in rapid succession. This pattern is highly indicative of automated script execution designed for malicious purposes, as legitimate Python processes typically don't create multiple identical instances simultaneously.\n\nThe timing and volume of these clone events suggest this Python interpreter was weaponized to execute a malicious payload that requires parallel processing or redundancy. The rapid succession of spawns points to automated orchestration rather than manual user intervention, aligning with weaponization tactics where adversaries prepare and deploy their tools for attack execution.\n\nThis weaponized Python process represents a critical stage in the attack chain, where the adversary has transformed their malicious code into an executable format using Python 2.7 as the delivery mechanism. The identical nature of all clones suggests they're executing the same malicious script, potentially for distributed tasks like scanning, exploitation, or data exfiltration.",
+        "related_ioc_uuid": "D310331C-0000-0000-0000-000000000020",
+        "related_ioc_label": "/usr/bin/python2.7",
+        "new_clues": [
+          {
+            "node_uuid": "D310331C-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/usr/bin/python2.7",
+            "reason": "Primary clone instance that may contain command-line arguments or script paths revealing the weaponized payload"
+          },
+          {
+            "node_uuid": "71285338-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/usr/bin/python2.7",
+            "reason": "Additional clone that may show network connections or file accesses indicating the weapon's target or purpose"
+          },
+          {
+            "node_uuid": "B8316346-0000-0000-0000-000000000020",
+            "graph_name": "graph_10",
+            "label": "/usr/bin/python2.7",
+            "reason": "Clone process that might reveal SaltStack module interactions or configuration management exploitation"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "D310331C-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/usr/bin/python2.7",
+          "reason": "Primary clone instance that may contain command-line arguments or script paths revealing the weaponized payload"
+        },
+        {
+          "node_uuid": "71285338-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/usr/bin/python2.7",
+          "reason": "Additional clone that may show network connections or file accesses indicating the weapon's target or purpose"
+        },
+        {
+          "node_uuid": "B8316346-0000-0000-0000-000000000020",
+          "graph_name": "graph_10",
+          "label": "/usr/bin/python2.7",
+          "reason": "Clone process that might reveal SaltStack module interactions or configuration management exploitation"
+        }
+      ]
+    }
+  ],
+  "follow_up_clues": [
+    {
+      "alert": {
+        "graph_name": "graph_10",
+        "node_uuid": "0100D00F-74C4-0600-0000-0000BA7B1101",
+        "node_type": "file",
+        "label": "/home/admin",
+        "predicted_class": "file::/home/admin",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 3,
+          "differences": [
+            "Target shows EVENT_OPEN connections to firefox downloads and bash, while references show bash and ionice connections",
+            "All references maintain EVENT_OPEN patterns with system utilities similar to target"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Target node /home/admin has EVENT_OPEN relationships with bash (normal shell activity) and firefox downloads (common browser behavior)",
+          "Reference nodes from benign graphs show similar EVENT_OPEN patterns with bash and system utilities",
+          "No evidence of unusual file access patterns or suspicious file types"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "The investigator's reason suggests looking for delivery vectors, but current evidence shows only normal user home directory activity with browser downloads and shell usage. No anomalous file operations or suspicious artifacts detected in the available data."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_10",
+        "node_uuid": "4E18B22A-0000-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/home/admin/Downloads/firefox/firefox",
+        "predicted_class": "subject::/home/admin/Downloads/firefox/firefox",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A (FAISS unavailable)",
+          "behavioral_differences": [
+            "Cannot perform FAISS comparison due to missing dependencies"
+          ],
+          "verdict": "N/A"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 1,
+          "differences": [
+            "Target connects to external IP (146.153.68.151:80) vs reference connects to LOCAL:0->NA:0",
+            "Target has 11 self-clones vs reference has 2 self-clones",
+            "Target lacks library file operations (/lib/, /usr/lib/) that reference exhibits",
+            "Target has /dev/urandom access not seen in reference"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Network connection to external IP 146.153.68.151:80 via EVENT_CONNECT and EVENT_SENDTO",
+          "Excessive self-cloning (11 instances) compared to reference (2 instances)",
+          "Missing typical browser library loading behavior (no /lib/, /usr/lib/ file operations)",
+          "Access to /dev/urandom for entropy generation"
+        ],
+        "red_flags": [
+          "Suspicious network communication pattern for a browser binary",
+          "Unusual process replication behavior",
+          "Absence of normal browser initialization sequences",
+          "Binary location in Downloads folder suggests possible download/execution scenario"
+        ],
+        "confidence": 0.75,
+        "notes": "The Firefox binary exhibits network behavior and process patterns inconsistent with benign references. The combination of external network connections, excessive self-cloning, and missing library operations suggests potentially malicious activity, though some behavior could be explained by different Firefox versions or configurations."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_10",
+        "node_uuid": "4E18B22A-0000-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/home/admin/Downloads/firefox/firefox",
+        "confidence": 0.75,
+        "source": "analyst::clue",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_10",
+        "node_uuid": "0B000000-0500-0000-0000-000000000000",
+        "node_type": "file",
+        "label": "/dev/pts/2",
+        "predicted_class": "file::/dev/pts/2",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A (FAISS unavailable)",
+          "behavioral_differences": [
+            "Cannot perform FAISS comparison due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 0,
+          "differences": [
+            "Target node shows multiple interactive processes (gnome-terminal, bash, sshd, sudo, dash) accessing /dev/pts/2",
+            "Reference node shows only system init process accessing /dev/pts/2",
+            "Target has bidirectional read/write operations, reference has basic open/write pattern"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Normal terminal usage pattern: /dev/pts/2 accessed by legitimate terminal applications (gnome-terminal, bash)",
+          "Expected SSH session behavior: sshd process has 63 read/write operations indicating active terminal session",
+          "Standard privilege escalation: sudo usage consistent with administrative tasks",
+          "Bidirectional I/O pattern matches legitimate terminal device usage"
+        ],
+        "red_flags": [
+          "Investigator noted 'persistent shell access' but behavior matches legitimate multi-user terminal sessions"
+        ],
+        "confidence": 0.85,
+        "notes": "The behavioral differences from the single reference node reflect normal variations in terminal usage patterns rather than malicious activity. The presence of multiple legitimate processes (sshd, bash, gnome-terminal) accessing the pseudo-terminal is expected in multi-user or development environments."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_10",
+        "node_uuid": "03000000-4820-0000-0000-000000000000",
+        "node_type": "file",
+        "label": "/proc/sys/vm/dirty_ratio",
+        "predicted_class": "file::/proc/sys/vm/dirty_ratio",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "Target has additional EVENT_OPEN and EVENT_READ from /bin/bash not present in reference",
+            "Reference shows EVENT_WRITE from /usr/bin/sudo while target shows EVENT_OPEN from same subject"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Both target and reference show /proc/sys/vm/dirty_ratio accessed by /usr/bin/sudo via EVENT_OPEN",
+          "Reference node shows EVENT_WRITE from sudo, indicating parameter modification in benign context",
+          "Target's additional bash interactions are consistent with legitimate system administration"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "The investigator's suspicion of 'kernel parameter modification for malicious purposes' is not supported by the evidence. Both benign reference and target show similar sudo interactions with this system file, which is commonly accessed during legitimate system tuning. The presence of bash interactions suggests scripted administration rather than malicious activity."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_10",
+        "node_uuid": "0100D00F-AA00-1C00-0000-0000488A1C0C",
+        "node_type": "file",
+        "label": "/sbin/sysctl",
+        "predicted_class": "file::/sbin/sysctl",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A (FAISS unavailable)",
+          "behavioral_differences": [
+            "Cannot perform FAISS comparison due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "No substantive differences found - both nodes show identical execution patterns via sudo and bash"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Target node /sbin/sysctl executed by /bin/bash and /usr/bin/sudo (4 instances each)",
+          "Reference node graph_9::/sbin/sysctl shows identical execution pattern via same subjects",
+          "Execution pattern matches legitimate system administration activity"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "The investigator's concern about 'broader system configuration changes' is speculative without evidence of actual anomalous sysctl parameters being modified. The execution pattern itself is consistent with normal administrative use."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_10",
+        "node_uuid": "D310331C-0000-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/usr/bin/python2.7",
+        "predicted_class": "subject::/usr/bin/python2.7",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A (unavailable)",
+          "behavioral_differences": [
+            "FAISS search unavailable - no comparison possible"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "Target shows minimal salt-related file access: /var/cache/salt/minion/extmods/modules, /usr/lib/python2.7/dist-packages/salt/modules",
+            "Reference shows extensive package management activity (apt/dpkg) with network communication",
+            "Target lacks network connectivity events present in reference (CONNECT, SENDTO, RECVMSG)",
+            "Target shows simpler clone-execute pattern without package management complexity"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Target node exhibits basic Python interpreter behavior: cloning itself, opening standard files (/dev/null, /dev/urandom)",
+          "Salt-related file access is consistent with legitimate SaltStack minion operations",
+          "No suspicious command execution, network communication, or file modification patterns",
+          "Behavior is simpler but within expected bounds for Python interpreter execution"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "The investigator's concern about 'weaponized payload' appears speculative. The observed behavior shows standard Python interpreter operations with legitimate SaltStack configuration access. The differences from the reference node reflect different use cases (system administration vs. package management) rather than malicious activity."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_10",
+        "node_uuid": "71285338-0000-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/usr/bin/python2.7",
+        "predicted_class": "subject::/usr/bin/python2.7",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS unavailable - no comparison possible"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "Target shows only basic file operations (OPEN/READ) on Python/Salt-related files",
+            "Reference shows extensive network activity (CONNECT/SENDTO/RECVMSG) and package management operations"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Target node exhibits minimal file operations: OPEN on /dev/null, /dev/urandom, and Salt module directories",
+          "READ operation only on /dev/urandom for entropy generation",
+          "CLONE operation creates another Python process (typical Python behavior)",
+          "No network activity, process execution, or suspicious file writes observed"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "The target's behavior represents a subset of legitimate Python/Salt operations. The absence of network activity and extensive file operations compared to the reference suggests this may be an early-stage or idle Salt minion process rather than malicious activity."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_10",
+        "node_uuid": "B8316346-0000-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/usr/bin/python2.7",
+        "predicted_class": "subject::/usr/bin/python2.7",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "FAISS unavailable",
+          "behavioral_differences": [
+            "Cannot perform FAISS comparison due to missing dependencies/embeddings"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 3,
+          "differences": [
+            "Target node shows SaltStack-specific file access patterns (/var/cache/salt/minion/extmods/modules, /usr/lib/python2.7/dist-packages/salt/modules) while references show apt/package management patterns",
+            "Target has simpler behavior with only CLONE and OPEN events vs. references showing network connections and extensive file operations"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Target node exhibits legitimate SaltStack minion behavior: accessing module directories and configuration files",
+          "CLONE event to spawn another python process is normal for Python applications",
+          "OPEN events on /dev/null and /dev/urandom are standard for process initialization",
+          "No suspicious network connections, privilege escalation, or unusual file modifications observed"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "The investigator's concern about 'SaltStack module interactions' describes legitimate configuration management activity, not exploitation. The behavior is consistent with a Salt minion process loading modules and inspecting system state."
+      },
+      "stored_ioc": null
+    }
+  ]
+}

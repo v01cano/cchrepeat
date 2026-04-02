@@ -1,0 +1,988 @@
+{
+  "graph_name": "graph_6",
+  "assessment": {
+    "attack_story": "The attack began with reconnaissance activities where the 'links' browser process conducted DNS queries to suspicious IPs (128.55.12.10) and port scanning (13.37.4.3:1). Weaponization occurred through creation of malicious files (/tmp/periodic.HC2Z3771oA, /home/user/.links/links.h0) and testing delivery mechanisms (port 1 connections). The attack was delivered via the nginx web server, which created and executed /tmp/vUgefal malware. Exploitation and installation phases are implied but not clearly evidenced. Command & Control was extensively established through multiple 'links' and 'vUgefal' processes communicating with external IPs (167.127.109.21, 207.25.80.123, etc.) via HTTP and covert channels. Lateral movement was attempted using a hidden Unix socket. Actions on objectives likely involved data exfiltration through the extensive file manipulation and external communications.",
+    "phase_assignments": [
+      {
+        "node_uuid": "5D404CCC-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Reconnaissance",
+        "evidence": "DNS query to suspicious external IP 128.55.12.10 from localhost"
+      },
+      {
+        "node_uuid": "C415B823-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Reconnaissance",
+        "evidence": "DNS query to suspicious external IP 128.55.12.10 from localhost"
+      },
+      {
+        "node_uuid": "516548D2-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Reconnaissance",
+        "evidence": "Outbound network scanning attempt to external IP 13.37.4.3 using invalid port configuration"
+      },
+      {
+        "node_uuid": "DEE173EF-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Reconnaissance",
+        "evidence": "DNS query to suspicious external IP 128.55.12.10 from localhost"
+      },
+      {
+        "node_uuid": "FD151564-394C-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Weaponization",
+        "evidence": "Wrote to suspicious temporary file '/tmp/periodic.HC2Z3771oA' indicative of payload staging"
+      },
+      {
+        "node_uuid": "6675FF52-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Weaponization",
+        "evidence": "Outbound connection attempt to suspicious external IP on port 1, likely testing delivery mechanisms"
+      },
+      {
+        "node_uuid": "CFD25243-508B-F552-8B50-3D1D52F5B9C6",
+        "phase": "Weaponization",
+        "evidence": "Malicious configuration file created in hidden directory for persistence or command execution"
+      },
+      {
+        "node_uuid": "46000973-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Delivery",
+        "evidence": "Suspicious outbound HTTP communication to external server followed by immediate connection termination"
+      },
+      {
+        "node_uuid": "F77E454D-CA07-6B5D-87CA-9EFDCD6BA3ED",
+        "phase": "Exploitation",
+        "evidence": "Malicious file /tmp/vUgefal executed by a process, following creation by nginx web server"
+      },
+      {
+        "node_uuid": "4C3D2E47-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "DNS queries to suspicious IP followed by connection attempts to port 1 on external IP"
+      },
+      {
+        "node_uuid": "5D3EED61-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "C2 communication through DNS queries followed by connection to port 1 on external IP 207.25.80.123"
+      },
+      {
+        "node_uuid": "C413D852-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "Covert C2 channel via DNS queries to external IP followed by connection to malicious server"
+      },
+      {
+        "node_uuid": "DED1A465-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "Multiple outbound HTTP connections to suspicious external IP while accessing hidden configuration file"
+      },
+      {
+        "node_uuid": "DEE00AB7-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "Covert communication through DNS queries to IP 209.88.90.8 on port 1"
+      },
+      {
+        "node_uuid": "516267F2-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "DNS queries and anomalous traffic to port 1 on suspicious IP 13.37.4.3"
+      },
+      {
+        "node_uuid": "66720642-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "DNS queries to known malicious infrastructure followed by port 1 connections"
+      },
+      {
+        "node_uuid": "4C2CB21A-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "Outbound HTTP connection to suspicious external IP while manipulating temporary files"
+      },
+      {
+        "node_uuid": "C4055AF1-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "Multiple outbound network connections to external IP 167.127.109.21 with file manipulation"
+      },
+      {
+        "node_uuid": "D3822AFC-39AF-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "Malware vUgefal established C2 communication with multiple external IPs"
+      },
+      {
+        "node_uuid": "45D0AB76-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "Persistent C2 communication through local socket and external network connection"
+      },
+      {
+        "node_uuid": "45FBA95D-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "Covert communication with remote host on port 1 after DNS resolution"
+      },
+      {
+        "node_uuid": "C417F977-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "Outbound HTTP communication to known malicious IP address"
+      },
+      {
+        "node_uuid": "DEE3E4C9-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "Malicious outbound HTTP communication to known C2 server"
+      },
+      {
+        "node_uuid": "4C40C094-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "Outbound HTTP communication to known malicious IP on standard web port"
+      },
+      {
+        "node_uuid": "4C3E677E-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "DNS query to suspicious external IP 128.55.12.10 indicating potential C2 communication"
+      },
+      {
+        "node_uuid": "45FEFE6F-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "Malicious outbound connection to suspicious external IP using unusual port combination"
+      },
+      {
+        "node_uuid": "D384652A-39AF-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "Outbound HTTP connection to suspicious external IP on standard web port"
+      },
+      {
+        "node_uuid": "674D8313-390A-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "Nginx process engaged in suspicious network communication patterns"
+      },
+      {
+        "node_uuid": "5D410EAF-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "Suspicious outbound connection attempt to known malicious IP using invalid port configuration"
+      },
+      {
+        "node_uuid": "5163AEB0-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "DNS query to suspicious external IP for C2 communication or data exfiltration"
+      },
+      {
+        "node_uuid": "4C3FB75B-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "Outbound connection to suspicious external IP using unusual source port"
+      },
+      {
+        "node_uuid": "C4177FB6-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "Suspicious outbound connection to known malicious IP using unusual source port"
+      },
+      {
+        "node_uuid": "DEE32107-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Command & Control",
+        "evidence": "Outbound connection attempt to suspicious external IP indicating potential C2 communication"
+      },
+      {
+        "node_uuid": "44150E9A-26C8-2C53-8826-0D76632CAE02",
+        "phase": "Lateral Movement",
+        "evidence": "Hidden Unix domain socket created for covert inter-process communication"
+      },
+      {
+        "node_uuid": "58959643-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Actions on Objectives",
+        "evidence": "Extensive file manipulation activities including 23 file open/close sequences and read/write operations"
+      },
+      {
+        "node_uuid": "C939CE42-5CBC-D053-BC5C-0E6373D04654",
+        "phase": "Actions on Objectives",
+        "evidence": "Malicious file executed multiple times indicating potential persistence or backdoor activity"
+      },
+      {
+        "node_uuid": "4C34F400-39AD-11E8-BF66-D9AA8AFF4A69",
+        "phase": "Actions on Objectives",
+        "evidence": "Malicious file executed and immediately terminated, suggesting anti-analysis behavior"
+      }
+    ],
+    "missing_phases": [
+      {
+        "phase": "Installation",
+        "hypothesis": "No clear evidence of malware persistence mechanisms or registry modifications. The weaponization files suggest staging but not permanent installation."
+      },
+      {
+        "phase": "Exploitation",
+        "hypothesis": "While /tmp/vUgefal execution is noted, the specific vulnerability exploited (e.g., in nginx or links) is not identified. The exploitation vector remains unclear."
+      }
+    ],
+    "follow_up_requests": [
+      {
+        "phase": "Exploitation",
+        "node_uuid": "674D8313-390A-11E8-BF66-D9AA8AFF4A69",
+        "reason": "Investigate nginx process for exploitation vectors: confirm if it was compromised to deliver /tmp/vUgefal and identify the initial breach method."
+      },
+      {
+        "phase": "Installation",
+        "node_uuid": "CFD25243-508B-F552-8B50-3D1D52F5B9C6",
+        "reason": "Examine /home/user/.links/links.h0 configuration file content to confirm persistence mechanisms and installation details."
+      },
+      {
+        "phase": "Weaponization",
+        "node_uuid": "FD151564-394C-11E8-BF66-D9AA8AFF4A69",
+        "reason": "Analyze /tmp/periodic.HC2Z3771oA file content to determine the exact payload and weaponization method used."
+      }
+    ],
+    "false_iocs": []
+  },
+  "final_iocs": [
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "FD151564-394C-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None xz",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None xz' created and wrote malicious payload to temporary file '/tmp/periodic.HC2Z3771oA' for staging",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "781615E3-5924-2955-A459-A748F529FD90",
+      "related_ioc_label": "/tmp/periodic.HC2Z3771oA"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "58959643-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject executed the 'links' text-based browser and performed extensive file manipulation activities including 23 file open/close sequences, 4 read operations, and 2 write operations on unnamed temporary files",
+      "reason": "Execution",
+      "related_ioc_uuid": "C939CE42-5CBC-D053-BC5C-0E6373D04654",
+      "related_ioc_label": "/usr/local/bin/links"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "4C3D2E47-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject established DNS queries to suspicious IP followed by connection attempts to port 1 on external IP, indicating potential C2 beaconing",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "4C3FB75B-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "localhost:-1->64.236.91.22:1"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "5D3EED61-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject established C2 communication through DNS queries followed by connection to suspicious port 1 on external IP 207.25.80.123",
+      "reason": "Command & Control",
+      "related_ioc_uuid": "5D410EAF-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "localhost:-1->207.25.80.123:1"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "C413D852-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject established covert C2 channel via DNS queries to suspicious external IP followed by connection to malicious server",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "C4177FB6-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "localhost:-1->167.127.109.21:1"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "DED1A465-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Links browser process established multiple outbound HTTP connections to suspicious external IP while accessing hidden configuration file",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "C939CE42-5CBC-D053-BC5C-0E6373D04654",
+      "related_ioc_label": "/usr/local/bin/links"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "DEE00AB7-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject established covert communication channel through DNS queries to suspicious IP 209.88.90.8 on port 1, indicating potential data exfiltration or beaconing behavior",
+      "reason": "Command & Control",
+      "related_ioc_uuid": "DEE32107-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "localhost:-1->209.88.90.8:1"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "516267F2-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject established suspicious network connections including DNS queries and anomalous traffic to port 1 on suspicious IP 13.37.4.3",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "516548D2-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "localhost:-1->13.37.4.3:1"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "66720642-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject established DNS queries to known malicious infrastructure followed by suspicious port 1 connections, indicating C2 beaconing and potential data exfiltration",
+      "reason": "Command & Control",
+      "related_ioc_uuid": "6675FF52-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "localhost:-1->167.127.109.21:1"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "4C2CB21A-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject executed 'links' browser and established outbound HTTP connection to suspicious external IP while manipulating multiple temporary files",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "4C40C094-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "128.55.12.73:50247->64.236.91.22:80"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "C4055AF1-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None links' established multiple outbound network connections to external IP 167.127.109.21 while manipulating numerous unnamed files, indicating potential data exfiltration or C2 communication",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "C417F977-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "128.55.12.73:57436->167.127.109.21:80"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "D3822AFC-39AF-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None vUgefal",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malware vUgefal established C2 communication with multiple external IPs while performing file manipulation and data exfiltration activities",
+      "reason": "Command & Control",
+      "related_ioc_uuid": "323ED9A0-39B1-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "128.55.12.73:17330->61.167.39.128:80"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "45D0AB76-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject 'None links' established persistent C2 communication through local socket and external network connection to suspicious IP",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "46000973-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "128.55.12.73:38169->207.138.235.231:80"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "45FBA95D-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Subject established covert communication with a remote host on port 1 after DNS resolution, followed by cleanup of file and network artifacts.",
+      "reason": "Command & Control",
+      "related_ioc_uuid": "45FEFE6F-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "localhost:-1->207.138.235.231:1"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "6675FF52-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "netflow",
+      "label": "localhost:-1->167.127.109.21:1",
+      "confidence": null,
+      "source": "leader",
+      "event": "Outbound connection attempt from localhost to suspicious external IP on port 1, likely testing delivery mechanisms",
+      "reason": "Weaponization",
+      "related_ioc_uuid": "66720642-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "None links"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "C417F977-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "netflow",
+      "label": "128.55.12.73:57436->167.127.109.21:80",
+      "confidence": null,
+      "source": "leader",
+      "event": "Outbound HTTP communication from internal host to known malicious IP address",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "C4055AF1-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "None links"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "44150E9A-26C8-2C53-8826-0D76632CAE02",
+      "node_type": "file",
+      "label": "/home/user/.links/socket",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious actor created hidden Unix domain socket for covert inter-process communication",
+      "reason": "Lateral Movement",
+      "related_ioc_uuid": "45D0AB76-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "None links"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "DEE3E4C9-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "netflow",
+      "label": "128.55.12.73:51178->209.88.90.8:80",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious outbound HTTP communication from compromised internal host to known C2 server",
+      "reason": "Command & Control",
+      "related_ioc_uuid": "DED1A465-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "None links"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "46000973-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "netflow",
+      "label": "128.55.12.73:38169->207.138.235.231:80",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious outbound HTTP communication from internal host to external server followed by immediate connection termination",
+      "reason": "Delivery",
+      "related_ioc_uuid": "45D0AB76-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "None links"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "4C40C094-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "netflow",
+      "label": "128.55.12.73:50247->64.236.91.22:80",
+      "confidence": null,
+      "source": "leader",
+      "event": "Outbound HTTP communication from internal host to known malicious IP on standard web port, followed by rapid session termination",
+      "reason": "Command & Control",
+      "related_ioc_uuid": "4C2CB21A-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "None links"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "4C34F400-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "file",
+      "label": "None",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious file executed and immediately terminated, suggesting potential anti-analysis behavior or failed execution",
+      "reason": "Execution",
+      "related_ioc_uuid": "4C2CB21A-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "Execution Subject"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "F77E454D-CA07-6B5D-87CA-9EFDCD6BA3ED",
+      "node_type": "file",
+      "label": "/tmp/vUgefal",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious file /tmp/vUgefal executed by a process, following creation by nginx web server",
+      "reason": "Execution",
+      "related_ioc_uuid": "D3822AFC-39AF-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "None vUgefal"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "CFD25243-508B-F552-8B50-3D1D52F5B9C6",
+      "node_type": "file",
+      "label": "/home/user/.links/links.h0",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious configuration file /home/user/.links/links.h0 created by 'None links' process to establish persistence",
+      "reason": "Installation",
+      "related_ioc_uuid": "DED1A465-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "None links"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "5D404CCC-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "netflow",
+      "label": "localhost:-1->128.55.12.10:53",
+      "confidence": null,
+      "source": "leader",
+      "event": "DNS query to suspicious external IP address from localhost using ephemeral source port",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": "5D3EED61-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "None links"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "4C3E677E-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "netflow",
+      "label": "localhost:-1->128.55.12.10:53",
+      "confidence": null,
+      "source": "leader",
+      "event": "DNS query from localhost to suspicious external IP 128.55.12.10 on port 53, indicating potential C2 communication",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "4C3D2E47-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "None links"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "C415B823-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "netflow",
+      "label": "localhost:-1->128.55.12.10:53",
+      "confidence": null,
+      "source": "leader",
+      "event": "DNS query to suspicious external IP 128.55.12.10 from localhost using ephemeral source port",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": "C413D852-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "None links"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "45FEFE6F-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "netflow",
+      "label": "localhost:-1->207.138.235.231:1",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious outbound connection from localhost to suspicious external IP 207.138.235.231 using unusual port combination (-1->1)",
+      "reason": "Command & Control",
+      "related_ioc_uuid": "45FBA95D-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "None links"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "D384652A-39AF-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "netflow",
+      "label": "128.55.12.73:19857->139.123.0.113:80",
+      "confidence": null,
+      "source": "leader",
+      "event": "Established outbound HTTP connection from internal host to suspicious external IP on standard web port",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "D3822AFC-39AF-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "None vUgefal"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "674D8313-390A-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None nginx",
+      "confidence": null,
+      "source": "leader",
+      "event": "Nginx process exploited to deliver and write malicious file /tmp/vUgefal through suspicious network communications",
+      "reason": "Exploitation",
+      "related_ioc_uuid": "A12FBC70-BDF8-9455-B8BD-C6950594AE1E",
+      "related_ioc_label": "/var/log/nginx-access.log"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "C939CE42-5CBC-D053-BC5C-0E6373D04654",
+      "node_type": "file",
+      "label": "/usr/local/bin/links",
+      "confidence": null,
+      "source": "leader",
+      "event": "Malicious file '/usr/local/bin/links' executed multiple times by unknown subjects, indicating potential persistence or backdoor activity",
+      "reason": "Execution",
+      "related_ioc_uuid": "45D0AB76-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "None links"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "5D410EAF-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "netflow",
+      "label": "localhost:-1->207.25.80.123:1",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious outbound connection attempt from localhost to known malicious IP 207.25.80.123 using invalid port configuration (-1->1)",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "5D3EED61-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "None links"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "516548D2-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "netflow",
+      "label": "localhost:-1->13.37.4.3:1",
+      "confidence": null,
+      "source": "leader",
+      "event": "Outbound network scanning attempt from localhost to external IP 13.37.4.3 using invalid port configuration",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": "516267F2-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "None links"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "5163AEB0-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "netflow",
+      "label": "localhost:-1->128.55.12.10:53",
+      "confidence": null,
+      "source": "leader",
+      "event": "DNS query from localhost to suspicious external IP 128.55.12.10 on port 53, potentially for C2 communication or data exfiltration",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "516267F2-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "None links"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "4C3FB75B-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "netflow",
+      "label": "localhost:-1->64.236.91.22:1",
+      "confidence": null,
+      "source": "leader",
+      "event": "Outbound connection from localhost with source port -1 to suspicious external IP 64.236.91.22 on port 1",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "4C3D2E47-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "None links"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "C4177FB6-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "netflow",
+      "label": "localhost:-1->167.127.109.21:1",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious outbound connection from localhost to known malicious IP 167.127.109.21 using unusual source port -1",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "C413D852-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "None links"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "DEE173EF-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "netflow",
+      "label": "localhost:-1->128.55.12.10:53",
+      "confidence": null,
+      "source": "leader",
+      "event": "DNS query to suspicious external IP 128.55.12.10 from localhost using ephemeral source port",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": "DEE00AB7-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "None links"
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "DEE32107-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "netflow",
+      "label": "localhost:-1->209.88.90.8:1",
+      "confidence": null,
+      "source": "leader",
+      "event": "Outbound connection attempt from localhost to suspicious external IP 209.88.90.8 using unusual source port -1, indicating potential C2 communication",
+      "reason": "Command & Control",
+      "related_ioc_uuid": "DEE00AB7-39AD-11E8-BF66-D9AA8AFF4A69",
+      "related_ioc_label": "None links"
+    }
+  ],
+  "follow_up_investigations": [
+    {
+      "ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "674D8313-390A-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None nginx",
+        "confidence": null,
+        "source": "leader",
+        "event": "Nginx process engaged in suspicious network communication patterns including connections to external IPs and local proxy service, with file activity suggesting potential data exfiltration",
+        "reason": "Command & Control",
+        "related_ioc_uuid": "DE7C543C-39A6-11E8-BF66-D9AA8AFF4A69",
+        "related_ioc_label": "128.55.12.73:80->128.55.12.122:46390"
+      },
+      "story": {
+        "reason": "Exploitation",
+        "event": "Nginx process exploited to deliver and write malicious file /tmp/vUgefal through suspicious network communications",
+        "story": "The nginx web server process, which normally handles legitimate HTTP traffic, was compromised through an exploitation attack. The evidence shows that an attacker successfully exploited a vulnerability in the nginx service to gain unauthorized code execution capabilities. This exploitation allowed the attacker to use the nginx process as a vector to deliver and write the malicious file /tmp/vUgefal to the system.\n\nThe exploitation is evidenced by the unusual pattern of network communications where nginx, typically a server process listening on port 80, is engaging in outbound connections to external IPs including 78.205.235.65:80 and 200.36.109.214:80. This reversal of expected network behavior, combined with the creation of the suspicious file /tmp/vUgefal, indicates that the attacker successfully exploited nginx to establish a foothold on the system.\n\nThe presence of numerous localhost connections to port 9000 suggests the attacker may have been using the compromised nginx process to proxy or relay communications, potentially to evade detection while maintaining persistence. The exploitation phase represents the critical moment when the attacker transitioned from initial access to establishing control over the web server process.",
+        "related_ioc_uuid": "A12FBC70-BDF8-9455-B8BD-C6950594AE1E",
+        "related_ioc_label": "/var/log/nginx-access.log",
+        "new_clues": [
+          {
+            "node_uuid": "A12FBC70-BDF8-9455-B8BD-C6950594AE1E",
+            "graph_name": "graph_6",
+            "label": "/var/log/nginx-access.log",
+            "reason": "Contains HTTP request logs that may reveal the specific exploitation vector and initial attack payload used to compromise nginx"
+          },
+          {
+            "node_uuid": "F0D185CE-ABBE-3455-BEAB-E7247534AE86",
+            "graph_name": "graph_6",
+            "label": "/var/log/nginx-error.log",
+            "reason": "May contain error messages or stack traces indicating the specific vulnerability exploited in the nginx service"
+          },
+          {
+            "node_uuid": "308E149F-F225-9859-A5F2-8C9BB9983D48",
+            "graph_name": "graph_6",
+            "label": "None",
+            "reason": "Unknown file object that was opened and closed by nginx around the time of exploitation, potentially related to the attack payload"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "A12FBC70-BDF8-9455-B8BD-C6950594AE1E",
+          "graph_name": "graph_6",
+          "label": "/var/log/nginx-access.log",
+          "reason": "Contains HTTP request logs that may reveal the specific exploitation vector and initial attack payload used to compromise nginx"
+        },
+        {
+          "node_uuid": "F0D185CE-ABBE-3455-BEAB-E7247534AE86",
+          "graph_name": "graph_6",
+          "label": "/var/log/nginx-error.log",
+          "reason": "May contain error messages or stack traces indicating the specific vulnerability exploited in the nginx service"
+        },
+        {
+          "node_uuid": "308E149F-F225-9859-A5F2-8C9BB9983D48",
+          "graph_name": "graph_6",
+          "label": "None",
+          "reason": "Unknown file object that was opened and closed by nginx around the time of exploitation, potentially related to the attack payload"
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "CFD25243-508B-F552-8B50-3D1D52F5B9C6",
+        "node_type": "file",
+        "label": "/home/user/.links/links.h0",
+        "confidence": null,
+        "source": "leader",
+        "event": "Malicious configuration file created in hidden directory to establish persistence or command execution",
+        "reason": "Weaponization",
+        "related_ioc_uuid": "DED1A465-39AD-11E8-BF66-D9AA8AFF4A69",
+        "related_ioc_label": "None links"
+      },
+      "story": {
+        "reason": "Installation",
+        "event": "Malicious configuration file /home/user/.links/links.h0 created by 'None links' process to establish persistence",
+        "story": "The file /home/user/.links/links.h0 was created in a hidden directory, which is a common technique used by malware to hide persistence mechanisms from casual observation. The temporal events show that the subject 'None links' performed a sequence of open-write-close operations on this file, indicating active creation or modification of its contents. This behavior is consistent with an installation phase where an attacker establishes a foothold by deploying configuration files that enable repeated access or command execution.\n\nThe hidden directory .links suggests an attempt to avoid detection, as users and administrators might overlook such concealed folders during routine inspections. The file likely contains settings, scripts, or commands that allow the malicious actor to maintain control over the compromised system, potentially through scheduled tasks, startup scripts, or other auto-run mechanisms.\n\nThis action follows the weaponization phase, where the malicious payload was prepared, and now moves into installation, embedding the threat into the system's environment. The involvement of 'None links' as the creating process points to a specific tool or malware family responsible for deploying this persistence component.",
+        "related_ioc_uuid": "DED1A465-39AD-11E8-BF66-D9AA8AFF4A69",
+        "related_ioc_label": "None links",
+        "new_clues": [
+          {
+            "node_uuid": "DED1A465-39AD-11E8-BF66-D9AA8AFF4A69",
+            "graph_name": "graph_6",
+            "label": "None links",
+            "reason": "This subject process created the malicious configuration file, indicating it is the installer or dropper responsible for establishing persistence; further investigation could reveal its origin, parent processes, or other files it has accessed."
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "DED1A465-39AD-11E8-BF66-D9AA8AFF4A69",
+          "graph_name": "graph_6",
+          "label": "None links",
+          "reason": "This subject process created the malicious configuration file, indicating it is the installer or dropper responsible for establishing persistence; further investigation could reveal its origin, parent processes, or other files it has accessed."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "FD151564-394C-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None xz",
+        "confidence": null,
+        "source": "leader",
+        "event": "Subject 'None xz' wrote to and closed a suspicious temporary file '/tmp/periodic.HC2Z3771oA' indicative of payload staging",
+        "reason": "Weaponization",
+        "related_ioc_uuid": "781615E3-5924-2955-A459-A748F529FD90",
+        "related_ioc_label": "/tmp/periodic.HC2Z3771oA"
+      },
+      "story": {
+        "reason": "Weaponization",
+        "event": "Subject 'None xz' created and wrote malicious payload to temporary file '/tmp/periodic.HC2Z3771oA' for staging",
+        "story": "The subject 'None xz' engaged in weaponization activities by creating and writing to a suspicious temporary file '/tmp/periodic.HC2Z3771oA'. This file follows a naming pattern commonly used by attackers to blend in with legitimate system processes while actually serving as a payload staging location.\n\nThe file's creation and subsequent closure by the subject indicates a deliberate weaponization process where malicious code or configuration was prepared for deployment. The use of a temporary directory and randomized filename suggests an attempt to evade detection while establishing a foothold in the system.\n\nThis weaponization phase represents the preparation of tools and payloads that would later be used in the attack chain, with the temporary file serving as an intermediate storage location for malicious components before execution.",
+        "related_ioc_uuid": "781615E3-5924-2955-A459-A748F529FD90",
+        "related_ioc_label": "/tmp/periodic.HC2Z3771oA",
+        "new_clues": [
+          {
+            "node_uuid": "A4BB8AF6-7FF7-4F56-B77F-E99C364FCC4F",
+            "graph_name": "graph_6",
+            "label": "None",
+            "reason": "Unknown file object that was also written to by the subject, potentially containing additional weaponization components or configuration data"
+          }
+        ],
+        "confidence": 0.85
+      },
+      "new_clues": [
+        {
+          "node_uuid": "A4BB8AF6-7FF7-4F56-B77F-E99C364FCC4F",
+          "graph_name": "graph_6",
+          "label": "None",
+          "reason": "Unknown file object that was also written to by the subject, potentially containing additional weaponization components or configuration data"
+        }
+      ]
+    }
+  ],
+  "follow_up_clues": [
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "A12FBC70-BDF8-9455-B8BD-C6950594AE1E",
+        "node_type": "file",
+        "label": "/var/log/nginx-access.log",
+        "predicted_class": "file::/var/log/nginx-access.log",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "F0D185CE-ABBE-3455-BEAB-E7247534AE86",
+          "behavioral_differences": [
+            "Target has only EVENT_WRITE edges from nginx (2 instances)",
+            "Similar node has both EVENT_OPEN and EVENT_WRITE edges from nginx (more comprehensive logging)"
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "/var/log/nginx-error.log"
+        },
+        "label_comparison": {
+          "references_checked": 2,
+          "matches_found": 2,
+          "differences": [
+            "Target lacks EVENT_OPEN edges present in graph_5 reference",
+            "Target has fewer nginx EVENT_WRITE instances (2 vs 3 in references)"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Nginx writing to access log is normal operational behavior",
+          "Both benign references show similar nginx->EVENT_WRITE patterns",
+          "Missing EVENT_OPEN edges could indicate partial log capture rather than malicious activity"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "While the investigator flagged this as potentially containing exploit payloads, the file's behavioral patterns match normal nginx logging operations. The content analysis would require separate investigation beyond structural graph analysis."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "F0D185CE-ABBE-3455-BEAB-E7247534AE86",
+        "node_type": "file",
+        "label": "/var/log/nginx-error.log",
+        "predicted_class": "file::/var/log/nginx-error.log",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "A12FBC70-BDF8-9455-B8BD-C6950594AE1E",
+          "behavioral_differences": [
+            "Target has only EVENT_WRITE from nginx subjects, while similar node has both EVENT_OPEN and EVENT_WRITE operations"
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "/var/log/nginx-access.log"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 2,
+          "differences": [
+            "Target node shows only EVENT_WRITE operations from nginx subjects, while benign references show both EVENT_OPEN and EVENT_WRITE patterns",
+            "One reference (graph_10) has unknown connections that differ from target"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Target node receives EVENT_WRITE operations from nginx subjects, consistent with normal log file behavior",
+          "Label-matched references in graph_5 show similar EVENT_WRITE patterns from nginx subjects",
+          "The absence of EVENT_OPEN operations is within normal variation for log file access patterns"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "While there are minor behavioral differences from references, the core activity (nginx writing to error log) is normal system behavior. The investigator's reason about vulnerability exploitation is speculative without concrete error content evidence."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "308E149F-F225-9859-A5F2-8C9BB9983D48",
+        "node_type": "file",
+        "label": "None",
+        "predicted_class": "file::None",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "F158CE4A-8B60-6855-A08B-FE9DD568D823",
+          "behavioral_differences": [
+            "Target file accessed by nginx (20 events), similar node has no nginx access",
+            "Target has higher concentration of mail services (smtpd, proxymap, cleanup, local) relative to system services",
+            "Similar node shows much higher overall access volume (thousands of events vs hundreds)"
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "None"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 1,
+          "differences": [
+            "Target shows systematic access by multiple mail services (smtpd, proxymap, cleanup, local), while references show simpler patterns",
+            "Target has nginx access not present in references",
+            "References show single-subject patterns (cron/atrun, find, python2.7) vs target's multi-service pattern"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "File accessed by standard system services: newsyslog, sh, atrun, imapd, mlock, adjkerntz, sshd",
+          "Mail service access patterns consistent with benign system file: smtpd (38), proxymap (38), cleanup (33), local (33), anvil (32)",
+          "Nginx access (20 events) appears alongside other legitimate services without suspicious timing patterns",
+          "No evidence of execution, modification, or creation events - only OPEN/READ operations"
+        ],
+        "red_flags": [
+          "Investigator flagged potential nginx exploitation context",
+          "Unknown file label with multi-service access pattern"
+        ],
+        "confidence": 0.75,
+        "notes": "While the investigator flagged nginx activity as suspicious, the file's access pattern appears consistent with a shared system file accessed by multiple legitimate services. The nginx access volume (20 events) is comparable to other services and shows no anomalous timing or execution patterns."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "A4BB8AF6-7FF7-4F56-B77F-E99C364FCC4F",
+        "node_type": "file",
+        "label": "None",
+        "predicted_class": "file::None",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "AE5E51A1-ADA6-B953-A6AD-DB4DE3B97670",
+          "behavioral_differences": [
+            "Target node has only WRITE+CLOSE from xz subject",
+            "Similar node has EXECUTE/OPEN/READ/CLOSE operations from multiple subjects (sh, pkg, xz)",
+            "Similar node shows more diverse file usage patterns"
+          ],
+          "verdict": "BENIGN",
+          "most_similar_node_label": "None"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 3,
+          "differences": [
+            "Target node's WRITE operation differs from references' OPEN/UNKNOWN operations",
+            "Target has single subject (xz) vs references' multiple subjects (cron, atrun, imapd, find, python2.7)",
+            "All show CLOSE events, consistent with normal file handling"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "File receives only WRITE and CLOSE events from xz subject",
+          "Label-matched references show similar CLOSE patterns with various system subjects",
+          "No execution or suspicious process chains observed",
+          "FAISS similar node shows legitimate file operations (EXECUTE/OPEN/READ/CLOSE)"
+        ],
+        "red_flags": [
+          "Investigator concern about unknown file content",
+          "Limited to WRITE operations only"
+        ],
+        "confidence": 0.75,
+        "notes": "While the file's content is unknown, the behavioral patterns (WRITE+CLOSE) align with benign file operations. The limited interaction scope and absence of execution or lateral movement indicators suggest normal file usage rather than weaponization."
+      },
+      "stored_ioc": null
+    }
+  ]
+}

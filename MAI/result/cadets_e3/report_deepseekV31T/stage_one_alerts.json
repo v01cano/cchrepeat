@@ -1,0 +1,3174 @@
+{
+  "summary": "Subject alerts: 57 rows.\nExamples of alerts:\n- graph_6 | FD151564-394C-11E8-BF66-D9AA8AFF4A69 | label=None xz\n- graph_6 | 45D0AB76-39AD-11E8-BF66-D9AA8AFF4A69 | label=None links\n- graph_6 | 45FBA95D-39AD-11E8-BF66-D9AA8AFF4A69 | label=None links\n(Source: PostgreSQL alert table)",
+  "alerts": [
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "FD151564-394C-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None xz",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "UNAVAILABLE",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 0,
+          "differences": [
+            "Target writes to 'file::None' while all references write to legitimate backup files ('/var/backups/pkg.sql.xz')",
+            "Target closes '/tmp/periodic.HC2Z3771oA' - no reference nodes interact with temporary files",
+            "Missing EVENT_READ from 'file::None' that all reference nodes exhibit"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "EVENT_WRITE to 'file::None' instead of legitimate backup file path",
+          "EVENT_CLOSE on suspicious temporary file '/tmp/periodic.HC2Z3771oA'",
+          "Absence of expected EVENT_READ operations from 'file::None'"
+        ],
+        "red_flags": [
+          "Writing to null/nonexistent file descriptors (potential data exfiltration attempt)",
+          "Interaction with temporary file in /tmp directory",
+          "Deviation from established backup operation patterns"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's behavior significantly diverges from all three benign reference nodes. Writing to 'None' instead of legitimate file paths combined with temporary file operations suggests potential malicious activity."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "FD151564-394C-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None xz",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "45D0AB76-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable - missing dependencies"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found with label 'None links'"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject 'None links' performs 22 EVENT_CLOSE operations on files with 'None' label",
+          "Network communication to external IP 207.138.235.231:80 via netflow connection",
+          "Multiple EVENT_WRITE operations followed by EVENT_READ on network connections",
+          "Executes file from /usr/local/bin/links location",
+          "Unusual pattern of closing multiple 'None' labeled file handles simultaneously"
+        ],
+        "red_flags": [
+          "Process with ambiguous 'None' label performing network I/O",
+          "High volume of file handle operations (22+ closes) on unlabeled objects",
+          "Outbound HTTP traffic (port 80) to external IP address",
+          "No benign behavioral baseline available for comparison"
+        ],
+        "confidence": 0.85,
+        "notes": "The absence of any benign reference nodes with this label combined with suspicious network and file I/O patterns strongly suggests anomalous activity. The 'None' label itself is concerning as legitimate processes typically have identifiable names."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "45D0AB76-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "45FBA95D-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "Unavailable",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found with label 'None links'"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Node has no benign peers for comparison (zero label-matched references)",
+          "Multiple EVENT_CLOSE operations on file::None objects (3 instances)",
+          "DNS query pattern to 128.55.12.10:53 followed by immediate closes",
+          "Suspicious connection attempt to 207.138.235.231:1 (port 1 is unusual)",
+          "Rapid sequence of OPEN/READ/CLOSE operations on file objects"
+        ],
+        "red_flags": [
+          "No baseline comparison available - operating in isolation",
+          "Suspicious network activity to port 1 (often used for TCPMUX or scanning)",
+          "DNS queries followed by immediate connection termination",
+          "Multiple file operations on objects with 'None' labels"
+        ],
+        "confidence": 0.65,
+        "notes": "While the behavior itself shows some suspicious patterns, the primary concern is the complete lack of benign reference data for comparison. The node operates as an outlier with no established normal baseline."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "45FBA95D-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.65,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "4C2CB21A-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "FAISS unavailable",
+          "behavioral_differences": [
+            "Cannot perform FAISS comparison due to missing dependencies"
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None links' found for comparison"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject node labeled 'None links' but executes '/usr/local/bin/links' program",
+          "Engages in network communication (128.55.12.73:50247->64.236.91.22:80) via EVENT_READ operations",
+          "Performs multiple file operations (25 EVENT_CLOSE, 6 EVENT_READ, 2 EVENT_WRITE) on 'None' labeled files",
+          "Label inconsistency suggests potential process masquerading or misrepresentation"
+        ],
+        "red_flags": [
+          "Process name mismatch: 'None' label with actual 'links' program execution",
+          "Network communication to external IP (64.236.91.22) on port 80",
+          "No benign baseline available for 'None links' labeled subjects"
+        ],
+        "confidence": 0.75,
+        "notes": "The absence of any benign reference nodes with this label combined with the behavioral inconsistency between the label and actual execution makes this highly suspicious. The network communication pattern warrants investigation."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "4C2CB21A-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.75,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "4C3D2E47-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "unavailable",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None links' found for comparison"
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "evidence": [
+          "Subject node shows repeated DNS queries to 128.55.12.10:53 (2x EVENT_SENDTO->EVENT_RECVFROM pairs)",
+          "Unusual connection attempts to port 1 (64.236.91.22:1) - commonly used for TCPMUX or reconnaissance",
+          "Multiple file operations (3x EVENT_CLOSE->EVENT_OPEN, 3x EVENT_CLOSE->EVENT_READ) with 'None' labeled files",
+          "All neighbor nodes have 'None' labels, indicating poor system visibility or potential obfuscation"
+        ],
+        "red_flags": [
+          "Port 1 connections are highly unusual and often associated with network scanning",
+          "DNS queries followed by immediate connection closure could indicate reconnaissance",
+          "Lack of meaningful labels on all connected objects suggests potential evasion",
+          "No benign behavioral baseline available for 'None links' labeled subjects"
+        ],
+        "confidence": 0.65,
+        "notes": "Limited comparison data available, but the observed behaviors (especially port 1 connections) are inherently suspicious even without reference baselines. The pretriage label 'REVIEW_NEEDED' aligns with these concerns."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "4C3D2E47-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.65,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "51544E3C-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None links' found for comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Subject node 'links' shows typical file operation patterns: EVENT_CLOSE→EVENT_OPEN (23x), EVENT_CLOSE→EVENT_READ (4x), EVENT_WRITE→EVENT_READ, EVENT_WRITE→EVENT_OPEN",
+          "Normal execution pattern: file::/usr/local/bin/links → EVENT_EXECUTE indicates legitimate program execution",
+          "File operations follow expected sequences (close→open, write→read) without anomalous patterns"
+        ],
+        "red_flags": [
+          "Lack of benign references for comparison limits assessment confidence",
+          "Multiple 'None' labeled file nodes in operations (common in incomplete data)"
+        ],
+        "confidence": 0.65,
+        "notes": "While comparison data is limited, the observed file operation sequences appear consistent with normal application behavior. The 'REVIEW_NEEDED' pretriage label may reflect data completeness issues rather than malicious activity."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "516267F2-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A (FAISS unavailable)",
+          "behavioral_differences": [
+            "Cannot perform similarity comparison due to missing FAISS dependencies"
+          ],
+          "verdict": "N/A"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None links' available for comparison"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject node has no incoming edges, only outgoing connections",
+          "Repeated EVENT_CLOSE operations on files (3 instances) and network connections",
+          "DNS queries to 128.55.12.10:53 followed by immediate closure",
+          "Connection attempts to unusual port 13.37.4.3:1 (port 1 is typically unused/reserved)"
+        ],
+        "red_flags": [
+          "Port 1 connection attempts (unusual for legitimate applications)",
+          "Multiple rapid open/close patterns on files and network connections",
+          "DNS queries followed by immediate connection termination",
+          "No benign behavioral baseline available for 'None links' subjects"
+        ],
+        "confidence": 0.65,
+        "notes": "Limited comparison capability due to missing reference data. Anomaly determination based on unusual port usage and connection patterns in isolation."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "516267F2-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.65,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "58959643-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "Unavailable",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found with label 'None links'"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject node with label 'None links' has no benign reference nodes for comparison",
+          "Extensive file operations on files labeled 'None' (23 EVENT_CLOSE→EVENT_OPEN, 4 EVENT_CLOSE→EVENT_READ sequences)",
+          "Unusual pattern: EVENT_WRITE→file::None→EVENT_OPEN suggests file creation/modification then immediate opening",
+          "Isolated EVENT_WRITE→file::None without subsequent operations",
+          "EVENT_EXECUTE on legitimate path /usr/local/bin/links amidst anomalous file operations"
+        ],
+        "red_flags": [
+          "High volume of operations on files with 'None' label (potentially obfuscated or temporary files)",
+          "Missing baseline for comparison due to lack of benign references",
+          "Mixed legitimate execution with suspicious file activity"
+        ],
+        "confidence": 0.75,
+        "notes": "While the execution of /usr/local/bin/links appears legitimate, the surrounding file operations on 'None'-labeled files and complete absence of comparable benign behavior patterns warrant investigation. The lack of reference data makes this inherently suspicious."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "58959643-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.75,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "58A3BD0B-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS search unavailable - cannot perform similarity comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None links' found for comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Node exhibits normal file operations: 3x EVENT_CLOSE→EVENT_OPEN and 3x EVENT_CLOSE→EVENT_READ sequences on files",
+          "Network activity shows DNS queries (localhost→128.55.12.10:53) with EVENT_SENDTO→EVENT_RECVFROM and EVENT_CLOSE→EVENT_RECVFROM patterns",
+          "All operations follow legitimate system interaction patterns without suspicious timing or volume anomalies"
+        ],
+        "red_flags": [
+          "No attack-specific indicators detected",
+          "DNS queries to internal IP 128.55.12.10 appear to be normal internal DNS resolution"
+        ],
+        "confidence": 0.85,
+        "notes": "While comparison tools are unavailable, the observed behaviors align with normal system activity. The 'REVIEW_NEEDED' pretriage label may stem from the unusual 'None links' label rather than malicious behavior."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "5D2E78BD-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A (FAISS unavailable)",
+          "behavioral_differences": [
+            "Cannot perform FAISS comparison due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None links' available for comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Node exhibits standard browser-like behavior: executing links binary, opening/closing files, and network communication",
+          "Network connection to 207.25.80.123:80 (HTTP) is typical for web browsing activity",
+          "File operations show normal read/write patterns without suspicious file paths",
+          "Event sequence (EXECUTE → OPEN → READ/WRITE → CLOSE) follows expected application lifecycle"
+        ],
+        "red_flags": [
+          "Multiple 'None' labeled file operations (common in forensic data but not inherently malicious)",
+          "Limited reference data for comparison reduces confidence"
+        ],
+        "confidence": 0.65,
+        "notes": "While the 'None' labels and lack of reference data are limitations, the observed behavior patterns are consistent with legitimate application usage. The pretriage 'REVIEW_NEEDED' label appears overly cautious given the benign nature of the activities."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "5D3EED61-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "UNAVAILABLE",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found with label 'None links'"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject node shows abnormal network behavior with EVENT_SENDTO to DNS server (128.55.12.10:53) followed by multiple EVENT_RECVFROM events",
+          "Repeated EVENT_CLOSE operations on network connections to port 1 (207.25.80.123:1) - port 1 is typically unused and suspicious",
+          "Multiple file operations (EVENT_OPEN, EVENT_READ, EVENT_CLOSE) on files with 'None' labels, suggesting potential data exfiltration or reconnaissance"
+        ],
+        "red_flags": [
+          "DNS queries from subject process could indicate C2 communication or data exfiltration",
+          "Connections to port 1 (TCPMUX) are highly unusual and often associated with malware",
+          "Multiple rapid file open/close operations suggest automated scanning or data harvesting"
+        ],
+        "confidence": 0.85,
+        "notes": "The absence of any benign reference nodes with the same label further increases suspicion. The combination of DNS queries, unusual port connections, and file operations creates a pattern consistent with reconnaissance or data exfiltration activity."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "5D3EED61-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "6146F4D0-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found with label 'None links'"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Subject node 'None links' shows typical process behavior: EVENT_EXECUTE on /usr/local/bin/links",
+          "File operations include normal EVENT_OPEN, EVENT_CLOSE, EVENT_READ, EVENT_WRITE sequences",
+          "Network activity (128.55.12.73:20892->216.66.26.25:80) associated with legitimate HTTP traffic (port 80)",
+          "No suspicious process chains or anomalous system interactions detected"
+        ],
+        "red_flags": [
+          "Multiple 'None' labeled file objects could indicate incomplete logging but not necessarily malicious activity"
+        ],
+        "confidence": 0.7,
+        "notes": "While FAISS and label-based comparisons are unavailable, the node's behavior aligns with legitimate 'links' browser process activity. The 'REVIEW_NEEDED' pretriage label may stem from the unusual 'None links' label format rather than malicious behavior."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "6158B2CA-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "unavailable",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None links' available for comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Node shows normal process lifecycle behavior: EVENT_OPEN -> EVENT_READ -> EVENT_CLOSE on files",
+          "Network activity includes DNS resolution (port 53) with proper sequence: EVENT_SENDTO -> EVENT_RECVFROM -> EVENT_CLOSE",
+          "All connections are properly terminated with EVENT_CLOSE operations",
+          "Network destinations include localhost and legitimate DNS server (128.55.12.10:53)"
+        ],
+        "red_flags": [
+          "One connection to unusual port 1 (216.66.26.25:1) - though this could be ICMP or diagnostic traffic"
+        ],
+        "confidence": 0.7,
+        "notes": "While the port 1 connection is unusual, the overall behavior pattern appears consistent with normal system operations. The lack of reference data limits definitive assessment, but no clear malicious indicators are present."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "6663A225-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No label-matched benign references available for comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Subject node 'links' executed from /usr/local/bin/links - standard installation path",
+          "File operations show typical browser-like behavior: multiple EVENT_OPEN/EVENT_CLOSE/EVENT_READ sequences",
+          "Network connection to 167.127.109.21:80 (HTTP) - common for web browsing activity",
+          "No suspicious file paths or system directory modifications observed"
+        ],
+        "red_flags": [
+          "Multiple 'None' labeled file objects - could indicate missing metadata but not inherently malicious",
+          "Pretriage label 'REVIEW_NEEDED' suggests initial suspicion but behavior appears normal"
+        ],
+        "confidence": 0.75,
+        "notes": "While the 'None' labels on file objects are unusual and warrant the REVIEW_NEEDED status, the actual behavioral patterns (browser execution, HTTP connections, standard file operations) align with legitimate web browsing activity. The absence of malicious indicators outweighs the metadata anomalies."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "66720642-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A - FAISS unavailable",
+          "behavioral_differences": [
+            "Cannot perform similarity comparison due to missing FAISS dependencies"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found with label 'None links' for comparison"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject node shows unusual DNS query pattern: EVENT_SENDTO -> netflow::localhost:-1->128.55.12.10:53",
+          "Multiple EVENT_CLOSE operations on netflow connections to port 53 (DNS) and port 1",
+          "Port 1 connections (localhost:-1->167.127.109.21:1) are highly anomalous - port 1 is TCPMUX service, rarely used",
+          "Repeated file operations (EVENT_CLOSE -> EVENT_OPEN/EVENT_READ) on files labeled 'None'",
+          "No benign reference behavior available for nodes with 'None links' label"
+        ],
+        "red_flags": [
+          "DNS queries to external IP 128.55.12.10 from ephemeral ports",
+          "Connections to TCP port 1 (TCPMUX) which is rarely used legitimately",
+          "Multiple file operations with missing/undefined labels",
+          "Complete absence of comparable benign behavior patterns"
+        ],
+        "confidence": 0.75,
+        "notes": "While FAISS comparison is unavailable, the DNS activity combined with port 1 connections and lack of any benign reference patterns strongly suggests anomalous behavior. The confidence is moderate due to inability to perform comprehensive similarity analysis."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "66720642-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.75,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "C4055AF1-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "unavailable",
+          "behavioral_differences": [
+            "FAISS comparison unavailable - unable to assess similarity to benign nodes"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None links' found for comparison"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject node labeled 'None links' executed /usr/local/bin/links but shows anomalous file handling patterns",
+          "Multiple EVENT_CLOSE operations on 'None' files (23 instances) followed by EVENT_OPEN suggests unusual file lifecycle",
+          "Network connections to 167.127.109.21:80 via ports 57436 and 37756 associated with file operations",
+          "EVENT_WRITE operations linked to both file and network objects, indicating potential data exfiltration"
+        ],
+        "red_flags": [
+          "Suspicious network traffic to external IP 167.127.109.21 during file operations",
+          "High volume of file close/open operations on unnamed files",
+          "Application execution ('links') with anomalous file and network behavior patterns",
+          "Lack of benign reference patterns for comparison"
+        ],
+        "confidence": 0.75,
+        "notes": "Limited comparison data available due to missing FAISS and benign references. Anomaly determination based on inherent suspicious behaviors: unusual file operations combined with external network connections suggest potential malicious activity."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "C4055AF1-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.75,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "C413D852-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "UNAVAILABLE",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found with label 'None links' for comparison"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject node has no benign peer references for 'None links' label comparison",
+          "Multiple EVENT_CLOSE operations on anonymous files (file::None) followed by EVENT_OPEN/EVENT_READ patterns",
+          "Network connections to port 53 (DNS) followed by immediate EVENT_CLOSE operations",
+          "Repeated connections to unusual port 1 (TCPMUX) from localhost to external IP 167.127.109.21"
+        ],
+        "red_flags": [
+          "Port scanning behavior indicated by connection to port 1 (TCPMUX)",
+          "DNS queries followed by immediate connection closures suggesting reconnaissance",
+          "Lack of established benign baseline for this subject label",
+          "Multiple short-lived file operations on anonymous/none-labeled files"
+        ],
+        "confidence": 0.65,
+        "notes": "While FAISS comparison is unavailable, the complete absence of benign references for this label combined with suspicious network behavior (port 1 connections) and unusual file operation patterns warrants anomaly classification. The confidence is moderate due to limited comparative data."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "C413D852-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.65,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "DED1A465-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable - missing embeddings or dependencies"
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None links' found for comparison"
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "evidence": [
+          "Subject 'links' executed from /usr/local/bin/links",
+          "Multiple network connections to 209.88.90.8:80 from different source ports (51178, 12313, 45837, 54419)",
+          "22 EVENT_CLOSE operations on file::None objects followed by EVENT_OPEN",
+          "Writes to file::/home/user/.links/links.h0 followed by EVENT_OPEN",
+          "EVENT_WRITE to network connections followed by EVENT_READ"
+        ],
+        "red_flags": [
+          "High volume of network connections to external IP 209.88.90.8",
+          "Suspicious file activity with .links/links.h0 configuration file",
+          "Multiple None file handles with rapid open/close patterns",
+          "Network write/read patterns suggesting data exfiltration",
+          "Lack of benign reference behavior for comparison"
+        ],
+        "confidence": 0.75,
+        "notes": "While comparative analysis is limited due to missing reference data, the observed network activity and file operations exhibit patterns consistent with suspicious behavior. The combination of external network connections and configuration file manipulation warrants ANOMALY classification despite incomplete reference data."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "DED1A465-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.75,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "DEE00AB7-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable - missing embeddings or dependencies"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found with label 'None links'"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject node has anomalous network behavior: multiple EVENT_CLOSE operations on netflow::localhost:-1->209.88.90.8:1 (destination port 1 is unusual)",
+          "DNS query pattern (localhost:-1->128.55.12.10:53) followed by immediate EVENT_CLOSE without normal protocol flow",
+          "Multiple FILE EVENT_CLOSE operations without preceding CREATE/OPEN events on files labeled 'None'",
+          "No benign baseline available for comparison due to missing references"
+        ],
+        "red_flags": [
+          "Suspicious destination port 1 (TCPMUX service, rarely used legitimately)",
+          "Abnormal sequence of network events (SENDTO immediately followed by CLOSE without proper session establishment)",
+          "Missing file operations context (CLOSE without CREATE/OPEN)"
+        ],
+        "confidence": 0.65,
+        "notes": "Limited comparison capability due to missing FAISS embeddings and no benign reference nodes. Anomaly determination based on inherent suspicious behaviors in the subject's activity pattern."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "DEE00AB7-39AD-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None links",
+        "confidence": 0.65,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_6",
+        "node_uuid": "D3822AFC-39AF-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None vUgefal",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "FAISS unavailable",
+          "behavioral_differences": [
+            "Cannot compare due to missing FAISS data"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found for label 'None vUgefal'"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject executes file '/tmp/vUgefal' - suspicious temporary directory execution",
+          "Multiple EVENT_CLOSE operations on file::None objects (11 total) - unusual file handling pattern",
+          "Network connections to external IPs (139.123.0.113:80, 61.167.39.128:80) - potential C2 communication",
+          "EVENT_SENDTO operations without corresponding RECVFROM for one connection - asymmetric network behavior",
+          "EVENT_WRITE to file::None followed by EVENT_OPEN - abnormal file access sequence"
+        ],
+        "red_flags": [
+          "Execution from /tmp directory - common malware staging area",
+          "Multiple connections to different external IPs on port 80",
+          "Unusual file descriptor handling with 'None' labeled files",
+          "Asymmetric network communication patterns"
+        ],
+        "confidence": 0.75,
+        "notes": "While FAISS comparison is unavailable, the combination of suspicious file operations, network communications, and lack of benign reference patterns strongly suggests malicious activity. The execution from /tmp directory is particularly concerning."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_6",
+        "node_uuid": "D3822AFC-39AF-11E8-BF66-D9AA8AFF4A69",
+        "node_type": "subject",
+        "label": "None vUgefal",
+        "confidence": 0.75,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_11",
+        "node_uuid": "4AC4EED9-3D35-11E8-B8CE-15D78AC88FB6",
+        "node_type": "subject",
+        "label": "None ipfw",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "31053703-37BA-11E8-BF66-D9AA8AFF4A69",
+          "behavioral_differences": [
+            "Target has only EVENT_WRITE->file::None edge",
+            "Similar node has EVENT_EXECUTE->file::/bin/expr, multiple EVENT_CLOSE->EVENT_OPEN/READ chains, and EVENT_WRITE"
+          ],
+          "verdict": "ANOMALY",
+          "most_similar_node_label": "None expr"
+        },
+        "label_comparison": {
+          "references_checked": 2,
+          "matches_found": 0,
+          "differences": [
+            "Target missing EVENT_EXECUTE->file::/sbin/ipfw present in both references",
+            "Target missing all EVENT_CLOSE->EVENT_OPEN/READ activity patterns",
+            "Target has only 1 edge vs 5+ edges in references"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject node has only EVENT_WRITE->file::None edge, lacking expected execution pattern",
+          "Missing EVENT_EXECUTE connection to /sbin/ipfw binary that defines the 'ipfw' label",
+          "Absence of EVENT_CLOSE->EVENT_OPEN/READ file activity chains seen in both FAISS match and label references"
+        ],
+        "red_flags": [
+          "Suspiciously minimal activity for a system utility subject",
+          "Potential process impersonation - labeled as ipfw but not executing the expected binary",
+          "Isolated write operation without preceding execution or file operations"
+        ],
+        "confidence": 0.85,
+        "notes": "The node's label suggests it should represent an ipfw firewall process, but it lacks the defining EVENT_EXECUTE edge to /sbin/ipfw and shows only minimal write activity, making it highly suspicious."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_11",
+        "node_uuid": "4AC4EED9-3D35-11E8-B8CE-15D78AC88FB6",
+        "node_type": "subject",
+        "label": "None ipfw",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_11",
+        "node_uuid": "B9E12C94-3DBC-11E8-B8CE-15D78AC88FB6",
+        "node_type": "subject",
+        "label": "None procstat",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "unavailable",
+          "behavioral_differences": [
+            "FAISS comparison unavailable - missing embeddings or dependencies"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found with label 'None procstat'"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject node with label 'None procstat' has no benign reference counterparts for comparison",
+          "Observed behavior: 10 EVENT_CLOSE operations on anonymous files (label: None) followed by EVENT_OPEN",
+          "Additional EVENT_CLOSE operations on anonymous files followed by EVENT_READ",
+          "Executed file::/usr/bin/procstat via EVENT_EXECUTE"
+        ],
+        "red_flags": [
+          "Complete absence of benign reference nodes for this label suggests rare/unusual process behavior",
+          "High volume of file operations on anonymous/none-labeled files (10 close-open sequences)",
+          "Process monitoring tool (procstat) execution in context of suspicious file operations"
+        ],
+        "confidence": 0.65,
+        "notes": "Limited comparative analysis possible due to missing reference data. Anomaly determination based primarily on absence of benign references and unusual file operation patterns. The 'procstat' execution combined with anonymous file operations warrants review despite limited context."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_11",
+        "node_uuid": "B9E12C94-3DBC-11E8-B8CE-15D78AC88FB6",
+        "node_type": "subject",
+        "label": "None procstat",
+        "confidence": 0.65,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None mail.local",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "unavailable",
+          "behavioral_differences": [
+            "FAISS search unavailable - cannot perform similarity comparison"
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None mail.local' found for comparison"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject node 'None mail.local' has only 2 outbound edges: EVENT_CLOSE to a file and EVENT_SENDTO to localhost netflow 127.0.0.1:59518->127.0.0.1:512",
+          "No inbound edges detected, indicating this process initiated both connections",
+          "Port 512 is associated with UNIX 'exec' service, which is unusual for a mail.local process",
+          "Complete absence of typical mail-related operations (no SMTP connections, no mail spool file access)"
+        ],
+        "red_flags": [
+          "Mail process communicating on non-standard port (512 instead of typical mail ports 25/587/465)",
+          "Minimal process footprint with only 2 operations total",
+          "Localhost-only communication pattern suspicious for a mail service",
+          "Missing expected mail processing workflow events"
+        ],
+        "confidence": 0.75,
+        "notes": "While FAISS comparison is unavailable, the complete lack of benign references and the atypical behavior pattern for a mail process strongly suggest anomalous activity. The process appears to be masquerading as mail.local while performing limited, suspicious operations."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None mail.local",
+        "confidence": 0.75,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None ipop3d",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "Unavailable",
+          "behavioral_differences": [
+            "FAISS comparison unavailable - no baseline for similarity assessment"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None ipop3d' found for comparison"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject labeled 'None ipop3d' but no benign baseline exists for this process type",
+          "High volume of EVENT_CLOSE operations (35+ instances) on anonymous files (label: None)",
+          "Network activity includes DNS queries (localhost→128.55.12.10:53) alongside POP3 service connections (128.55.12.73:110)",
+          "Process execution from non-standard path: /usr/local/libexec/ipop3d"
+        ],
+        "red_flags": [
+          "No benign reference behavior available for comparison",
+          "Anonymous file operations at scale could indicate data exfiltration or covert communication",
+          "Mixed network profile (DNS + POP3) from a process with no established baseline",
+          "Non-standard installation path suggests potential compromise or unauthorized software"
+        ],
+        "confidence": 0.75,
+        "notes": "While the behavior itself may be legitimate for an ipop3d process, the complete absence of benign references and the mixed network activity pattern warrant investigation. The confidence is tempered by the lack of comparative baseline data."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None ipop3d",
+        "confidence": 0.75,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "C4F4FF22-3E7B-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tmux-1002",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "unavailable",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found with label 'None tmux-1002'"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Subject node 'None tmux-1002' shows typical tmux terminal multiplexer behavior",
+          "EVENT_CLOSE operations on multiple files suggest normal cleanup activity",
+          "EVENT_EXECUTE on /tmp/tmux-1002 is expected for tmux session management",
+          "File operations appear consistent with terminal/shell session lifecycle"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "The node behavior aligns with legitimate tmux operations. The absence of reference nodes doesn't indicate anomaly since this appears to be normal system activity. No suspicious patterns like privilege escalation, network connections, or unusual file access observed."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "42E4A848-3E7C-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tmux-1002",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "unavailable",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found with label 'None tmux-1002'"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Subject node shows typical tmux process behavior with file operations on /tmp/tmux-1002",
+          "EVENT_EXECUTE on /tmp/tmux-1002 is consistent with tmux session management",
+          "Multiple EVENT_CLOSE operations on anonymous files are normal for process cleanup"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "Despite limited comparison data, the observed behavior aligns with legitimate tmux process activity. The absence of suspicious operations (like network connections, privilege escalation, or unusual file access) supports benign classification."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "17C4C0C3-3E7D-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None minions",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "Unavailable",
+          "behavioral_differences": [
+            "FAISS comparison unavailable - missing dependencies/embeddings"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign references found for label 'None minions'"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject node with unusual label 'None minions' shows no benign peer behavior patterns",
+          "Executes file at /tmp/minions location - temporary directories often used for malicious payloads",
+          "Performs 8 EVENT_CLOSE→EVENT_OPEN operations on files labeled 'None' - potential file manipulation",
+          "Additional EVENT_CLOSE→EVENT_READ operations suggest suspicious file access patterns"
+        ],
+        "red_flags": [
+          "No benign reference behavior available for comparison",
+          "Execution from /tmp directory - common malware staging area",
+          "High volume of file close/open operations on unnamed files",
+          "Unusual label 'None minions' suggests potential botnet/minion terminology"
+        ],
+        "confidence": 0.65,
+        "notes": "Limited comparison data available due to missing FAISS and no label matches. Anomaly determination based on suspicious file operations and lack of benign references."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "17C4C0C3-3E7D-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None minions",
+        "confidence": 0.65,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "5DE4245E-3E7D-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None ssh",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None ssh' found for comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Node exhibits typical SSH process behavior: executing /usr/bin/ssh",
+          "File operations involve standard terminal devices (/dev/tty) and network connections",
+          "Network connection shows SSH protocol (port 22) to local IP 128.55.12.73",
+          "Event sequence (OPEN→READ/WRITE→CLOSE) follows normal process lifecycle patterns"
+        ],
+        "red_flags": [
+          "Multiple connections to 'None' labeled files (17 instances) - could indicate deleted/unnamed file handles",
+          "SSH connection to same host IP (128.55.12.73:30235→128.55.12.73:22) - local SSH connection"
+        ],
+        "confidence": 0.65,
+        "notes": "While the SSH connection to the same host is unusual, the overall behavior pattern matches legitimate SSH process activity. The 'None' file labels are suspicious but could result from normal system operations. Without comparative baseline data, this appears to be normal system SSH activity."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "7B30E76D-3E7D-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None minions",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "Unavailable",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found with label 'None minions'"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Subject performs EVENT_CLOSE operations on multiple files (8x EVENT_CLOSE->EVENT_OPEN, 2x EVENT_CLOSE->EVENT_READ)",
+          "Executes file::/tmp/minions via EVENT_EXECUTE",
+          "Behavior appears consistent with legitimate process activity on temporary files"
+        ],
+        "red_flags": [
+          "Multiple operations on files labeled 'None' (lack of descriptive labeling)",
+          "No baseline comparison available due to missing reference data"
+        ],
+        "confidence": 0.4,
+        "notes": "Limited analysis due to missing FAISS embeddings and no benign references. The behavior appears to be routine file operations, though the lack of descriptive file labels and reference data prevents confident assessment. The 'minions' label suggests possible automation/script activity, which could be legitimate system administration."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "219DE547-3E7E-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None XIM",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS search unavailable - no similarity comparison possible"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None XIM' found for comparison"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject executes file from /tmp/XIM directory (EVENT_EXECUTE -> file::/tmp/XIM)",
+          "Multiple EVENT_CLOSE operations on file::None objects (9x EVENT_OPEN, 6x EVENT_READ, 2x standalone)",
+          "Network communication to external IP 53.158.101.118:80 via EVENT_SENDTO",
+          "Unusual file operations on /dev/random device file"
+        ],
+        "red_flags": [
+          "Execution from /tmp directory - common location for malware staging",
+          "Suspicious network connection to external IP on port 80",
+          "High volume of file close operations on anonymous/None files",
+          "Operations on /dev/random suggest potential cryptographic or obfuscation activity"
+        ],
+        "confidence": 0.75,
+        "notes": "Limited comparison data available due to missing FAISS and no benign references. Anomaly determination based on inherent suspicious behaviors: execution from tmp, external network comms, and unusual file operations patterns."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "219DE547-3E7E-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None XIM",
+        "confidence": 0.75,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "48289024-3E7E-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None XIM",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "FAISS unavailable",
+          "behavioral_differences": [
+            "Cannot perform FAISS comparison due to missing dependencies"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None XIM' found for comparison"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject executes file::/tmp/XIM, which is unusual for legitimate processes",
+          "Writes to multiple log files (/var/log/netlog, /var/log/sendmail) and temporary files (/tmp/main, /tmp/test)",
+          "Communicates with external IP 53.158.101.118:80 via SENDTO/RECVFROM events",
+          "Multiple EVENT_CLOSE operations on file::None objects suggest abnormal file handling",
+          "Combination of log manipulation and external communication is suspicious"
+        ],
+        "red_flags": [
+          "Execution from /tmp directory (common malware location)",
+          "Simultaneous log file writes and external network communication",
+          "No benign behavioral baseline available for comparison",
+          "Multiple None-type file operations suggest potential file descriptor manipulation"
+        ],
+        "confidence": 0.75,
+        "notes": "While FAISS comparison is unavailable and no label-matched references exist, the observed behaviors (tmp execution, log writes, external comms) collectively indicate anomalous activity. The absence of benign comparators increases suspicion."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "48289024-3E7E-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None XIM",
+        "confidence": 0.75,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "5CD609A7-3E7F-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None main",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found with label 'None main'"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Subject node performs typical file operations: EVENT_CLOSE (11 instances), EVENT_OPEN (8 instances), EVENT_READ (2 instances)",
+          "Executes file at /tmp/main - common location for temporary executables",
+          "No suspicious operations like network connections, privilege escalation, or registry modifications"
+        ],
+        "red_flags": [
+          "Execution from /tmp directory could be suspicious if combined with other indicators",
+          "Multiple file operations on 'None'-labeled files lack context"
+        ],
+        "confidence": 0.65,
+        "notes": "Limited comparison data available. Behavior appears normal for a subject process performing file operations, though execution from /tmp warrants monitoring. Without baseline comparisons, assessment is based on general system behavior patterns."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "DCBB8D5C-3E7F-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None test",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "Unavailable",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found with label 'None test'"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Node exhibits standard file operations: EVENT_CLOSE → EVENT_OPEN (8 files), EVENT_CLOSE → EVENT_READ (2 files)",
+          "Single EVENT_EXECUTE on file '/tmp/test' - common for temporary file operations",
+          "No suspicious process spawning, network connections, or privilege escalation attempts"
+        ],
+        "red_flags": [
+          "None labels on files may indicate missing metadata but not inherently malicious"
+        ],
+        "confidence": 0.85,
+        "notes": "Limited context available due to missing FAISS and no label-matched references. Current behavior appears consistent with normal file operations despite the 'REVIEW_NEEDED' pretriage label."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "0001A528-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None test",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "UNAVAILABLE",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None test' found for comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Subject performs normal file operations: EVENT_CLOSE → EVENT_OPEN sequence on 8 files",
+          "Subject performs EVENT_CLOSE → EVENT_READ on 2 files",
+          "Subject executes file from /tmp/test location",
+          "All file operations follow expected subject-file interaction patterns"
+        ],
+        "red_flags": [
+          "No obvious attack indicators present",
+          "File operations appear within normal system activity bounds"
+        ],
+        "confidence": 0.75,
+        "notes": "While the 'None test' label is unusual and no direct comparisons are available, the actual file operations observed are consistent with benign system activity. The pretriage 'REVIEW_NEEDED' may stem from the unusual label rather than malicious behavior."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None pwait",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "Unavailable",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found with label 'None pwait'"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject node with unusual label 'None pwait' has no benign reference nodes for comparison",
+          "Node exhibits file operations (EVENT_CLOSE, EVENT_WRITE, EVENT_OPEN) on multiple 'None' labeled files",
+          "Executes file::/bin/pwait via EVENT_EXECUTE edge"
+        ],
+        "red_flags": [
+          "Unusual label pattern 'None pwait' not found in benign reference data",
+          "Multiple file operations on files with 'None' labels",
+          "pwait execution combined with file manipulation activities"
+        ],
+        "confidence": 0.65,
+        "notes": "While individual file operations may be benign, the complete absence of similar benign reference nodes and the unusual label pattern raise concerns. The combination of pwait execution with file operations warrants review despite limited comparative data."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None pwait",
+        "confidence": 0.65,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "2C8A8FE8-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "UNAVAILABLE",
+          "behavioral_differences": [
+            "FAISS search unavailable - no comparison possible"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found with label 'None tr'"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Subject performs normal file operations: EVENT_CLOSE on 6 files followed by EVENT_OPEN on 4 files and EVENT_READ on 2 files",
+          "Executes legitimate system binary /usr/bin/tr via EVENT_EXECUTE",
+          "No suspicious process chains, network connections, or privilege escalation attempts observed"
+        ],
+        "red_flags": [
+          "None"
+        ],
+        "confidence": 0.85,
+        "notes": "Despite limited comparison data (no FAISS or label references available), the observed behavior appears to be normal system activity. The 'tr' command execution is legitimate, and the file operations follow typical patterns. The 'REVIEW_NEEDED' pretriage label may be due to the unusual 'None tr' label format rather than malicious behavior."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "2C8E3122-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "unavailable",
+          "behavioral_differences": [
+            "FAISS comparison not possible due to missing dependencies/embeddings"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None tr' found for comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Node exhibits standard file operations: EVENT_CLOSE on 6 files, EVENT_OPEN on 4 files, EVENT_READ on 2 files",
+          "Single EVENT_EXECUTE on /usr/bin/tr (legitimate system utility)",
+          "Behavior pattern shows normal file access sequence: close files, then open/read operations",
+          "No suspicious system paths, network connections, or privilege escalation attempts"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "While contextual comparisons are unavailable, the observed behavior aligns with normal system utility usage. The 'REVIEW_NEEDED' pretriage label may reflect the unusual 'None tr' label format rather than malicious behavior."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "2C908D94-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "unavailable",
+          "behavioral_differences": [
+            "FAISS comparison not available due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found with label 'None tr'"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Subject node with label 'None tr' shows typical process behavior: EVENT_EXECUTE on /usr/bin/tr",
+          "EVENT_CLOSE operations on multiple file objects followed by EVENT_OPEN/EVENT_READ patterns",
+          "No suspicious system paths or unusual file operations detected"
+        ],
+        "red_flags": [
+          "Limited context available for comparison (no FAISS or label references)",
+          "Generic label 'None tr' provides minimal semantic information"
+        ],
+        "confidence": 0.3,
+        "notes": "While the behavior appears normal for a 'tr' command process, confidence is low due to insufficient baseline data for comparison. The pretriage 'REVIEW_NEEDED' suggests human review may be warranted despite automated analysis showing benign patterns."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "2C92F9B8-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A (unavailable)",
+          "behavioral_differences": [
+            "FAISS comparison could not be performed due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found with label 'None tr' for comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Subject performs basic file operations: 4 EVENT_CLOSE->EVENT_OPEN sequences, 2 EVENT_CLOSE->EVENT_READ sequences",
+          "Executes legitimate system binary: /usr/bin/tr via EVENT_EXECUTE",
+          "No suspicious process chains, network connections, or privilege escalation observed",
+          "File operations involve files with 'None' labels, typical of system utilities"
+        ],
+        "red_flags": [
+          "No attack-specific indicators detected",
+          "All operations align with normal tr command utility behavior"
+        ],
+        "confidence": 0.85,
+        "notes": "The 'REVIEW_NEEDED' pretriage label appears overly cautious. The node exhibits standard behavior for a subject running the tr (translate/delete characters) utility. The absence of benign references with this specific label combination is likely due to label granularity rather than maliciousness."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "2C953A19-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign references found for label 'None tr'"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Subject node executes /usr/bin/tr (standard Unix text processing utility)",
+          "Observed file operations: 4 EVENT_CLOSE->EVENT_OPEN sequences, 2 EVENT_CLOSE->EVENT_READ operations",
+          "All file operations target files labeled 'None' (likely temporary or anonymous files)",
+          "No suspicious process creation, network connections, or privilege escalation observed"
+        ],
+        "red_flags": [
+          "No label-matched benign references available for comparison",
+          "Multiple file operations on unnamed/None-labeled files"
+        ],
+        "confidence": 0.6,
+        "notes": "While the lack of comparison data limits confidence, the observed behavior (tr execution with file I/O) appears consistent with legitimate text processing activity. The 'None' file labels are unusual but not inherently malicious without additional suspicious context."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "327621AE-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None test",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS search unavailable - no comparison possible"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None test' found for comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Subject performs routine file operations: 8 EVENT_CLOSE->EVENT_OPEN sequences on files",
+          "2 EVENT_CLOSE->EVENT_READ operations on files",
+          "Single EVENT_EXECUTE on /tmp/test file - common for temporary test operations",
+          "All file operations follow expected subject-file interaction patterns"
+        ],
+        "red_flags": [],
+        "confidence": 0.8,
+        "notes": "While FAISS and label-based comparisons are unavailable, the observed behaviors are consistent with normal system activity. The 'None test' label suggests this may be a test or development subject. The file operations, including execution in /tmp, are typical for legitimate testing scenarios."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "47E61FFC-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None test",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A - FAISS unavailable",
+          "behavioral_differences": [
+            "Cannot perform similarity comparison due to missing FAISS dependencies"
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None test' found for comparison"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject node exhibits highly unusual network scanning behavior with connections to multiple internal IPs on administrative ports (22, 135, 139, 445, 3389)",
+          "Connects to 192.113.144.28:80 (external IP) via EVENT_SENDTO/RECVFROM pattern, potentially indicating data exfiltration",
+          "Massive scale of EVENT_CLOSE operations (12,788+ events) suggests automated/scripted behavior",
+          "Executes file from /tmp/test location, which is commonly used for temporary/script execution",
+          "Multiple connections to DNS (53), Kerberos (88), LDAP (389, 636) ports suggest reconnaissance activity"
+        ],
+        "red_flags": [
+          "Internal network scanning across multiple subnets (128.55.12.x)",
+          "Connection to external IP 192.113.144.28",
+          "High-volume automated behavior (12k+ close events)",
+          "Execution from /tmp directory",
+          "Access to multiple administrative services (SSH, SMB, RDP, DNS, LDAP)"
+        ],
+        "confidence": 0.85,
+        "notes": "The absence of benign references with this label combined with the clearly malicious network scanning pattern strongly indicates anomalous behavior. The activity resembles reconnaissance and potential lateral movement attempts within the network."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "47E61FFC-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None test",
+        "confidence": 0.85,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "60F2A01F-3ECC-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None mail.local",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable - unable to find similar benign nodes for baseline comparison"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found with label 'None mail.local' - zero baseline for comparison"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Process labeled 'mail.local' performs unusual file operations on '/var/mail/root.lock' (EVENT_CLOSE and EVENT_WRITE after EVENT_OPEN)",
+          "Multiple operations on files labeled 'None' (13 EVENT_CLOSE, 10 EVENT_READ, 2 EVENT_WRITE) without clear purpose",
+          "Network communication to localhost port 512 via EVENT_SENDTO, which is atypical for mail.local operations",
+          "Execution from non-standard path '/usr/libexec/mail.local' instead of typical system mail locations"
+        ],
+        "red_flags": [
+          "Suspicious file lock manipulation on root's mail file",
+          "Unusually high volume of file operations on unidentified files",
+          "Local network communication on non-standard mail port",
+          "Process execution from uncommon directory",
+          "Complete absence of benign reference behavior for this process label"
+        ],
+        "confidence": 0.75,
+        "notes": "The combination of unusual file operations, network activity, and complete lack of benign reference patterns strongly suggests anomalous behavior. The absence of any comparable benign instances for 'mail.local' processes makes this particularly suspicious."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "60F2A01F-3ECC-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None mail.local",
+        "confidence": 0.75,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "56DD17B4-3ECC-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None mail.local",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None mail.local' found for comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Subject 'None mail.local' exhibits typical mail.local daemon behavior: executing from /usr/libexec/mail.local",
+          "File operations include expected mail-related activities: reading/writing to /var/mail/root.lock",
+          "Network communication is local (127.0.0.1:46404->127.0.0.1:512), suggesting internal mail delivery",
+          "Event patterns (CLOSE->OPEN, WRITE->OPEN, CLOSE->READ) consistent with mail spool file management"
+        ],
+        "red_flags": [
+          "Multiple operations on 'None' files (could indicate temporary file handling)",
+          "No benign references available for direct comparison"
+        ],
+        "confidence": 0.7,
+        "notes": "While limited reference data is available, the observed behavior aligns with legitimate mail.local daemon operations. The local network communication and mail spool file management patterns suggest normal system activity rather than malicious behavior."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "48289024-3E7E-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None XIM",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "unavailable",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found for label 'None XIM'"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject with label 'None XIM' has no matching benign reference nodes in the database",
+          "Network activity observed: EVENT_SENDTO and EVENT_RECVFROM with external IP 53.158.101.118:80",
+          "Multiple file operations: 4 EVENT_CLOSE->EVENT_OPEN and 2 EVENT_CLOSE->EVENT_READ sequences on files labeled 'None'"
+        ],
+        "red_flags": [
+          "No baseline comparison available due to missing benign references",
+          "Network communication with external IP address on port 80 (HTTP)",
+          "Subject label 'None XIM' suggests potentially unclassified or unknown process type"
+        ],
+        "confidence": 0.65,
+        "notes": "Limited confidence due to missing FAISS comparison and lack of benign references. The anomaly determination is primarily based on the absence of comparable benign behavior patterns and the presence of external network communication."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "48289024-3E7E-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None XIM",
+        "confidence": 0.65,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None pEja72mA",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable - insufficient data for similarity analysis"
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found with label 'None pEja72mA'"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Multiple EVENT_CLOSE operations on file::None objects (8+5 occurrences)",
+          "EVENT_WRITE operations to /tmp/injectLog.txt - suspicious file location",
+          "EVENT_SENDTO to external IP 53.158.101.118:80 from ephemeral port 63341",
+          "No benign behavioral references available for comparison"
+        ],
+        "red_flags": [
+          "Writing to /tmp/injectLog.txt - indicative of injection activity logging",
+          "Communication with external IP 53.158.101.118 on standard HTTP port",
+          "High frequency of file operations with 'None' labeled files",
+          "Lack of any benign reference behavior for this subject label"
+        ],
+        "confidence": 0.75,
+        "notes": "The absence of comparable benign behavior combined with suspicious file operations and external communication patterns strongly suggests anomalous activity. The /tmp/injectLog.txt filename is particularly concerning as it suggests code injection logging behavior."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None pEja72mA",
+        "confidence": 0.75,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "9B503B58-3F1C-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None whoami",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found with label 'None whoami'"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject node with ambiguous label 'None whoami' - 'None' prefix suggests potential masking/impersonation",
+          "Executes whoami command but with unusual file operations pattern",
+          "Multiple EVENT_CLOSE operations (6 to files with 'None' label) followed by EVENT_OPEN",
+          "EVENT_WRITE to /dev/tty device - unusual for standard whoami execution",
+          "No matching benign reference behavior patterns found for this label"
+        ],
+        "red_flags": [
+          "Ambiguous/masked subject label",
+          "Unusual file operation sequence around whoami execution",
+          "Direct terminal device interaction",
+          "Complete absence of benign reference patterns"
+        ],
+        "confidence": 0.75,
+        "notes": "While FAISS comparison is unavailable, the complete lack of benign reference patterns combined with suspicious operational sequences strongly suggests anomalous behavior. The 'None' prefix in both subject label and file targets indicates potential identity masking."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "9B503B58-3F1C-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None whoami",
+        "confidence": 0.75,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "DD6625DA-3F1C-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None procstat",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None procstat' found for comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Subject node executes procstat from /usr/bin/procstat (standard system binary)",
+          "Performs EVENT_CLOSE operations on files (10x) followed by EVENT_OPEN operations",
+          "Performs EVENT_CLOSE operations on files (2x) followed by EVENT_READ operations",
+          "All file operations target 'None' labeled files, suggesting system-level activity"
+        ],
+        "red_flags": [
+          "No matching benign references for this specific label",
+          "High volume of file close/open operations (10 instances)"
+        ],
+        "confidence": 0.65,
+        "notes": "While the lack of comparable benign references is concerning, the behavior pattern (executing legitimate procstat binary followed by file operations) appears consistent with system monitoring activity. The 'None' file labels suggest these may be system file handles rather than user data files."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "1AD8FABC-3DC3-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None login",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "UNAVAILABLE",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign 'None login' subjects found for comparison"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject labeled 'None login' suggests an anomalous login context with missing user identity",
+          "High volume of file operations (37 CLOSE-OPEN, 19 CLOSE-READ events) on files labeled 'None'",
+          "Mixed operations on system files (/etc/security/audit_control) alongside anonymous file handles",
+          "Execution of /usr/bin/login process from this unidentified subject context"
+        ],
+        "red_flags": [
+          "Unidentified login subject ('None') accessing audit control files",
+          "Suspicious pattern of rapid file open/close operations",
+          "Login process execution from anonymous subject context",
+          "Access to terminal device /dev/ttyv0 from unauthenticated subject"
+        ],
+        "confidence": 0.75,
+        "notes": "While FAISS comparison is unavailable, the absence of any benign references for 'None login' subjects combined with the suspicious file access patterns strongly suggests anomalous activity. The subject's behavior resembles credential dumping or reconnaissance activity targeting audit controls."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "1AD8FABC-3DC3-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None login",
+        "confidence": 0.75,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "33EF78A0-3F23-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "unavailable",
+          "behavioral_differences": [
+            "FAISS comparison not available due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found with label 'None tr'"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Node executes /usr/bin/tr (standard Unix text processing utility)",
+          "Performs typical file operations: EVENT_CLOSE on 6 files, EVENT_OPEN on 4 files, EVENT_READ on 2 files",
+          "Behavior pattern shows file close followed by open/read operations, consistent with legitimate file processing"
+        ],
+        "red_flags": [
+          "No label-matched benign references available for comparison",
+          "Limited context due to missing FAISS similarity analysis"
+        ],
+        "confidence": 0.6,
+        "notes": "While comparative analysis is limited by missing data, the observed operations appear consistent with legitimate tr command usage for text processing. The 'REVIEW_NEEDED' pretriage label suggests caution, but no overtly malicious behavior is evident in the available data."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "33F3A3FF-3F23-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "N/A - FAISS unavailable",
+          "behavioral_differences": [
+            "Cannot compare due to missing FAISS data"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None tr' found for comparison"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject node 'None tr' performs EVENT_CLOSE operations on 6 different 'None' labeled files",
+          "Same subject immediately re-opens 4 of these files with EVENT_OPEN operations",
+          "Executes file '/usr/bin/tr' but lacks typical subject-file relationship patterns",
+          "No benign behavioral baseline available for comparison"
+        ],
+        "red_flags": [
+          "Rapid file close/open cycle on multiple files suggests potential data manipulation",
+          "Unusual label pattern 'None tr' not found in benign reference data",
+          "Lack of established benign behavioral patterns for this subject type"
+        ],
+        "confidence": 0.65,
+        "notes": "Limited by missing FAISS and benign reference data, but the unusual file operation patterns and absence of comparable benign behavior warrant investigation"
+      },
+      "stored_ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "33F3A3FF-3F23-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "confidence": 0.65,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "33F6055A-3F23-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "N/A",
+          "behavioral_differences": [
+            "FAISS search unavailable - no comparison possible"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None tr' found for comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Subject node executes /usr/bin/tr (standard Unix text processing utility)",
+          "Performs normal file operations: 4 EVENT_CLOSE→EVENT_OPEN sequences and 2 EVENT_CLOSE→EVENT_READ sequences",
+          "No suspicious network connections, privilege escalation, or unusual process spawning observed",
+          "All file operations involve standard system files (None-labeled files)"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "Despite limited comparison data due to missing references, the node exhibits typical subject behavior for a text processing utility. The 'REVIEW_NEEDED' pretriage label may stem from the unusual 'None tr' label format rather than malicious behavior."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "33F9165C-3F23-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "Unavailable",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None tr' available for comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Subject node exhibits typical file operations: 4 EVENT_CLOSE→EVENT_OPEN sequences on unnamed files",
+          "Normal file read activity: 2 EVENT_CLOSE→EVENT_READ operations",
+          "Legitimate execution of system binary: EVENT_EXECUTE on /usr/bin/tr",
+          "No suspicious process creations, network connections, or registry modifications observed"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "The behavior pattern matches normal system utility usage. The 'tr' command is a standard Unix text processing tool. The multiple file open/close sequences suggest normal file processing workflow rather than malicious activity. Limited comparison capability due to missing reference data."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "33FC5ADC-3F23-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "Unavailable",
+          "behavioral_differences": [
+            "FAISS search unavailable - cannot perform similarity comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes found with label 'None tr' for comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Subject node exhibits typical file operations: EVENT_CLOSE -> EVENT_OPEN sequence (4 files)",
+          "EVENT_CLOSE -> EVENT_READ sequence (2 files) suggests normal file access patterns",
+          "EVENT_EXECUTE on /usr/bin/tr indicates legitimate tool execution",
+          "All file operations follow expected subject-file interaction patterns"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "Despite missing comparative analysis due to unavailable FAISS and no label matches, the observed behaviors (file close/open/read/execute patterns) are consistent with normal system utility usage. The 'tr' command execution and associated file operations appear legitimate."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "3E533BA6-3F23-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None getty",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "unavailable",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None getty' found for comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Subject 'None getty' exhibits typical getty process behavior: executes from /usr/libexec/getty",
+          "Normal terminal operations: writes to /dev/ttyv0 (virtual terminal device)",
+          "Expected file operations: multiple EVENT_CLOSE, EVENT_OPEN, EVENT_READ events on files",
+          "No suspicious network connections, privilege escalation, or unusual file accesses observed"
+        ],
+        "red_flags": [],
+        "confidence": 0.85,
+        "notes": "Getty processes are legitimate system components for terminal management. The observed behavior aligns with normal system operations despite lack of comparative references."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "800D270A-3F3A-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None ipop3d",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": "FAISS unavailable",
+          "behavioral_differences": [
+            "Cannot compare due to missing FAISS data"
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None ipop3d' found for comparison"
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject 'None ipop3d' executed ipop3d (POP3 daemon) but shows abnormal network behavior",
+          "Multiple EVENT_CLOSE operations on numerous 'None' files (20x OPEN-CLOSE, 13x READ-CLOSE patterns)",
+          "DNS query to 128.55.12.10:53 followed by EVENT_CLOSE on the same netflow connection",
+          "Network activity to port 110 (POP3) from 128.55.12.73 to 128.55.12.118:45299 with EVENT_WRITE"
+        ],
+        "red_flags": [
+          "Unusual file handling patterns with high-volume OPEN/CLOSE operations on unspecified files",
+          "Mixed service behavior: running as POP3 daemon but shows client-like network connections",
+          "DNS query followed by immediate connection closure suggests potential reconnaissance",
+          "Lack of any benign reference pattern for this specific subject label"
+        ],
+        "confidence": 0.75,
+        "notes": "The absence of any benign reference nodes with the same label is concerning. The mixed server/client behavior and unusual file operation patterns warrant investigation despite missing FAISS comparison data."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_13",
+        "node_uuid": "800D270A-3F3A-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None ipop3d",
+        "confidence": 0.75,
+        "source": "analyst::alert",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_13",
+        "node_uuid": "8B13F2F0-3F47-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None ipop3d",
+        "predicted_class": "",
+        "result": "anomaly",
+        "pretriage_label": "REVIEW_NEEDED"
+      },
+      "source": "alert",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "unavailable",
+          "behavioral_differences": [
+            "FAISS comparison unavailable due to missing dependencies"
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 0,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label 'None ipop3d' found for comparison"
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Subject executes legitimate ipop3d (POP3 mail server) from /usr/local/libexec/ipop3d",
+          "Network activity includes DNS lookup (localhost→128.55.12.10:53) and POP3 service (128.55.12.73:110)",
+          "File operations show EVENT_CLOSE and EVENT_READ patterns consistent with service operation",
+          "No suspicious process spawning, privilege escalation, or anomalous file access patterns"
+        ],
+        "red_flags": [
+          "Multiple 'None' labeled file operations could indicate incomplete logging",
+          "No benign reference baseline available for 'ipop3d' labeled subjects"
+        ],
+        "confidence": 0.65,
+        "notes": "While the 'REVIEW_NEEDED' pretriage label and lack of reference data warrant caution, the observed behaviors align with legitimate mail server operations. The absence of malicious indicators and presence of expected service patterns suggest benign activity."
+      },
+      "stored_ioc": null
+    }
+  ],
+  "new_iocs": [
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "FD151564-394C-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None xz",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "45D0AB76-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "45FBA95D-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.65,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "4C2CB21A-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.75,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "4C3D2E47-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.65,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "516267F2-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.65,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "58959643-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.75,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "5D3EED61-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "66720642-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.75,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "C4055AF1-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.75,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "C413D852-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.65,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "DED1A465-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.75,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "DEE00AB7-39AD-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None links",
+      "confidence": 0.65,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_6",
+      "node_uuid": "D3822AFC-39AF-11E8-BF66-D9AA8AFF4A69",
+      "node_type": "subject",
+      "label": "None vUgefal",
+      "confidence": 0.75,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_11",
+      "node_uuid": "4AC4EED9-3D35-11E8-B8CE-15D78AC88FB6",
+      "node_type": "subject",
+      "label": "None ipfw",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_11",
+      "node_uuid": "B9E12C94-3DBC-11E8-B8CE-15D78AC88FB6",
+      "node_type": "subject",
+      "label": "None procstat",
+      "confidence": 0.65,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None mail.local",
+      "confidence": 0.75,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None ipop3d",
+      "confidence": 0.75,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "17C4C0C3-3E7D-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None minions",
+      "confidence": 0.65,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "219DE547-3E7E-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None XIM",
+      "confidence": 0.75,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "48289024-3E7E-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None XIM",
+      "confidence": 0.75,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None pwait",
+      "confidence": 0.65,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "47E61FFC-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None test",
+      "confidence": 0.85,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "60F2A01F-3ECC-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None mail.local",
+      "confidence": 0.75,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "48289024-3E7E-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None XIM",
+      "confidence": 0.65,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "4FB0BFEA-3F1C-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None pEja72mA",
+      "confidence": 0.75,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "9B503B58-3F1C-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None whoami",
+      "confidence": 0.75,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "1AD8FABC-3DC3-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None login",
+      "confidence": 0.75,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "33F3A3FF-3F23-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": 0.65,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_13",
+      "node_uuid": "800D270A-3F3A-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None ipop3d",
+      "confidence": 0.75,
+      "source": "analyst::alert",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    }
+  ]
+}

@@ -1,0 +1,2647 @@
+{
+  "graph_name": "graph_12",
+  "assessment": {
+    "attack_story": "graph_12 shows a multi-pronged compromise centered on a trojanized “firefox” executed from /home/admin/Downloads that plants/uses Firefox Native Messaging host artifacts (pass_mgr and especially gtcache) under /etc/firefox/native-messaging-hosts for persistent browser-to-local execution. The implanted native host chain repeatedly spawns /bin/dash, performs host/process discovery (reads /etc/passwd, /etc/group, and extensive /proc/* including /proc/<pid>/maps and /proc/<pid>/task), loads a suspicious shared object from /tmp (memtrace.so) indicative of memory inspection/injection/credential access, tampers with log locations (/var/log, /var/log/mail, /var/log/wdev) for anti-forensics/masquerading, and beacons over HTTP to attacker infrastructure (primarily 146.153.68.151:80). In parallel or later, an operator appears to have interactive SSH access (sshd -> bash on a TTY) and used rsync over SSH to stage a hidden Qt installer-lookalike payload under /home/admin/.qt-opensource-linux-x64-5.10.1.run.XhFAC2, then executed /home/admin/qt-opensource-linux-x64-5.10.1.run which fingerprints the host (machine-id, CPU online) and performs socket communication consistent with downloader/C2 behavior. A second HTTP egress channel exists from short-lived/deleted /home/admin/profile processes to 161.116.88.72:80; these processes also clone themselves, touch /var/log, and read /etc/passwd—consistent with an alternate implant component performing discovery, C2, possible exfiltration, and cleanup. Finally, multiple loopback SSH sessions (127.0.0.1:* -> 127.0.0.1:22) associated with gtcache suggest local tunneling/port-forwarding as an access-maintenance or pivot mechanism, potentially bridging C2/interactive control through local sshd.",
+    "phase_assignments": [
+      {
+        "node_uuid": "7F000001-CFA9-7F00-0001-160000000040",
+        "phase": "Command & Control",
+        "evidence": "Loopback SSH 127.0.0.1:43471->127.0.0.1:22 consistent with local tunnel/control channel; related to gtcache (7837F1B9-0200-0000-0000-000000000020)."
+      },
+      {
+        "node_uuid": "B73501B6-0200-0000-0000-000000000020",
+        "phase": "Reconnaissance",
+        "evidence": "gtcache executed via /bin/dash and performed CPU online check (host recon) while receiving HTTP traffic from 146.153.68.151:80; related launcher /bin/dash."
+      },
+      {
+        "node_uuid": "B43501B6-0200-0000-0000-000000000020",
+        "phase": "Exploitation",
+        "evidence": "pass_mgr native-messaging host executed and spawned /bin/dash, indicating browser-assisted execution of a local payload; related to /home/admin/Downloads/firefox/firefox."
+      },
+      {
+        "node_uuid": "C1357AB6-0200-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "gtcache spawned /bin/dash and generated outbound HTTP to 146.153.68.151:80; linked to netflow 80370C6E-39C2-9299-4497-500000000040."
+      },
+      {
+        "node_uuid": "ED35A9B7-0200-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Deleted /home/admin/profile touched /var/log and sent HTTP to 161.116.88.72:80 (beaconing/external comms); linked to netflow 80370C6E-64B2-A174-5848-500000000040."
+      },
+      {
+        "node_uuid": "F135CDB7-0200-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "gtcache initiated outbound HTTP to 146.153.68.151:80 via netflow 80370C6E-39C2-9299-4497-500000000040."
+      },
+      {
+        "node_uuid": "0836A1B8-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "Deleted /home/admin/profile clones itself suggesting implant continuity/persistence technique; also maintains external comms to 161.116.88.72:80."
+      },
+      {
+        "node_uuid": "0A36B3B8-0200-0000-0000-000000000020",
+        "phase": "Defense Evasion",
+        "evidence": "Deleted /home/admin/profile with self-clone + outbound HTTP implies transient execution and cleanup to remove indicators."
+      },
+      {
+        "node_uuid": "C337B3BA-0200-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "gtcache outbound HTTP to 146.153.68.151:80 from 128.55.12.110:49721; linked to netflow 80370C6E-39C2-9299-4497-500000000040."
+      },
+      {
+        "node_uuid": "A1377EBA-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "gtcache executed via /bin/dash, accessed /tmp, and called out to 146.153.68.151:80—consistent with an installed persistence component being exercised."
+      },
+      {
+        "node_uuid": "4036C6B8-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "gtcache (native messaging host) executed/spawned /bin/dash, accessed /tmp, and contacted external HTTP—persistence component in use."
+      },
+      {
+        "node_uuid": "CB37BFBA-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "Established Native Messaging Host entry at /etc/firefox/native-messaging-hosts/gtcache and used it to spawn /bin/dash and contact 146.153.68.151:80."
+      },
+      {
+        "node_uuid": "D037D3BA-0200-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "Deleted /home/admin/profile read /etc/passwd (account discovery) and sent data to 161.116.88.72:80 (possible exfiltration)."
+      },
+      {
+        "node_uuid": "223838BC-0200-0000-0000-000000000020",
+        "phase": "Defense Evasion",
+        "evidence": "Deleted /home/admin/profile wrote to /var/log/mail while beacons to 161.116.88.72:80—log masquerade/tampering."
+      },
+      {
+        "node_uuid": "D237D6BA-0200-0000-0000-000000000020",
+        "phase": "Defense Evasion",
+        "evidence": "Deleted /home/admin/profile opened log dirs and sent outbound HTTP—transient payload + cleanup behavior."
+      },
+      {
+        "node_uuid": "462B712B-0300-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "qt-opensource .run initiated outbound connection (EVENT_CONNECT) consistent with trojanized installer contacting C2/downloading."
+      },
+      {
+        "node_uuid": "C8294E28-0300-0000-0000-000000000020",
+        "phase": "Delivery",
+        "evidence": "rsync spawned by sshd wrote hidden payload /home/admin/.qt-opensource-linux-x64-5.10.1.run.XhFAC2 indicating remote file transfer/staging over SSH."
+      },
+      {
+        "node_uuid": "03000000-95CA-0C00-0000-000000000000",
+        "phase": "Installation",
+        "evidence": "Process accessed /etc/firefox/native-messaging-hosts/gtcache, consistent with installing/using malicious native messaging host; related to gtcache subject 7837F1B9-0200-0000-0000-000000000020."
+      },
+      {
+        "node_uuid": "BD353EB6-0200-0000-0000-000000000020",
+        "phase": "Reconnaissance",
+        "evidence": "gtcache read /etc/passwd and numerous /proc/* for system/process discovery prior to outbound HTTP to 146.153.68.151:80."
+      },
+      {
+        "node_uuid": "7135AAB4-0200-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Deleted /home/admin/profile cloned itself and sent HTTP to 161.116.88.72:80 (beacon/external comms)."
+      },
+      {
+        "node_uuid": "BC353DB6-0200-0000-0000-000000000020",
+        "phase": "Reconnaissance",
+        "evidence": "gtcache read /etc/passwd (account discovery) then initiated outbound HTTP to 146.153.68.151:80."
+      },
+      {
+        "node_uuid": "C6359FB6-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "gtcache used as native messaging host to spawn /bin/dash which then initiated outbound HTTP—persistence mechanism operational."
+      },
+      {
+        "node_uuid": "C835BAB6-0200-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "gtcache-associated process performed sendto to 146.153.68.151:80 consistent with C2 channel."
+      },
+      {
+        "node_uuid": "C735BAB6-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "gtcache native-host artifact shows /bin/dash -> EVENT_CLONE and outbound HTTP, consistent with persistence/implant execution behavior."
+      },
+      {
+        "node_uuid": "C2357BB6-0200-0000-0000-000000000020",
+        "phase": "Reconnaissance",
+        "evidence": "gtcache enumerated /etc/passwd and /etc/group and touched /var/log before outbound traffic to 146.153.68.151:80."
+      },
+      {
+        "node_uuid": "C935BBB6-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "Created/used gtcache native messaging host entry and performed outbound HTTP; persistence + staging."
+      },
+      {
+        "node_uuid": "EB3597B7-0200-0000-0000-000000000020",
+        "phase": "Defense Evasion",
+        "evidence": "Deleted/terminated /home/admin/profile after HTTP activity—post-action cleanup."
+      },
+      {
+        "node_uuid": "EC3598B7-0200-0000-0000-000000000020",
+        "phase": "Defense Evasion",
+        "evidence": "Deleted /home/admin/profile opened /var/log and sent HTTP—log tampering plus comms."
+      },
+      {
+        "node_uuid": "B63501B6-0200-0000-0000-000000000020",
+        "phase": "Exploitation",
+        "evidence": "/bin/dash executed and immediately cloned/exec'd pass_mgr while redirecting to /dev/null for stealth—shell-based execution chain."
+      },
+      {
+        "node_uuid": "0100D00F-A84B-1E00-0000-000049134A16",
+        "phase": "Defense Evasion",
+        "evidence": "Deleted subject wrote to /var/log/wdev, suggesting log-path masquerading/anti-forensics; related to gtcache activity (F335D6B7...)."
+      },
+      {
+        "node_uuid": "80370C6E-64B2-A174-5848-500000000040",
+        "phase": "Command & Control",
+        "evidence": "Netflow 128.55.12.110:45668->161.116.88.72:80 used repeatedly by /home/admin/profile (deleted) subjects for outbound comms."
+      },
+      {
+        "node_uuid": "EE35ABB7-0200-0000-0000-000000000020",
+        "phase": "Defense Evasion",
+        "evidence": "/home/admin/profile opened /var/log and connected outbound then later deleted—anti-forensics."
+      },
+      {
+        "node_uuid": "CA35BBB6-0200-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "gtcache sent outbound to 146.153.68.151:80 and interacted with local SSH 127.0.0.1:22—C2 plus access maintenance."
+      },
+      {
+        "node_uuid": "F235D6B7-0200-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "gtcache outbound HTTP traffic to 146.153.68.151:80 from 128.55.12.110:49721."
+      },
+      {
+        "node_uuid": "033690B8-0200-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "gtcache-associated process sent traffic to 146.153.68.151:80 indicating beaconing."
+      },
+      {
+        "node_uuid": "FB1F9E30-0000-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "Placeholder /home/admin/profile subject with no event; context suggests link to the deleted /home/admin/profile execution chain used for comms/cleanup."
+      },
+      {
+        "node_uuid": "07369EB8-0200-0000-0000-000000000020",
+        "phase": "Defense Evasion",
+        "evidence": "Deleted /home/admin/profile with self-clone and outbound HTTP suggests staging + cleanup."
+      },
+      {
+        "node_uuid": "03000000-5AD4-0C00-0000-000000000000",
+        "phase": "Reconnaissance",
+        "evidence": "python2.7 associated with gtcache read /proc/14228/maps to enumerate memory mappings (process discovery)."
+      },
+      {
+        "node_uuid": "01368CB8-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "gtcache executed via /bin/dash, accessed logs, and initiated outbound HTTP—persistence host running."
+      },
+      {
+        "node_uuid": "043694B8-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "gtcache spawned /bin/dash, accessed /var/log, and initiated outbound HTTP—persistence + execution."
+      },
+      {
+        "node_uuid": "3536B9B8-0200-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "gtcache executed /bin/dash child and initiated outbound HTTP to 146.153.68.151:80."
+      },
+      {
+        "node_uuid": "F335D6B7-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "gtcache performed outbound HTTP and wrote to suspicious /dev/* path—implant persistence + staging behavior."
+      },
+      {
+        "node_uuid": "0100D00F-1D12-1E00-0000-00009F8F0C12",
+        "phase": "Defense Evasion",
+        "evidence": "/var/log/xdev file node has null event; likely part of log-path masquerading cluster adjacent to /var/log/wdev and /var/log/mail activity."
+      },
+      {
+        "node_uuid": "9F376ABA-0200-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "gtcache initiated outbound HTTP communication to 146.153.68.151:80 (persistent C2)."
+      },
+      {
+        "node_uuid": "3F36C5B8-0200-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "gtcache sendto to 146.153.68.151:80 consistent with beaconing."
+      },
+      {
+        "node_uuid": "CA37B9BA-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "gtcache spawned /bin/dash, interacted with /tmp, and sent outbound HTTP—implant execution via persistence anchor."
+      },
+      {
+        "node_uuid": "7837F1B9-0200-0000-0000-000000000020",
+        "phase": "Reconnaissance",
+        "evidence": "gtcache performed process/memory inspection via /proc and connected to local SSH while sending external HTTP—recon + access maintenance."
+      },
+      {
+        "node_uuid": "5336F2B8-0200-0000-0000-000000000020",
+        "phase": "Exploitation",
+        "evidence": "gtcache used to run /bin/dash and drop /tmp/memtrace.so (payload/injection primitive) then beacon—active malicious capability deployment."
+      },
+      {
+        "node_uuid": "8F3745BA-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "Registered/used gtcache Native Messaging host entry enabling persistent browser-to-local execution."
+      },
+      {
+        "node_uuid": "D137D4BA-0200-0000-0000-000000000020",
+        "phase": "Defense Evasion",
+        "evidence": "Deleted /home/admin/profile cloned itself and connected outbound—attempted trace removal after execution."
+      },
+      {
+        "node_uuid": "CD37C5BA-0200-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "gtcache via /bin/dash touched /tmp and sent outbound HTTP to 146.153.68.151:80."
+      },
+      {
+        "node_uuid": "55361BB9-0200-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "gtcache executed via /bin/dash and initiated outbound HTTP to 146.153.68.151:80."
+      },
+      {
+        "node_uuid": "CE37C9BA-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "Created/used gtcache file as native messaging artifact then spawned /bin/dash and initiated outbound HTTP—persistence established."
+      },
+      {
+        "node_uuid": "7737F1B9-0200-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "gtcache outbound traffic to 146.153.68.151:80 from 128.55.12.110:49721."
+      },
+      {
+        "node_uuid": "56361CB9-0200-0000-0000-000000000020",
+        "phase": "Exploitation",
+        "evidence": "gtcache interacted with /tmp/memtrace.so and performed HTTP egress—suggests loaded malicious .so for memory/credential activity."
+      },
+      {
+        "node_uuid": "03000000-98CA-0C00-0000-000000000000",
+        "phase": "Reconnaissance",
+        "evidence": "gtcache and python2.7 read /proc/13776/maps to enumerate memory mappings (process discovery / prep)."
+      },
+      {
+        "node_uuid": "23383FBC-0200-0000-0000-000000000020",
+        "phase": "Defense Evasion",
+        "evidence": "Removed/deleted /home/admin/profile after activity (cleanup)."
+      },
+      {
+        "node_uuid": "903745BA-0200-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "gtcache accessed /proc/*maps, loaded /tmp/memtrace.so, and communicated outbound over HTTP—consistent with credential theft/injection + data handling."
+      },
+      {
+        "node_uuid": "C437B3BA-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "gtcache interacted with memory-tracing artifacts and performed outbound HTTP plus local SSH—persistent implant behavior; related to /tmp/memtrace.so."
+      },
+      {
+        "node_uuid": "1D38E3BB-0200-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Deleted /home/admin/profile opened /var/log, cloned, and sent outbound HTTP to 161.116.88.72:80."
+      },
+      {
+        "node_uuid": "55387DBE-0200-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Deleted /home/admin/profile initiated outbound HTTP to 161.116.88.72:80 (beacon/data egress)."
+      },
+      {
+        "node_uuid": "273847BC-0200-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "Deleted /home/admin/profile wrote to /dev/glx_alsa_675 and sent HTTP to 161.116.88.72:80—staging + external comms."
+      },
+      {
+        "node_uuid": "54387BBE-0200-0000-0000-000000000020",
+        "phase": "Defense Evasion",
+        "evidence": "Deleted /home/admin/profile accessed /var/log while doing outbound comms—anti-forensics with C2."
+      },
+      {
+        "node_uuid": "4D38FABD-0200-0000-0000-000000000020",
+        "phase": "Reconnaissance",
+        "evidence": "Process executed /bin/uname from /var/log/mail context to enumerate OS/kernel details."
+      },
+      {
+        "node_uuid": "482B712B-0300-0000-0000-000000000020",
+        "phase": "Reconnaissance",
+        "evidence": "qt-opensource .run read machine-id and initiated socket comms—host fingerprinting + network behavior."
+      },
+      {
+        "node_uuid": "452B712B-0300-0000-0000-000000000020",
+        "phase": "Reconnaissance",
+        "evidence": "qt-opensource .run performed CPU availability check and received data via local socket/IPC—runtime environment checks."
+      },
+      {
+        "node_uuid": "80370C6E-39C2-9299-4497-500000000040",
+        "phase": "Command & Control",
+        "evidence": "Netflow 128.55.12.110:49721->146.153.68.151:80 attributed to /bin/dash and gtcache—primary HTTP C2 channel."
+      },
+      {
+        "node_uuid": "B53501B6-0200-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "/bin/dash executed gtcache and established outbound HTTP to 146.153.68.151:80 (shell-driven stager/beacon)."
+      },
+      {
+        "node_uuid": "0100D00F-1425-1E00-0000-000048F78F1C",
+        "phase": "Defense Evasion",
+        "evidence": "Multiple suspicious processes opened /var/log, consistent with inspection/tampering to hide activity; related to gtcache."
+      },
+      {
+        "node_uuid": "B33501B6-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "Fake Firefox from Downloads modified /etc/firefox/native-messaging-hosts (gtcache), spawned pass_mgr, read passwordfile.dat, and communicated over HTTP—dropper installing persistence + credential components."
+      },
+      {
+        "node_uuid": "03000000-31BF-0C00-0000-000000000000",
+        "phase": "Reconnaissance",
+        "evidence": "python2.7 read /proc/1226/maps to enumerate memory mappings (process discovery/injection prep)."
+      },
+      {
+        "node_uuid": "0100D00F-5FC5-0600-0000-00008441BC36",
+        "phase": "Delivery",
+        "evidence": "Hidden Qt payload file written by rsync then opened/read/executed by /bin/bash—staged file delivered via SSH transfer."
+      },
+      {
+        "node_uuid": "05000000-1F32-0000-0000-000000000000",
+        "phase": "Actions on Objectives",
+        "evidence": "Suspicious /dev/glx_alsa_675 used for repeated read/write by fluxbox—likely covert IPC/staging for collected data or command buffers."
+      },
+      {
+        "node_uuid": "7F000001-9DA8-7F00-0001-160000000040",
+        "phase": "Command & Control",
+        "evidence": "Loopback SSH 127.0.0.1:43165->127.0.0.1:22 suggests local pivot/tunnel; related to gtcache (CA35BBB6...)."
+      },
+      {
+        "node_uuid": "0100D00F-A84B-1E00-0000-00008C1CB31C",
+        "phase": "Defense Evasion",
+        "evidence": "Execution from /var/log/mail indicates disguised payload run from log path; linked to deleted /home/admin/profile context."
+      },
+      {
+        "node_uuid": "0100D00F-A60F-2400-0000-0000A43DD030",
+        "phase": "Weaponization",
+        "evidence": "/tmp/memtrace.so used while writing/setting up gtcache native-messaging host—represents the malicious tooling component enabling memory operations."
+      },
+      {
+        "node_uuid": "0100D00F-B700-2800-0000-00002BDE0334",
+        "phase": "Installation",
+        "evidence": "Downloaded Firefox wrote native messaging host manifest /etc/firefox/native-messaging-hosts/gtcache—persistence installation artifact."
+      },
+      {
+        "node_uuid": "03000000-C6CE-0C00-0000-000000000000",
+        "phase": "Reconnaissance",
+        "evidence": "python2.7 and gtcache read /proc/14204/maps to inspect memory mappings of PID 14204."
+      },
+      {
+        "node_uuid": "7F000001-85AA-7F00-0001-160000000040",
+        "phase": "Command & Control",
+        "evidence": "Loopback SSH 127.0.0.1:43653->127.0.0.1:22 suggests tunneling/port-forwarding; related to gtcache (903745BA...)."
+      },
+      {
+        "node_uuid": "03000000-C3CE-0C00-0000-000000000000",
+        "phase": "Reconnaissance",
+        "evidence": "Accessed /proc/14204/task to enumerate threads/tasks—process discovery likely supporting injection/evasion."
+      },
+      {
+        "node_uuid": "03000000-57D4-0C00-0000-000000000000",
+        "phase": "Reconnaissance",
+        "evidence": "Accessed /proc/14228/task while opening gtcache—thread/process enumeration adjacent to persistence component."
+      },
+      {
+        "node_uuid": "7F000001-04AB-7F00-0001-160000000040",
+        "phase": "Command & Control",
+        "evidence": "gtcache-associated loopback SSH 127.0.0.1:43780->127.0.0.1:22 indicates local tunnel/control channel."
+      },
+      {
+        "node_uuid": "0100D00F-0A01-2800-0000-00006A2F0F27",
+        "phase": "Installation",
+        "evidence": "pass_mgr native-messaging host entry placed under /etc/firefox/native-messaging-hosts enabling ongoing browser-launched helper execution."
+      },
+      {
+        "node_uuid": "BE6E0465-0200-0000-0000-000000000020",
+        "phase": "Delivery",
+        "evidence": "Fluxbox launched /home/admin/Downloads/firefox/firefox (and /bin/bash) with network activity—suggests user-session delivery/execution of trojanized binary."
+      },
+      {
+        "node_uuid": "0100D00F-0D01-2800-0000-00000A315129",
+        "phase": "Actions on Objectives",
+        "evidence": "passwordfile.dat repeatedly read/written by trojanized firefox—credential collection/storage enabling objective completion."
+      },
+      {
+        "node_uuid": "CC3499B3-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "Trojanized firefox executed pass_mgr and created/updated passwordfile.dat—installs credential-collection persistence."
+      },
+      {
+        "node_uuid": "EF34BCB3-0200-0000-0000-000000000020",
+        "phase": "Installation",
+        "evidence": "Trojanized firefox launched pass_mgr and wrote passwordfile.dat—persistence + credential access setup."
+      },
+      {
+        "node_uuid": "CD34A2B3-0200-0000-0000-000000000020",
+        "phase": "Actions on Objectives",
+        "evidence": "Trojanized firefox executed pass_mgr and read passwordfile.dat—direct credential access activity."
+      },
+      {
+        "node_uuid": "F62A122B-0300-0000-0000-000000000020",
+        "phase": "Command & Control",
+        "evidence": "/bin/bash spawned from sshd on an interactive TTY executed the Qt .run—operator-driven remote command execution."
+      },
+      {
+        "node_uuid": "0B000000-0500-0000-0000-000000000000",
+        "phase": "Command & Control",
+        "evidence": "/dev/pts/2 indicates active interactive SSH session with spawned shells (bash/dash) used for command execution."
+      }
+    ],
+    "missing_phases": [
+      {
+        "phase": "Reconnaissance",
+        "hypothesis": "No explicit external recon (scanning/OSINT) is visible in-host; observed recon is primarily local discovery (/etc/passwd, /proc/*, uname). External recon may have occurred off-host or is not captured in this telemetry."
+      },
+      {
+        "phase": "Weaponization",
+        "hypothesis": "We see a malicious .so (/tmp/memtrace.so) and trojanized installers, but no explicit build/packaging steps. Weaponization likely occurred on attacker infrastructure prior to delivery."
+      },
+      {
+        "phase": "Delivery",
+        "hypothesis": "Initial delivery vector for the trojanized /home/admin/Downloads/firefox/firefox is not directly evidenced (phishing, drive-by, manual download). We only see execution/installation aftermath and a separate SSH+rsync delivery for the Qt payload."
+      }
+    ],
+    "follow_up_requests": [
+      {
+        "phase": "Delivery",
+        "node_uuid": "CC3499B3-0200-0000-0000-000000000020",
+        "reason": "Confirm how /home/admin/Downloads/firefox/firefox arrived (browser download history, mail client artifacts, shell history) to identify initial access vector and scope."
+      },
+      {
+        "phase": "Installation",
+        "node_uuid": "0100D00F-B700-2800-0000-00002BDE0334",
+        "reason": "Recover and review the exact Native Messaging manifest contents for gtcache (name, allowed origins/extensions, path to binary) to understand persistence trigger and extension linkage."
+      },
+      {
+        "phase": "Actions on Objectives",
+        "node_uuid": "0100D00F-0D01-2800-0000-00000A315129",
+        "reason": "Collect and analyze passwordfile.dat to determine what credentials/data were stored, whether encrypted, and whether it was transmitted out."
+      },
+      {
+        "phase": "Exploitation",
+        "node_uuid": "0100D00F-A60F-2400-0000-0000A43DD030",
+        "reason": "Acquire /tmp/memtrace.so (hash, strings, symbols) and determine injection/credential-theft capability; validate which processes it attached to (tie to /proc/*/maps reads)."
+      },
+      {
+        "phase": "Command & Control",
+        "node_uuid": "80370C6E-39C2-9299-4497-500000000040",
+        "reason": "Extract full HTTP metadata (SNI/Host header, URI paths, user-agent, payload sizes) for 146.153.68.151:80 to classify as beaconing vs exfil and identify campaign infrastructure."
+      },
+      {
+        "phase": "Command & Control",
+        "node_uuid": "80370C6E-64B2-A174-5848-500000000040",
+        "reason": "Extract HTTP payload indicators for 161.116.88.72:80 and determine what /home/admin/profile transmitted (exfil vs heartbeat)."
+      },
+      {
+        "phase": "Command & Control",
+        "node_uuid": "7F000001-04AB-7F00-0001-160000000040",
+        "reason": "Validate whether loopback SSH sessions represent port-forwarding (ssh -L/-R/-D) by correlating with sshd logs and process command-lines; determine what services were tunneled."
+      },
+      {
+        "phase": "Delivery",
+        "node_uuid": "C8294E28-0300-0000-0000-000000000020",
+        "reason": "Confirm remote source of rsync transfer (remote IP/user, SSH auth method) and whether it indicates attacker-operated SSH access or legitimate admin activity turned malicious."
+      },
+      {
+        "phase": "Exploitation",
+        "node_uuid": "B33501B6-0200-0000-0000-000000000020",
+        "reason": "Validate whether the trojanized firefox performed privilege escalation to write under /etc/firefox/native-messaging-hosts (check sudo usage, file ownership, timestamps) and identify parent process chain (user click vs remote execution)."
+      },
+      {
+        "phase": "Actions on Objectives",
+        "node_uuid": "D037D3BA-0200-0000-0000-000000000020",
+        "reason": "Confirm whether /etc/passwd reads were followed by exfiltration (file content or derived data sent) by correlating timing with the 161.116.88.72 netflow and any HTTP bodies."
+      }
+    ],
+    "false_iocs": []
+  },
+  "final_iocs": [
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "7F000001-CFA9-7F00-0001-160000000040",
+      "node_type": "netflow",
+      "label": "127.0.0.1:43471->127.0.0.1:22",
+      "confidence": null,
+      "source": "leader",
+      "event": "A local process initiated an SSH connection over loopback (127.0.0.1:43471 -> 127.0.0.1:22), consistent with a hidden local tunnel or backdoor-style control channel.",
+      "reason": "Command and Control / Lateral Movement (local loopback SSH used for covert access/pivoting)",
+      "related_ioc_uuid": "7837F1B9-0200-0000-0000-000000000020",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "B73501B6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Executed /etc/firefox/native-messaging-hosts/gtcache (via /bin/dash), performed light host recon (CPU online state), and received HTTP traffic from 146.153.68.151:80.",
+      "reason": "Persistence (Browser native-messaging host abuse) — placement/usage of a binary or host component under /etc/firefox/native-messaging-hosts is consistent with establishing a browser-integrated foothold that can be triggered via Firefox extensions/native messaging.",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "B43501B6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/pass_mgr",
+      "confidence": null,
+      "source": "leader",
+      "event": "Native-messaging host binary `/etc/firefox/native-messaging-hosts/pass_mgr` executed and spawned `/bin/dash` processes, indicating browser-assisted execution of a local payload.",
+      "reason": "Execution (Native Messaging host abuse to run local code via browser -> shell spawning)",
+      "related_ioc_uuid": "B33501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C1357AB6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "A process masquerading as a Firefox native-messaging host at /etc/firefox/native-messaging-hosts/gtcache spawned /bin/dash and generated outbound HTTP traffic to 146.153.68.151:80.",
+      "reason": "Command and Control (C2) / Defense Evasion (persistence via browser native messaging host)",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "ED35A9B7-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted /home/admin/profile process read/wrote unusual files under /var/log and sent HTTP traffic to 161.116.88.72:80 after cloning, consistent with a malicious process performing log manipulation and C2 communication.",
+      "reason": "Defense Evasion (log tampering) / Command & Control (outbound beaconing) / Privilege Escalation or Execution (process cloning)",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "F135CDB7-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Native-messaging host artifact at /etc/firefox/native-messaging-hosts/gtcache initiated an outbound HTTP connection to 146.153.68.151:80, likely as a persistence-backed C2 channel.",
+      "reason": "Command and Control (C2)",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "D037D3BA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Cloned execution of /home/admin/profile read /etc/passwd and sent the collected data to external host 161.116.88.72:80 over HTTP.",
+      "reason": "Actions on Objectives (Collection + Exfiltration) — the subject accessed local account data (/etc/passwd) and transmitted data to an external IP over HTTP (sendto to 161.116.88.72:80), consistent with collecting host/user information and exfiltrating it off-host.",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0836A1B8-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "A deleted admin-owned process (/home/admin/profile) performed outbound network communication to 161.116.88.72:80 and was spawned/cloned from another /home/admin/profile subject, consistent with attacker activity attempting to hide execution and maintain continuity.",
+      "reason": "Defense Evasion",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0A36B3B8-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "A (now-deleted) /home/admin/profile subject initiated an outbound HTTP connection to 161.116.88.72:80 and performed a clone operation of itself, consistent with execution from a transient/cleaned-up process while communicating externally.",
+      "reason": "Defense Evasion (Indicator Removal on Host) / Command and Control (Outbound connectivity)",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C337B3BA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Process associated with /etc/firefox/native-messaging-hosts/gtcache initiated outbound HTTP communication to 146.153.68.151:80 (from 128.55.12.110:49721), consistent with a browser-native-messaging backdoor phoning home.",
+      "reason": "Command and Control (C2)",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "A1377EBA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "A suspicious Firefox native-messaging host entry named 'gtcache' executed via /bin/dash, accessed /tmp, and initiated an outbound HTTP connection to 146.153.68.151:80.",
+      "reason": "Persistence (Browser Native Messaging abuse) / Command and Control",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "4036C6B8-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Native messaging host component 'gtcache' executed from /etc/firefox/native-messaging-hosts and spawned /bin/dash, accessed /tmp, and initiated outbound HTTP traffic to 146.153.68.151:80.",
+      "reason": "Installation/Persistence",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "CB37BFBA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Established a Firefox Native Messaging Host entry at /etc/firefox/native-messaging-hosts/gtcache and used it to spawn /bin/dash and contact 146.153.68.151:80.",
+      "reason": "Persistence",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "223838BC-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted process /home/admin/profile initiated an outbound HTTP connection to 161.116.88.72:80 and wrote to /var/log/mail, consistent with a stealthy C2-beaconing process modifying local artifacts.",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "D237D6BA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "A deleted executable/session (/home/admin/profile) opened log directories and sent outbound HTTP traffic to 161.116.88.72:80, consistent with running a transient payload and cleaning up evidence.",
+      "reason": "Defense Evasion / Exfiltration (artifact removal + outbound HTTP comms)",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "462B712B-0300-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/qt-opensource-linux-x64-5.10.1.run",
+      "confidence": null,
+      "source": "leader",
+      "event": "The executable /home/admin/qt-opensource-linux-x64-5.10.1.run initiated an outbound network connection (EVENT_CONNECT) to an unspecified remote destination (netflow::LOCAL:0->NA:0), consistent with a trojanized installer establishing C2 or downloading follow-on payloads.",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "442B712B-0300-0000-0000-000000000020",
+      "related_ioc_label": "/bin/bash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "03000000-95CA-0C00-0000-000000000000",
+      "node_type": "file",
+      "label": "/proc/13776/task",
+      "confidence": null,
+      "source": "leader",
+      "event": "A process associated with /proc/13776/task accessed Firefox’s Native Messaging host entry (/etc/firefox/native-messaging-hosts/gtcache), consistent with installing/using a malicious native messaging host for persistence and browser data access.",
+      "reason": "Defense Evasion / Persistence (tampering with Firefox Native Messaging host configuration to enable a stealthy browser-to-local binary bridge)",
+      "related_ioc_uuid": "7837F1B9-0200-0000-0000-000000000020",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "BD353EB6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Process masquerading as a Firefox native messaging host (/etc/firefox/native-messaging-hosts/gtcache) reads /etc/passwd and numerous /proc/* files for system/process discovery and sends outbound HTTP traffic to 146.153.68.151:80.",
+      "reason": "Discovery (host reconnaissance) + Command and Control (HTTP beaconing) — the native-messaging-host styled binary/script enumerates local accounts/process state via /etc/passwd and /proc and then sends traffic to an external HTTP endpoint.",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "7135AAB4-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "A (now-deleted) subject at /home/admin/profile initiated an outbound HTTP connection from 128.55.12.110:45668 to 161.116.88.72:80 and shows a clone event, suggesting a short-lived process used for external communication and evasion.",
+      "reason": "Defense Evasion (cover tracks) / Exfiltration or C2 (network send) — the subject appears deleted while also performing an outbound HTTP send, consistent with a transient process used to communicate externally and then remove evidence.",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "BC353DB6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Masqueraded Firefox native-messaging host (/etc/firefox/native-messaging-hosts/gtcache) read /etc/passwd and sent outbound HTTP traffic to 146.153.68.151:80.",
+      "reason": "Command and Control (C2) / Credential Access (Discovery): A process masquerading as a Firefox native-messaging host accessed local account data (/etc/passwd) and then initiated outbound network communication, consistent with host discovery/credential harvesting followed by C2/check-in or exfiltration.",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C6359FB6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Created/used a Firefox Native Messaging host entry at /etc/firefox/native-messaging-hosts/gtcache and used it to spawn /bin/dash which initiated an outbound HTTP connection to 146.153.68.151:80.",
+      "reason": "Persistence (Firefox Native Messaging host abuse) / Command-and-Control (outbound HTTP from the implanted host component)",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C43590B6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted /home/admin/profile-associated subject initiated outbound HTTP traffic (128.55.12.110:45668 -> 161.116.88.72:80) and performed a clone action, consistent with staged execution followed by cleanup and possible C2/exfil.",
+      "reason": "Command and Control (C2) / Exfiltration (reason: the process associated with the deleted /home/admin/profile performs an outbound send to an external IP over HTTP, consistent with beaconing or data transfer to attacker infrastructure; deletion suggests cleanup/anti-forensics after network activity).",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C835BAB6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Process associated with Firefox native-messaging host path (/etc/firefox/native-messaging-hosts/gtcache) initiated outbound network sendto to 146.153.68.151:80, consistent with a malicious browser-extension/native-host C2 channel.",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C735BAB6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "A suspicious Firefox Native Messaging host entry (/etc/firefox/native-messaging-hosts/gtcache) executed/was leveraged to initiate outbound HTTP communication to 146.153.68.151:80 and is associated with shell-based process cloning (/bin/dash -> EVENT_CLONE).",
+      "reason": "Persistence (Native Messaging host abuse) — a binary/script placed under /etc/firefox/native-messaging-hosts is a high-signal mechanism to persist via browser integration and enable browser-to-local code execution; its subsequent outbound network activity suggests it is being used as an execution/persistence point rather than a benign config artifact.",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C2357BB6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Masqueraded Firefox native-messaging host \"gtcache\" (spawned via /bin/dash) enumerated local accounts (/etc/passwd, /etc/group), touched /var/log, then sent outbound traffic to 146.153.68.151:80.",
+      "reason": "Discovery (Account Discovery) + Command and Control/Exfiltration (suspected): a process masquerading as a Firefox native-messaging host reads /etc/passwd and /etc/group and sends network traffic to an external IP, consistent with local enumeration followed by outbound communication.",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C935BBB6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Created/used a suspicious Firefox native-messaging-host entry at /etc/firefox/native-messaging-hosts/gtcache and performed outbound HTTP communication to 146.153.68.151:80, consistent with persistence + C2 staging.",
+      "reason": "Persistence (abuse of Firefox Native Messaging host path to establish a browser-integrated foothold and enable future command/traffic via a trusted browser interface)",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "EB3597B7-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted/terminated subject \"/home/admin/profile\" after initiating outbound HTTP traffic to 161.116.88.72:80, consistent with post-action cleanup.",
+      "reason": "Defense Evasion / Impact (cleanup): deletion of an execution context following network activity suggests attacker attempts to remove artifacts and hinder forensic recovery.",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "EC3598B7-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted process context “/home/admin/profile” opened /var/log and sent outbound HTTP traffic to 161.116.88.72:80, consistent with log-tampering plus C2/exfil activity.",
+      "reason": "Defense Evasion / Command and Control",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "B63501B6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/bin/dash",
+      "confidence": null,
+      "source": "leader",
+      "event": "/bin/dash executed and immediately cloned/exec'd /etc/firefox/native-messaging-hosts/pass_mgr while opening /dev/null (likely to redirect output for stealth).",
+      "reason": "Execution (shell spawned to run follow-on tooling and suppress output)",
+      "related_ioc_uuid": "B43501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/pass_mgr"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0100D00F-A84B-1E00-0000-000049134A16",
+      "node_type": "file",
+      "label": "/var/log/wdev",
+      "confidence": null,
+      "source": "leader",
+      "event": "A deleted subject process wrote to /var/log/wdev, suggesting attacker-controlled logging/output used to hide activity or persist operator data under a log-like path.",
+      "reason": "Defense Evasion (log tampering / masquerading as a log artifact)",
+      "related_ioc_uuid": "F335D6B7-0200-0000-0000-000000000020",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "node_type": "netflow",
+      "label": "128.55.12.110:45668->161.116.88.72:80",
+      "confidence": null,
+      "source": "leader",
+      "event": "HTTP network flow from 128.55.12.110:45668 to 161.116.88.72:80 is repeatedly driven by execution of /home/admin/profile, indicating a C2-style beacon or tasking channel over port 80.",
+      "reason": "Command & Control",
+      "related_ioc_uuid": "FC1F9E30-0000-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/profile"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "EE35ABB7-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "A suspicious subject (/home/admin/profile, later deleted) opened /var/log and initiated an outbound HTTP connection to 161.116.88.72:80, suggesting log access and potential staging/command traffic before deletion to evade investigation.",
+      "reason": "Defense Evasion (covering tracks / anti-forensics)",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "CA35BBB6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Native-messaging-host-like component \"gtcache\" sent outbound traffic to 146.153.68.151:80 and interacted with local SSH (127.0.0.1:22), consistent with a persistence-backed C2 channel and access maintenance.",
+      "reason": "Command and Control (C2) / Persistence: a suspicious native-messaging-host style subject performs external HTTP egress and local SSH interaction consistent with maintaining access and communicating with an operator, while also touching process introspection artifacts.",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "F235D6B7-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Process tied to /etc/firefox/native-messaging-hosts/gtcache sent outbound HTTP traffic to 146.153.68.151:80 from 128.55.12.110:49721.",
+      "reason": "Command and Control (C2) - A process associated with a Firefox Native Messaging Host path initiates outbound network communication over HTTP, consistent with beaconing or remote tasking via a covert browser-integration channel.",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "033690B8-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "A process associated with a Firefox native-messaging host path (/etc/firefox/native-messaging-hosts/gtcache) sent network traffic to 146.153.68.151:80, indicating likely C2/beaconing via a browser-extension/native host mechanism.",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "FB1F9E30-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile",
+      "confidence": null,
+      "source": "leader",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "07369EB8-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "A deleted subject (/home/admin/profile) initiated an outbound HTTP connection to 161.116.88.72:80 and performed a clone of itself (/home/admin/profile -> EVENT_CLONE), consistent with staging/copying and subsequent cleanup.",
+      "reason": "Defense Evasion (indicator of cleanup) / Exfiltration or C2 (network send)",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "03000000-5AD4-0C00-0000-000000000000",
+      "node_type": "file",
+      "label": "/proc/14228/maps",
+      "confidence": null,
+      "source": "leader",
+      "event": "A Python2.7 process associated with a Firefox native-messaging host (gtcache) opened and read /proc/14228/maps to enumerate another process’s memory mappings.",
+      "reason": "Discovery (Process Discovery / Memory Layout Recon)",
+      "related_ioc_uuid": "C437B3BA-0200-0000-0000-000000000020",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "01368CB8-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "A suspicious Firefox Native Messaging Host entry (/etc/firefox/native-messaging-hosts/gtcache) executed via /bin/dash, accessed logs, and initiated outbound HTTP traffic to 146.153.68.151:80.",
+      "reason": "Persistence (Native Messaging Host abuse to bridge Firefox and a local backdoor process)",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "043694B8-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "A process associated with the Firefox native-messaging host path (/etc/firefox/native-messaging-hosts/gtcache) spawned /bin/dash, accessed /var/log, and initiated an outbound HTTP connection to 146.153.68.151:80.",
+      "reason": "Persistence (browser native-messaging host abuse) / Command-and-Control (outbound HTTP beacons)",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "3536B9B8-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "A suspicious Firefox native-messaging-host entry (/etc/firefox/native-messaging-hosts/gtcache) executed a /bin/dash child process and initiated outbound HTTP traffic to 146.153.68.151:80, consistent with native-host abuse for C2.",
+      "reason": "Command and Control (C2) / Execution",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "F335D6B7-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Process associated with /etc/firefox/native-messaging-hosts/gtcache performed outbound HTTP communication and wrote to a suspicious /dev/* path, consistent with a native-messaging-based persistence implant with C2 activity.",
+      "reason": "Persistence (abusing Firefox Native Messaging host path to establish a privileged browser-to-local backchannel and survive reboots)",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0100D00F-1D12-1E00-0000-00009F8F0C12",
+      "node_type": "file",
+      "label": "/var/log/xdev",
+      "confidence": null,
+      "source": "leader",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "9F376ABA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "A process identified as /etc/firefox/native-messaging-hosts/gtcache initiated outbound HTTP communication to 146.153.68.151:80, consistent with a malicious native-messaging host used for persistent C2.",
+      "reason": "Persistence (abuse of Firefox Native Messaging host path to maintain a browser-to-local backdoor conduit)",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "3F36C5B8-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "A process associated with /etc/firefox/native-messaging-hosts/gtcache initiated outbound network communication (sendto) to 146.153.68.151:80, consistent with a malicious native-messaging host enabling persistent C2 via the browser.",
+      "reason": "Persistence (abuse of Firefox Native Messaging host path to establish a durable browser-to-local backdoor/channel; paired with outbound HTTP activity suggests it is being used to broker C2 traffic or data exfiltration when invoked).",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "CA37B9BA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "A suspicious Firefox native-messaging-host-like subject (/etc/firefox/native-messaging-hosts/gtcache) spawned a shell (/bin/dash), interacted with /tmp, and sent outbound HTTP traffic to 146.153.68.151:80.",
+      "reason": "Persistence (Browser extension/native messaging host abuse) + Command and Control (outbound HTTP from a masqueraded browser integration binary/script)",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "7837F1B9-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Suspicious native-messaging host component \"gtcache\" executed from /etc/firefox/native-messaging-hosts, performed process/memory inspection via /proc, connected to local SSH, and sent traffic to an external HTTP endpoint.",
+      "reason": "Command and Control (C2) / Defense Evasion (persistence via Firefox Native Messaging host masquerade)",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "5336F2B8-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Abused a Firefox native-messaging host path (gtcache) to run /bin/dash, drop /tmp/memtrace.so, and beacon to 146.153.68.151:80.",
+      "reason": "Persistence (browser native-messaging host abuse) with Execution/Defense Evasion support",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "8F3745BA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Registered/used a Firefox native-messaging host entry at /etc/firefox/native-messaging-hosts/gtcache to enable persistent browser-to-local process execution and outbound communication.",
+      "reason": "Persistence (Browser native-messaging host abuse)",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "D137D4BA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "A deleted subject/process associated with /home/admin/profile cloned itself and initiated an outbound HTTP connection to 161.116.88.72:80, consistent with execution plus attempted trace removal.",
+      "reason": "Defense Evasion (artifact removal/timestomping-like behavior via deletion) + Command and Control (outbound HTTP connection)",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "CD37C5BA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Masqueraded Firefox native-messaging host “gtcache” executed via /bin/dash, touched /tmp, and sent outbound HTTP traffic to 146.153.68.151:80.",
+      "reason": "Execution & Command-and-Control (persistence-like browser integration): a process masquerading as a Firefox native-messaging host (“/etc/firefox/native-messaging-hosts/gtcache”) spawns a shell, accesses /tmp, and makes an outbound HTTP connection, consistent with executing a payload and calling out to external infrastructure.",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "55361BB9-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "A suspicious Firefox native-messaging host entry (/etc/firefox/native-messaging-hosts/gtcache) executed via /bin/dash and initiated an outbound HTTP connection to 146.153.68.151:80.",
+      "reason": "Persistence (Browser native-messaging host abuse) / Command & Control (outbound HTTP from the registered host process)",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "CE37C9BA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Created/used a file at /etc/firefox/native-messaging-hosts/gtcache as a Firefox Native Messaging host artifact, then spawned /bin/dash and initiated outbound HTTP traffic to 146.153.68.151:80.",
+      "reason": "Persistence (abuse of Firefox Native Messaging host path to anchor a malicious host/extension bridge and survive reboots/user sessions)",
+      "related_ioc_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/bin/dash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "7737F1B9-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Process at /etc/firefox/native-messaging-hosts/gtcache sent outbound traffic to 146.153.68.151:80 (from 128.55.12.110:49721), indicating possible C2 over HTTP.",
+      "reason": "Command and Control (C2) - A process associated with a Firefox Native Messaging Host path initiated outbound network communication, consistent with a browser-extension/native-host conduit being abused for remote tasking or data relay.",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "56361CB9-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "A process associated with /etc/firefox/native-messaging-hosts/gtcache performed network egress to 146.153.68.151:80 and interacted with a suspicious in-memory/temporary shared object (/tmp/memtrace.so), consistent with a malicious Firefox native-messaging host used for persistence and C2.",
+      "reason": "Persistence (browser native-messaging host abuse) / Command-and-Control (HTTP egress via helper process)",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "03000000-98CA-0C00-0000-000000000000",
+      "node_type": "file",
+      "label": "/proc/13776/maps",
+      "confidence": null,
+      "source": "leader",
+      "event": "Processes /etc/firefox/native-messaging-hosts/gtcache and /usr/bin/python2.7 opened and read /proc/13776/maps to enumerate the target process's memory mappings.",
+      "reason": "Discovery (Process Discovery / Defense Evasion prep)",
+      "related_ioc_uuid": "7837F1B9-0200-0000-0000-000000000020",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "23383FBC-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted or removed the subject/executable at /home/admin/profile after activity, consistent with cleanup to hinder investigation.",
+      "reason": "Defense Evasion",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "903745BA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Process associated with /etc/firefox/native-messaging-hosts/gtcache accessed another process’s memory maps (via /proc/14204/maps), loaded a suspicious /tmp/memtrace.so, and communicated outbound over HTTP—consistent with a malicious Firefox native-messaging host used for data theft/persistence.",
+      "reason": "Defense Evasion & Credential Access (browser native-messaging host abuse + process injection/credential harvesting behavior)",
+      "related_ioc_uuid": "0100D00F-A60F-2400-0000-0000A43DD030",
+      "related_ioc_label": "/tmp/memtrace.so"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C437B3BA-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Process tied to /etc/firefox/native-messaging-hosts/gtcache interacted with memory-tracing artifacts and performed outbound HTTP plus local SSH activity, consistent with a malicious Firefox Native Messaging host used for persistence and C2/data handling.",
+      "reason": "Persistence (Browser-native messaging host abuse)",
+      "related_ioc_uuid": "0100D00F-A60F-2400-0000-0000A43DD030",
+      "related_ioc_label": "/tmp/memtrace.so"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "1D38E3BB-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted process `/home/admin/profile` opened `/var/log`, cloned another `/home/admin/profile` subject, and sent outbound HTTP traffic to 161.116.88.72:80.",
+      "reason": "Command and Control (C2) / Exfiltration: the deleted subject `/home/admin/profile` initiates outbound network communications (EVENT_SENDTO) to an external IP over HTTP (port 80), consistent with beaconing or data transfer rather than normal local profile handling.",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "55387DBE-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted subject /home/admin/profile initiated an outbound HTTP connection (128.55.12.110:45668 -> 161.116.88.72:80), suggesting C2 beacons/data egress followed by process cloning for persistence/evasion.",
+      "reason": "Command and Control",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "273847BC-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted subject /home/admin/profile wrote to /dev/glx_alsa_675 and sent HTTP traffic from 128.55.12.110:45668 to 161.116.88.72:80, consistent with covert staging and external C2 communication.",
+      "reason": "Command and Control (C2) / Exfiltration (reason: the subject initiates outbound network communication to an external IP over HTTP and performs suspicious device writes, consistent with a payload beaconing and/or staging data for transfer)",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "54387BBE-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": "Deleted process /home/admin/profile initiated an outbound HTTP connection to 161.116.88.72:80 and accessed /var/log, consistent with a tampered/masquerading user-land implant attempting C2 and covering tracks.",
+      "reason": "Command and Control (C2) / Exfiltration (initial beaconing over HTTP)",
+      "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+      "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "4D38FABD-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/var/log/mail",
+      "confidence": null,
+      "source": "leader",
+      "event": "A process running under the /var/log/mail subject context cloned itself and executed /bin/uname to enumerate host OS/kernel details, while loading libc via ld.so cache.",
+      "reason": "Discovery (System Information Discovery)",
+      "related_ioc_uuid": "0100D00F-A000-0400-0000-00004870FC18",
+      "related_ioc_label": "/bin/uname"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "482B712B-0300-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/qt-opensource-linux-x64-5.10.1.run",
+      "confidence": null,
+      "source": "leader",
+      "event": "Executed /home/admin/qt-opensource-linux-x64-5.10.1.run, which spawned a bash process, read /var/lib/dbus/machine-id for host identification, and initiated socket communications (connect/send) indicative of command-and-control or downloader behavior.",
+      "reason": "Execution (masqueraded installer run initiating network activity and host fingerprinting)",
+      "related_ioc_uuid": "442B712B-0300-0000-0000-000000000020",
+      "related_ioc_label": "/bin/bash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "452B712B-0300-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/qt-opensource-linux-x64-5.10.1.run",
+      "confidence": null,
+      "source": "leader",
+      "event": "Executed /home/admin/qt-opensource-linux-x64-5.10.1.run from /bin/bash, performed CPU availability check via /sys/devices/system/cpu/online, and received data over a local netflow socket/IPC channel.",
+      "reason": "Execution (installer/script launched from shell; basic host-checking and possible IPC/network interaction during runtime)",
+      "related_ioc_uuid": "442B712B-0300-0000-0000-000000000020",
+      "related_ioc_label": "/bin/bash"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "B53501B6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/bin/dash",
+      "confidence": null,
+      "source": "leader",
+      "event": "/bin/dash spawned/exec'd a suspicious native-messaging-hosts program (gtcache) and established outbound HTTP traffic to 146.153.68.151:80.",
+      "reason": "Command & Control (C2) / Execution — /bin/dash is used as the shell that executes a suspicious Firefox native-messaging-hosts binary (gtcache) and performs outbound HTTP communications to an external IP, consistent with a shell-driven stager/beacon launching and talking to infrastructure.",
+      "related_ioc_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "related_ioc_label": "128.55.12.110:49721->146.153.68.151:80"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0100D00F-1425-1E00-0000-000048F78F1C",
+      "node_type": "file",
+      "label": "/var/log",
+      "confidence": null,
+      "source": "leader",
+      "event": "Multiple suspicious processes (bash, a Firefox native-messaging host entry, and a deleted admin profile) opened /var/log, consistent with log inspection or tampering to hide activity.",
+      "reason": "Defense Evasion (Indicator Removal on Host) / Discovery",
+      "related_ioc_uuid": "C2357BB6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "03000000-31BF-0C00-0000-000000000000",
+      "node_type": "file",
+      "label": "/proc/1226/maps",
+      "confidence": null,
+      "source": "leader",
+      "event": "A Python 2.7 process opened and read /proc/1226/maps to enumerate another process’s memory mappings (likely for inspection, injection targeting, or credential theft).",
+      "reason": "Discovery (Process/Memory Discovery)",
+      "related_ioc_uuid": "CB35BBB6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/usr/bin/python2.7"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0100D00F-5FC5-0600-0000-00008441BC36",
+      "node_type": "file",
+      "label": "/home/admin/.qt-opensource-linux-x64-5.10.1.run.XhFAC2",
+      "confidence": null,
+      "source": "leader",
+      "event": "A hidden Qt installer-lookalike file (/home/admin/.qt-opensource-linux-x64-5.10.1.run.XhFAC2) was written via rsync and then repeatedly opened/read and executed by /bin/bash, indicating staged payload execution.",
+      "reason": "Execution (masqueraded installer dropped and invoked via bash, consistent with running a self-extracting payload)",
+      "related_ioc_uuid": "C8294E28-0300-0000-0000-000000000020",
+      "related_ioc_label": "/usr/bin/rsync"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "80370C6E-39C2-9299-4497-500000000040",
+      "node_type": "netflow",
+      "label": "128.55.12.110:49721->146.153.68.151:80",
+      "confidence": null,
+      "source": "leader",
+      "event": "A suspicious Firefox native-messaging host (gtcache) and /bin/dash generated repeated outbound HTTP traffic from 128.55.12.110:49721 to 146.153.68.151:80, consistent with malware-controlled beaconing or tasking over cleartext web.",
+      "reason": "Command and Control (C2)",
+      "related_ioc_uuid": "B73501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "FC1F9E30-0000-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile",
+      "confidence": null,
+      "source": "leader",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "05000000-1F32-0000-0000-000000000000",
+      "node_type": "file",
+      "label": "/dev/glx_alsa_675",
+      "confidence": null,
+      "source": "leader",
+      "event": "/usr/bin/fluxbox repeatedly opened, read from, and wrote to a suspicious pseudo-device path (/dev/glx_alsa_675), consistent with covert staging/IPC or data buffering under a device-like filename.",
+      "reason": "Defense Evasion / Persistence (masquerading as a device file to hide a writable/readable IPC/staging channel)",
+      "related_ioc_uuid": "BE6E0465-0200-0000-0000-000000000020",
+      "related_ioc_label": "/usr/bin/fluxbox"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "7F000001-9DA8-7F00-0001-160000000040",
+      "node_type": "netflow",
+      "label": "127.0.0.1:43165->127.0.0.1:22",
+      "confidence": null,
+      "source": "leader",
+      "event": "Local process initiated an SSH connection from 127.0.0.1:43165 to 127.0.0.1:22, likely to set up a loopback SSH tunnel or broker access through the local sshd.",
+      "reason": "Command and Control (Local pivot) / Lateral Movement prep: a local process established an SSH connection to localhost (127.0.0.1:22), consistent with creating a local tunnel/port-forward to relay C2 or stage access via SSH.",
+      "related_ioc_uuid": "CA35BBB6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0100D00F-A84B-1E00-0000-00008C1CB31C",
+      "node_type": "file",
+      "label": "/var/log/mail",
+      "confidence": null,
+      "source": "leader",
+      "event": "A process executed directly from /var/log/mail, indicating a disguised payload run from a log-path, with adjacent activity suggesting manipulation of a deleted admin profile context.",
+      "reason": "Defense Evasion (Log tampering) / Command & Control staging (masquerading as a log file)",
+      "related_ioc_uuid": "223838BC-0200-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/profile (deleted)"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "03000000-C6CE-0C00-0000-000000000000",
+      "node_type": "file",
+      "label": "/proc/14204/maps",
+      "confidence": null,
+      "source": "leader",
+      "event": "python2.7 (and a Firefox native-messaging host at /etc/firefox/native-messaging-hosts/gtcache) opened and read /proc/14204/maps to inspect the memory mappings of PID 14204.",
+      "reason": "Discovery (Process Discovery / Defense Evasion prep) — reading /proc/<pid>/maps enumerates a process’s memory layout (loaded modules, heap/stack regions, mappings), commonly used to fingerprint targets, locate injected code regions, or plan memory manipulation/exploitation.",
+      "related_ioc_uuid": "903745BA-0200-0000-0000-000000000020",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "7F000001-85AA-7F00-0001-160000000040",
+      "node_type": "netflow",
+      "label": "127.0.0.1:43653->127.0.0.1:22",
+      "confidence": null,
+      "source": "leader",
+      "event": "Local process established an SSH session on 127.0.0.1:22 (loopback), consistent with SSH port-forwarding/tunneling or a local pivot channel.",
+      "reason": "Lateral Movement (reason: an SSH connection to port 22 is commonly used for interactive remote access; even though this is loopback (127.0.0.1->127.0.0.1), it strongly suggests SSH tunneling/port-forwarding or local pivoting behavior initiated by a suspicious Firefox Native Messaging host component).",
+      "related_ioc_uuid": "903745BA-0200-0000-0000-000000000020",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "03000000-C3CE-0C00-0000-000000000000",
+      "node_type": "file",
+      "label": "/proc/14204/task",
+      "confidence": null,
+      "source": "leader",
+      "event": "Opened /proc/14204/task to enumerate thread/task information for PID 14204, consistent with local process discovery in support of further manipulation or evasion.",
+      "reason": "Discovery (Process/Host Enumeration) — access to /proc/<pid>/task is commonly used to enumerate a target process’s threads and state, often to support process injection, tampering, or evasion. The observed access occurs in proximity to a Firefox native messaging host path, suggesting the attacker is inspecting a process context while staging/using a browser extension/native host foothold.",
+      "related_ioc_uuid": "903745BA-0200-0000-0000-000000000020",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "03000000-57D4-0C00-0000-000000000000",
+      "node_type": "file",
+      "label": "/proc/14228/task",
+      "confidence": null,
+      "source": "leader",
+      "event": "A process accessed /proc/14228/task while also opening /etc/firefox/native-messaging-hosts/gtcache, consistent with inspecting process threads and enumerating/validating a Firefox native-messaging host configuration used for browser integration/persistence.",
+      "reason": "Discovery (process/environment inspection via /proc) leading into Persistence/Defense Evasion (Firefox Native Messaging host inspection)",
+      "related_ioc_uuid": "C437B3BA-0200-0000-0000-000000000020",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0100D00F-0A01-2800-0000-00006A2F0F27",
+      "node_type": "file",
+      "label": "/etc/firefox/native-messaging-hosts/pass_mgr",
+      "confidence": null,
+      "source": "leader",
+      "event": "A native-messaging host entry named \"pass_mgr\" was placed under /etc/firefox/native-messaging-hosts, enabling a Firefox extension to launch a local helper for ongoing credential/password access.",
+      "reason": "Persistence (Browser native-messaging host hijack for credential access)",
+      "related_ioc_uuid": "CC3499B3-0200-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "7F000001-04AB-7F00-0001-160000000040",
+      "node_type": "netflow",
+      "label": "127.0.0.1:43780->127.0.0.1:22",
+      "confidence": null,
+      "source": "leader",
+      "event": "A process tied to /etc/firefox/native-messaging-hosts/gtcache opened a localhost SSH connection (127.0.0.1:43780 -> 127.0.0.1:22), indicative of SSH-based tunneling/port-forwarding or a loopback control channel.",
+      "reason": "Command and Control: loopback SSH session is consistent with establishing a local control channel (ssh used as a tunnel/port-forward/socks proxy) spawned by an unusual browser native-messaging host path, suggesting the SSH connection is an operator-controlled C2 mechanism rather than interactive administration.",
+      "related_ioc_uuid": "C437B3BA-0200-0000-0000-000000000020",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "BE6E0465-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/usr/bin/fluxbox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Fluxbox spawned and executed /home/admin/Downloads/firefox/firefox (and /bin/bash) and exchanged network traffic, indicating a user-session process launching a likely trojanized Firefox from Downloads and enabling C2-capable activity.",
+      "reason": "Execution / Command-and-Control: /usr/bin/fluxbox (a window manager) is behaving like a launcher for an unsigned browser binary from a user Downloads directory and is also performing network send/recv activity. The combination of GUI session process -> spawning /home/admin/Downloads/firefox/firefox (66 clones) plus outbound/inbound socket activity is more consistent with a malicious staged payload or user-land launcher than normal fluxbox window-manager activity.",
+      "related_ioc_uuid": "BF6E0465-0200-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "EF34BCB3-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Executed a suspicious /home/admin/Downloads/firefox/firefox binary that launched /etc/firefox/native-messaging-hosts/pass_mgr and wrote /etc/firefox/native-messaging-hosts/passwordfile.dat, consistent with installing/using a Firefox native-messaging credential stealer for persistence and password collection.",
+      "reason": "Persistence / Credential Access (via Firefox Native Messaging host abuse). The binary under Downloads behaves like a trojanized “firefox” that installs/executes a native-messaging host (pass_mgr) and writes a password-related data file under /etc/firefox/native-messaging-hosts, indicating an attempt to persist inside Firefox’s extension-to-native bridge and harvest credentials.",
+      "related_ioc_uuid": "0100D00F-0A01-2800-0000-00006A2F0F27",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/pass_mgr"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "CD34A2B3-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "A Firefox binary staged in /home/admin/Downloads/firefox/firefox executed a native-messaging helper (pass_mgr) and read /etc/firefox/native-messaging-hosts/passwordfile.dat, consistent with credential access via a malicious browser add-on/bridge.",
+      "reason": "Execution (malicious browser trojan leveraging Firefox native-messaging to run a helper and access credential data)",
+      "related_ioc_uuid": "0100D00F-0A01-2800-0000-00006A2F0F27",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/pass_mgr"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "CC3499B3-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Executed /home/admin/Downloads/firefox/firefox from a Downloads path, which then spawned activity to run /etc/firefox/native-messaging-hosts/pass_mgr and write /etc/firefox/native-messaging-hosts/passwordfile.dat.",
+      "reason": "Delivery - trojanized 'firefox' is staged in a user Downloads directory and then executed, consistent with an initial payload delivered via browser download, email attachment, or copy-from-remote (the subsequent persistence/credential-access actions are downstream effects of this delivered executable).",
+      "related_ioc_uuid": "0100D00F-0A01-2800-0000-00006A2F0F27",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/pass_mgr"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0100D00F-0D01-2800-0000-00000A315129",
+      "node_type": "file",
+      "label": "/etc/firefox/native-messaging-hosts/passwordfile.dat",
+      "confidence": null,
+      "source": "leader",
+      "event": "A suspicious Firefox binary repeatedly opened/read and wrote /etc/firefox/native-messaging-hosts/passwordfile.dat, consistent with creating/updating a credential stash or intermediate collection buffer tied to a browser-integration persistence mechanism.",
+      "reason": "Actions on Objectives (Credential Access) — the file is being created/modified in a privileged, system-wide Firefox integration path in a way consistent with staging or storing collected credentials for later use/exfiltration.",
+      "related_ioc_uuid": "CC3499B3-0200-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "F62A122B-0300-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/bin/bash",
+      "confidence": null,
+      "source": "leader",
+      "event": "/bin/bash spawned from sshd, attached to an interactive TTY, and executed a suspicious Qt .run installer from /home/admin, consistent with post-login payload execution over SSH.",
+      "reason": "Execution / Command and Control",
+      "related_ioc_uuid": "852A042B-0300-0000-0000-000000000020",
+      "related_ioc_label": "/usr/sbin/sshd"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0B000000-0500-0000-0000-000000000000",
+      "node_type": "file",
+      "label": "/dev/pts/2",
+      "confidence": null,
+      "source": "leader",
+      "event": "Remote interactive SSH session used /dev/pts/2 to exchange command input/output via sshd-spawned shells, including activity involving sudo and dash.",
+      "reason": "Command and Control (Interactive Command Execution over SSH/Tty): /dev/pts/2 is a pseudo-terminal used for interactive sessions; repeated OPEN/READ/WRITE by many sshd instances and spawned shells (bash/dash) indicates an active remote interactive session channel used to send commands and receive output.",
+      "related_ioc_uuid": "31737C73-0200-0000-0000-000000000020",
+      "related_ioc_label": "/usr/sbin/sshd"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0100D00F-B700-2800-0000-00002BDE0334",
+      "node_type": "file",
+      "label": "/etc/firefox/native-messaging-hosts/gtcache",
+      "confidence": null,
+      "source": "leader",
+      "event": "Created /etc/firefox/native-messaging-hosts/gtcache to register a Native Messaging host, enabling a browser extension/origin to invoke a local binary for ongoing control and data access.",
+      "reason": "Installation (Persistence via Firefox Native Messaging Host registration)",
+      "related_ioc_uuid": "B33501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0100D00F-A60F-2400-0000-0000A43DD030",
+      "node_type": "file",
+      "label": "/tmp/memtrace.so",
+      "confidence": null,
+      "source": "leader",
+      "event": "Used /tmp/memtrace.so while opening and writing /etc/firefox/native-messaging-hosts/gtcache to register a Firefox native-messaging host, enabling stealthy code execution/persistence via a shared library staged in /tmp.",
+      "reason": "Exploitation (malicious shared-object used to enable code execution via Firefox native-messaging host registration; likely loaded/invoked to achieve execution and follow-on actions such as injection/credential access).",
+      "related_ioc_uuid": "5336F2B8-0200-0000-0000-000000000020",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "960A5385-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/profile (deleted)",
+      "confidence": null,
+      "source": "leader",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C8294E28-0300-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/usr/bin/rsync",
+      "confidence": null,
+      "source": "leader",
+      "event": "rsync (spawned by sshd) wrote /home/admin/.qt-opensource-linux-x64-5.10.1.run.XhFAC2, staging a suspicious installer-like binary in admin’s home via an SSH-mediated transfer.",
+      "reason": "Delivery — remote file transfer/staging via SSH (rsync launched under sshd context) wrote an installer-like payload into an admin home directory, consistent with an operator delivering tooling/payload after gaining SSH access.",
+      "related_ioc_uuid": "C7294E28-0300-0000-0000-000000000020",
+      "related_ioc_label": "/usr/sbin/sshd"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "B33501B6-0200-0000-0000-000000000020",
+      "node_type": "subject",
+      "label": "/home/admin/Downloads/firefox/firefox",
+      "confidence": null,
+      "source": "leader",
+      "event": "Executed fake Firefox from /home/admin/Downloads, wrote /etc/firefox/native-messaging-hosts/gtcache, spawned and executed /etc/firefox/native-messaging-hosts/pass_mgr, accessed passwordfile.dat, and exchanged HTTP traffic with 141.43.176.203:80.",
+      "reason": "Exploitation (the trojanized user-launched binary appears to achieve/operate with elevated privileges to write under /etc and plant a native-messaging host + helper, then initiates C2 over HTTP; the key malicious action here is the abuse of browser trust boundaries + privileged filesystem modification that enables subsequent persistence and credential theft)",
+      "related_ioc_uuid": "B43501B6-0200-0000-0000-000000000020",
+      "related_ioc_label": "/etc/firefox/native-messaging-hosts/pass_mgr"
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "80370C6E-4396-8D2B-B0CB-500000000040",
+      "node_type": "netflow",
+      "label": "128.55.12.110:38467->141.43.176.203:80",
+      "confidence": null,
+      "source": "leader",
+      "event": null,
+      "reason": null,
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    }
+  ],
+  "follow_up_investigations": [
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "CC3499B3-0200-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/home/admin/Downloads/firefox/firefox",
+        "confidence": null,
+        "source": "leader",
+        "event": "Executed a trojanized 'firefox' from Downloads that ran /etc/firefox/native-messaging-hosts/pass_mgr and created/updated /etc/firefox/native-messaging-hosts/passwordfile.dat to enable browser-integrated credential collection and persistence.",
+        "reason": "Persistence/Credential Access - the binary masquerading as Firefox installs/uses a Firefox Native Messaging host (pass_mgr) and writes a password-related data file under /etc/firefox/native-messaging-hosts/, a privileged location commonly abused to persist and siphon browser secrets.",
+        "related_ioc_uuid": "0100D00F-0A01-2800-0000-00006A2F0F27",
+        "related_ioc_label": "/etc/firefox/native-messaging-hosts/pass_mgr"
+      },
+      "story": {
+        "reason": "Delivery - trojanized 'firefox' is staged in a user Downloads directory and then executed, consistent with an initial payload delivered via browser download, email attachment, or copy-from-remote (the subsequent persistence/credential-access actions are downstream effects of this delivered executable).",
+        "event": "Executed /home/admin/Downloads/firefox/firefox from a Downloads path, which then spawned activity to run /etc/firefox/native-messaging-hosts/pass_mgr and write /etc/firefox/native-messaging-hosts/passwordfile.dat.",
+        "story": "This IOC is the suspicious executable located under /home/admin/Downloads/firefox/firefox and executed as a subject. Its location (a nested directory under a user’s Downloads folder) is a classic staging spot for delivered malware masquerading as legitimate software installers or application binaries (here, “firefox”).\n\nOn execution, the process performs actions inconsistent with a legitimate Firefox binary: it triggers execution of /etc/firefox/native-messaging-hosts/pass_mgr and writes/reads /etc/firefox/native-messaging-hosts/passwordfile.dat. That pattern aligns with a delivered trojan whose immediate post-launch behavior is to install or activate a browser “Native Messaging host” mechanism—commonly abused to integrate with a browser extension/connector and harvest credentials—while also establishing a foothold in a privileged, system-wide path. The write activity to passwordfile.dat indicates setup or update of a data store used for subsequent credential collection.\n\nBecause leader guidance requests Delivery focus, the key investigative need is to determine how this binary arrived in Downloads: whether it was saved by a browser, dropped by an email client, or retrieved via command-line tooling. This node is therefore best treated as the delivered payload (the initial executable) that enabled later persistence/credential-access behavior via the native-messaging host components.",
+        "related_ioc_uuid": "0100D00F-0A01-2800-0000-00006A2F0F27",
+        "related_ioc_label": "/etc/firefox/native-messaging-hosts/pass_mgr",
+        "new_clues": [
+          {
+            "node_uuid": "0100D00F-0A01-2800-0000-00006A2F0F27",
+            "graph_name": "graph_12",
+            "label": "/etc/firefox/native-messaging-hosts/pass_mgr",
+            "reason": "This executable is directly invoked after the trojanized Firefox runs; pivoting here can confirm whether pass_mgr is a dropped component, how it was created, and whether it is the credential-harvesting native-messaging host."
+          },
+          {
+            "node_uuid": "0100D00F-0D01-2800-0000-00000A315129",
+            "graph_name": "graph_12",
+            "label": "/etc/firefox/native-messaging-hosts/passwordfile.dat",
+            "reason": "The trojan writes/reads this file in a privileged browser-integration directory; inspecting its creation time, writer processes, and any subsequent reads by other processes can confirm credential collection workflow and scope."
+          },
+          {
+            "node_uuid": "C93499B3-0200-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/home/admin/Downloads/firefox/firefox",
+            "reason": "A second subject node for the same path is present among neighbors; this may represent a different PID/exec instance or a renamed/copy variant—querying it can reveal additional ancestry/parent process context that helps identify the delivery vector."
+          }
+        ],
+        "confidence": 0.78
+      },
+      "new_clues": [
+        {
+          "node_uuid": "0100D00F-0A01-2800-0000-00006A2F0F27",
+          "graph_name": "graph_12",
+          "label": "/etc/firefox/native-messaging-hosts/pass_mgr",
+          "reason": "This executable is directly invoked after the trojanized Firefox runs; pivoting here can confirm whether pass_mgr is a dropped component, how it was created, and whether it is the credential-harvesting native-messaging host."
+        },
+        {
+          "node_uuid": "0100D00F-0D01-2800-0000-00000A315129",
+          "graph_name": "graph_12",
+          "label": "/etc/firefox/native-messaging-hosts/passwordfile.dat",
+          "reason": "The trojan writes/reads this file in a privileged browser-integration directory; inspecting its creation time, writer processes, and any subsequent reads by other processes can confirm credential collection workflow and scope."
+        },
+        {
+          "node_uuid": "C93499B3-0200-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/home/admin/Downloads/firefox/firefox",
+          "reason": "A second subject node for the same path is present among neighbors; this may represent a different PID/exec instance or a renamed/copy variant—querying it can reveal additional ancestry/parent process context that helps identify the delivery vector."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "0100D00F-B700-2800-0000-00002BDE0334",
+        "node_type": "file",
+        "label": "/etc/firefox/native-messaging-hosts/gtcache",
+        "confidence": null,
+        "source": "leader",
+        "event": "A downloaded Firefox binary wrote a Native Messaging Host manifest (/etc/firefox/native-messaging-hosts/gtcache), enabling a local component to receive privileged messages from the browser for persistent control/data access.",
+        "reason": "Persistence (Credential Access/Collection enabler)",
+        "related_ioc_uuid": "B33501B6-0200-0000-0000-000000000020",
+        "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+      },
+      "story": {
+        "reason": "Installation (Persistence via Firefox Native Messaging Host registration)",
+        "event": "Created /etc/firefox/native-messaging-hosts/gtcache to register a Native Messaging host, enabling a browser extension/origin to invoke a local binary for ongoing control and data access.",
+        "story": "This IOC is the Native Messaging Host manifest file placed under /etc/firefox/native-messaging-hosts/gtcache. On Linux, manifests in this directory are trusted by Firefox and are used to bridge a browser extension/web origin to a local executable via the Native Messaging API. Creating this file is a high-signal installation step because it enables long-lived access: any allowed extension/origin can later spawn the registered native host binary and exchange JSON messages with it.\n\nThe graph shows the manifest was written after being opened by a downloaded “firefox” binary located at /home/admin/Downloads/firefox/firefox. That behavior is inconsistent with a legitimate Firefox install path and strongly suggests a trojanized dropper masquerading as Firefox. The presence of EVENT_EXECUTE by /bin/dash near this activity further supports an installer/dropper workflow (shelling out to write system-wide configuration under /etc), which requires elevated privileges and is commonly used to establish persistence.\n\nOperationally, this manifest is the persistence trigger and linkage point: it will specify (1) the native host name, (2) the path to the local host executable (the payload actually run), and (3) the allowed browser extension IDs or web origins permitted to talk to it. Recovering the exact JSON contents of gtcache is critical to identify which extension/origin will activate the host and which on-disk binary is the next-stage payload.",
+        "related_ioc_uuid": "B33501B6-0200-0000-0000-000000000020",
+        "related_ioc_label": "/home/admin/Downloads/firefox/firefox",
+        "new_clues": [
+          {
+            "node_uuid": "B33501B6-0200-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/home/admin/Downloads/firefox/firefox",
+            "reason": "Upstream writer of the manifest; likely dropper/trojanized installer responsible for creating the persistence mechanism."
+          },
+          {
+            "node_uuid": "B53501B6-0200-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/bin/dash",
+            "reason": "Executed around the manifest write; suggests scripted installation steps (e.g., writing /etc files, dropping payloads) and may reveal the commands used and additional artifacts created."
+          }
+        ],
+        "confidence": 0.86
+      },
+      "new_clues": [
+        {
+          "node_uuid": "B33501B6-0200-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/home/admin/Downloads/firefox/firefox",
+          "reason": "Upstream writer of the manifest; likely dropper/trojanized installer responsible for creating the persistence mechanism."
+        },
+        {
+          "node_uuid": "B53501B6-0200-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/bin/dash",
+          "reason": "Executed around the manifest write; suggests scripted installation steps (e.g., writing /etc files, dropping payloads) and may reveal the commands used and additional artifacts created."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "0100D00F-0D01-2800-0000-00000A315129",
+        "node_type": "file",
+        "label": "/etc/firefox/native-messaging-hosts/passwordfile.dat",
+        "confidence": null,
+        "source": "leader",
+        "event": "A suspicious Firefox-related binary from /home/admin/Downloads/firefox/firefox repeatedly opened/read and wrote /etc/firefox/native-messaging-hosts/passwordfile.dat, indicating a malicious drop/modify of a credential-related artifact in a privileged browser integration path.",
+        "reason": "Persistence (Credential Access enabling) — a non-standard file dropped into Firefox’s system native-messaging-hosts directory strongly suggests an attempt to persistently integrate with the browser/extension ecosystem and facilitate collection or handling of credentials.",
+        "related_ioc_uuid": "CC3499B3-0200-0000-0000-000000000020",
+        "related_ioc_label": "/home/admin/Downloads/firefox/firefox"
+      },
+      "story": {
+        "reason": "Actions on Objectives (Credential Access) — the file is being created/modified in a privileged, system-wide Firefox integration path in a way consistent with staging or storing collected credentials for later use/exfiltration.",
+        "event": "A suspicious Firefox binary repeatedly opened/read and wrote /etc/firefox/native-messaging-hosts/passwordfile.dat, consistent with creating/updating a credential stash or intermediate collection buffer tied to a browser-integration persistence mechanism.",
+        "story": "The IOC is the file /etc/firefox/native-messaging-hosts/passwordfile.dat, located in Firefox’s system-level native-messaging-hosts directory. This is a privileged browser integration location typically used to register native messaging hosts that can exchange data with browser extensions. A non-standard data file placed here is anomalous because legitimate Firefox native messaging generally uses JSON manifest files that point to native binaries, not ad-hoc “passwordfile.dat” artifacts.\n\nTelemetry shows the executable /home/admin/Downloads/firefox/firefox repeatedly OPENed and READ/WRITE’d passwordfile.dat (multiple iterations). This access pattern suggests the process was actively maintaining the file’s contents rather than performing a one-time install. Given the filename and location, the most plausible malicious purpose is staging sensitive material (e.g., harvested credentials or tokens) so it can be consumed by the attacker’s browser integration component (native messaging host / extension bridge) and used for follow-on access or exfiltration.\n\nThis aligns best with Actions on Objectives: the attacker is not merely establishing persistence (dropping a hook), but is actively interacting with a credential-associated artifact as part of the objective (credential collection/handling). The repeated reads followed by writes also fit workflows such as “append newly captured secrets,” “update an encrypted blob,” or “rotate/refresh stored tokens,” rather than benign configuration management.\n\nNext analysis should focus on acquiring and inspecting passwordfile.dat (file type, entropy, timestamps, owner/perms, strings/structure) and correlating with any network activity from the same process, to confirm whether the data is plaintext credentials, encrypted container, or serialized browser secrets destined for outbound transfer.",
+        "related_ioc_uuid": "CC3499B3-0200-0000-0000-000000000020",
+        "related_ioc_label": "/home/admin/Downloads/firefox/firefox",
+        "new_clues": [
+          {
+            "node_uuid": "CC3499B3-0200-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/home/admin/Downloads/firefox/firefox",
+            "reason": "Primary writer/reader of passwordfile.dat; investigate this subject’s other file/network/process behaviors to confirm credential collection and potential exfiltration."
+          }
+        ],
+        "confidence": 0.78
+      },
+      "new_clues": [
+        {
+          "node_uuid": "CC3499B3-0200-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/home/admin/Downloads/firefox/firefox",
+          "reason": "Primary writer/reader of passwordfile.dat; investigate this subject’s other file/network/process behaviors to confirm credential collection and potential exfiltration."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "0100D00F-A60F-2400-0000-0000A43DD030",
+        "node_type": "file",
+        "label": "/tmp/memtrace.so",
+        "confidence": null,
+        "source": "leader",
+        "event": "Used /tmp/memtrace.so in activity that opened and wrote /etc/firefox/native-messaging-hosts/gtcache, consistent with registering a Firefox native-messaging host for persistence and potential code execution.",
+        "reason": "Persistence (browser native-messaging host registration) / Defense Evasion (living-off-the-browser & stealthy implant loading via .so in /tmp)",
+        "related_ioc_uuid": "5336F2B8-0200-0000-0000-000000000020",
+        "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache"
+      },
+      "story": {
+        "reason": "Exploitation (malicious shared-object used to enable code execution via Firefox native-messaging host registration; likely loaded/invoked to achieve execution and follow-on actions such as injection/credential access).",
+        "event": "Used /tmp/memtrace.so while opening and writing /etc/firefox/native-messaging-hosts/gtcache to register a Firefox native-messaging host, enabling stealthy code execution/persistence via a shared library staged in /tmp.",
+        "story": "The file /tmp/memtrace.so is a shared-object located in /tmp, a high-risk staging location commonly used by attackers to temporarily drop and load implants. In this activity, /tmp/memtrace.so is directly associated with opening and writing the Firefox native-messaging host manifest path /etc/firefox/native-messaging-hosts/gtcache.\n\nWriting a native-messaging host manifest is a practical path to code execution through the browser: once the manifest exists, a browser extension (or any component that can trigger native messaging) can cause the registered host binary to be executed. The use of a .so from /tmp in conjunction with creating/updating that manifest suggests the actor is using the library as part of an exploitation chain—either to run inside a process that performs the file write (e.g., via LD_PRELOAD/injection) or to provide the payload that will later be invoked through the native-messaging mechanism.\n\nGiven the leader guidance, /tmp/memtrace.so should be treated as the exploitation-enabling component: it likely contains functionality to attach to other processes (e.g., via ptrace, /proc/<pid>/mem, or /proc/<pid>/maps enumeration) to read credentials or inject code, and it may be deployed specifically to tamper with browser-integrated execution paths. The immediate observable malicious action is the creation/modification of the gtcache manifest, which sets the stage for browser-driven execution of attacker-controlled code.",
+        "related_ioc_uuid": "5336F2B8-0200-0000-0000-000000000020",
+        "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache",
+        "new_clues": [
+          {
+            "node_uuid": "5336F2B8-0200-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/etc/firefox/native-messaging-hosts/gtcache",
+            "reason": "Native-messaging host manifest written in the same sequence as /tmp/memtrace.so activity; inspect contents for the registered host executable path, allowed_extensions, name/description, and whether it points to /tmp or another attacker-controlled binary."
+          },
+          {
+            "node_uuid": "56361CB9-0200-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/etc/firefox/native-messaging-hosts/gtcache",
+            "reason": "Same manifest appears as multiple subject nodes (likely distinct events/versions); compare writes to identify initial creation vs later modification and extract any changes to the host path or extension allowlist."
+          },
+          {
+            "node_uuid": "7837F1B9-0200-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/etc/firefox/native-messaging-hosts/gtcache",
+            "reason": "Additional instance of the manifest in the graph; pivot from this node to identify the writing process (pid/command line) that performed the registration and whether it used LD_PRELOAD or dlopen to load /tmp/memtrace.so."
+          },
+          {
+            "node_uuid": "903745BA-0200-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/etc/firefox/native-messaging-hosts/gtcache",
+            "reason": "Corroborate repeated opens/writes; may reveal a loop/retry pattern typical of installers or persistence scripts, and can lead to upstream parent process, shell script, or dropper responsible for placing /tmp/memtrace.so."
+          },
+          {
+            "node_uuid": "C437B3BA-0200-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/etc/firefox/native-messaging-hosts/gtcache",
+            "reason": "Pivot point for identifying all processes that touched the manifest; helps validate exploitation by linking /tmp/memtrace.so to browser-related execution and follow-on process injection indicators (e.g., reads of /proc/*/maps)."
+          }
+        ],
+        "confidence": 0.78
+      },
+      "new_clues": [
+        {
+          "node_uuid": "5336F2B8-0200-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/etc/firefox/native-messaging-hosts/gtcache",
+          "reason": "Native-messaging host manifest written in the same sequence as /tmp/memtrace.so activity; inspect contents for the registered host executable path, allowed_extensions, name/description, and whether it points to /tmp or another attacker-controlled binary."
+        },
+        {
+          "node_uuid": "56361CB9-0200-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/etc/firefox/native-messaging-hosts/gtcache",
+          "reason": "Same manifest appears as multiple subject nodes (likely distinct events/versions); compare writes to identify initial creation vs later modification and extract any changes to the host path or extension allowlist."
+        },
+        {
+          "node_uuid": "7837F1B9-0200-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/etc/firefox/native-messaging-hosts/gtcache",
+          "reason": "Additional instance of the manifest in the graph; pivot from this node to identify the writing process (pid/command line) that performed the registration and whether it used LD_PRELOAD or dlopen to load /tmp/memtrace.so."
+        },
+        {
+          "node_uuid": "903745BA-0200-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/etc/firefox/native-messaging-hosts/gtcache",
+          "reason": "Corroborate repeated opens/writes; may reveal a loop/retry pattern typical of installers or persistence scripts, and can lead to upstream parent process, shell script, or dropper responsible for placing /tmp/memtrace.so."
+        },
+        {
+          "node_uuid": "C437B3BA-0200-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/etc/firefox/native-messaging-hosts/gtcache",
+          "reason": "Pivot point for identifying all processes that touched the manifest; helps validate exploitation by linking /tmp/memtrace.so to browser-related execution and follow-on process injection indicators (e.g., reads of /proc/*/maps)."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "80370C6E-39C2-9299-4497-500000000040",
+        "node_type": "netflow",
+        "label": "128.55.12.110:49721->146.153.68.151:80",
+        "confidence": null,
+        "source": "leader",
+        "event": "A local process (/bin/dash and a Firefox native-messaging host 'gtcache') initiated outbound HTTP traffic from 128.55.12.110:49721 to 146.153.68.151:80, consistent with scripted beaconing or data transfer over port 80.",
+        "reason": "Command and Control (C2) / Exfiltration (HTTP)",
+        "related_ioc_uuid": "B73501B6-0200-0000-0000-000000000020",
+        "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache"
+      },
+      "story": {
+        "reason": "Command and Control (C2)",
+        "event": "A suspicious Firefox native-messaging host (gtcache) and /bin/dash generated repeated outbound HTTP traffic from 128.55.12.110:49721 to 146.153.68.151:80, consistent with malware-controlled beaconing or tasking over cleartext web.",
+        "story": "This netflow captures outbound HTTP communication from the local host (128.55.12.110) to an external IP (146.153.68.151) on TCP/80. The process context is immediately concerning: /bin/dash (often used for non-interactive scripting and droppers) performs a connect and send, and a Firefox native-messaging host registered as /etc/firefox/native-messaging-hosts/gtcache performs many sends (33 occurrences).\n\nNative-messaging hosts are a common abuse point because they provide a bridge between a browser context (extension/content) and an arbitrary local binary. A malicious extension or injected browser component can invoke the native host, which then performs network I/O outside typical browser telemetry controls. The repeated send behavior to a single external destination on port 80 aligns with periodic beacons (check-ins, polling for tasks) or staged data transfer using HTTP to blend into normal web traffic.\n\nBecause the observable is specifically recurring outbound communication to a potentially attacker-controlled external endpoint—originating from a suspicious native host and shell—the best-fitting kill-chain phase is Command & Control. To confirm beaconing vs exfiltration as requested by the leader, the next step is to pivot to HTTP-layer artifacts (Host header, URI, User-Agent, request frequency/interval, response sizes, and any distinctive paths or parameters) and correlate those with the gtcache executions and dash script activity.",
+        "related_ioc_uuid": "B73501B6-0200-0000-0000-000000000020",
+        "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache",
+        "new_clues": [
+          {
+            "node_uuid": "B53501B6-0200-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/bin/dash",
+            "reason": "Directly connected to the netflow via EVENT_CONNECT and EVENT_SENDTO; suggests scripted HTTP activity that may launch or control the C2 routine."
+          },
+          {
+            "node_uuid": "B73501B6-0200-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/etc/firefox/native-messaging-hosts/gtcache",
+            "reason": "The primary suspected implant component; repeated EVENT_SENDTO (33x) indicates it is actively driving the outbound HTTP communications to the external server."
+          },
+          {
+            "node_uuid": "BC353DB6-0200-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/etc/firefox/native-messaging-hosts/gtcache",
+            "reason": "Additional gtcache subject instance; multiple subject nodes with the same path may represent repeated executions or different process incarnations worth correlating with timing/frequency of beacons."
+          },
+          {
+            "node_uuid": "146.153.68.151:80",
+            "graph_name": "graph_12",
+            "label": "146.153.68.151:80",
+            "reason": "External endpoint receiving the HTTP traffic; pivot here to enumerate other internal sources, other destination ports, and any linked DNS/HTTP metadata (Host/URI/User-Agent, bytes in/out) to classify beaconing vs exfil and identify infrastructure reuse."
+          }
+        ],
+        "confidence": 0.78
+      },
+      "new_clues": [
+        {
+          "node_uuid": "B53501B6-0200-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/bin/dash",
+          "reason": "Directly connected to the netflow via EVENT_CONNECT and EVENT_SENDTO; suggests scripted HTTP activity that may launch or control the C2 routine."
+        },
+        {
+          "node_uuid": "B73501B6-0200-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/etc/firefox/native-messaging-hosts/gtcache",
+          "reason": "The primary suspected implant component; repeated EVENT_SENDTO (33x) indicates it is actively driving the outbound HTTP communications to the external server."
+        },
+        {
+          "node_uuid": "BC353DB6-0200-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/etc/firefox/native-messaging-hosts/gtcache",
+          "reason": "Additional gtcache subject instance; multiple subject nodes with the same path may represent repeated executions or different process incarnations worth correlating with timing/frequency of beacons."
+        },
+        {
+          "node_uuid": "146.153.68.151:80",
+          "graph_name": "graph_12",
+          "label": "146.153.68.151:80",
+          "reason": "External endpoint receiving the HTTP traffic; pivot here to enumerate other internal sources, other destination ports, and any linked DNS/HTTP metadata (Host/URI/User-Agent, bytes in/out) to classify beaconing vs exfil and identify infrastructure reuse."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "80370C6E-64B2-A174-5848-500000000040",
+        "node_type": "netflow",
+        "label": "128.55.12.110:45668->161.116.88.72:80",
+        "confidence": null,
+        "source": "leader",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Command & Control",
+        "event": "HTTP network flow from 128.55.12.110:45668 to 161.116.88.72:80 is repeatedly driven by execution of /home/admin/profile, indicating a C2-style beacon or tasking channel over port 80.",
+        "story": "This IOC is an outbound HTTP connection from the internal host 128.55.12.110 (ephemeral port 45668) to the external server 161.116.88.72 on TCP/80. Netflow by itself does not expose the HTTP method/URI/body, but its tight linkage to a specific local subject indicates the traffic is being generated deliberately by a process/script rather than incidental browsing.\n\nThe graph context shows the flow is both received-from and sent-to by the subject \"/home/admin/profile\" and many instances of \"/home/admin/profile (deleted)\" (21 observed). That pattern is consistent with attacker tradecraft where a script/binary is staged, executed to communicate outward (beacon/task fetch), and then removed/replaced repeatedly to reduce forensic persistence. The repeated “(deleted)” artifacts suggest either frequent overwrites/cleanup or short-lived dropped components.\n\nGiven Leader guidance to focus on Command & Control: this looks like a C2 channel over plain HTTP (port 80) initiated from the compromised host by the profile script. Without HTTP payload telemetry we cannot definitively classify what \"/home/admin/profile\" transmitted as exfiltration vs. heartbeat. However, the combination of (1) periodic/repeated execution artifacts and (2) outbound HTTP to a single destination strongly matches beaconing/tasking behavior, with possible lightweight system inventory in request parameters or POST bodies. Determining exfil vs heartbeat requires inspecting higher-fidelity HTTP events (URI, headers like User-Agent, Content-Length, POST bodies) and the byte/packet patterns (small regular egress vs. bursty larger egress).",
+        "related_ioc_uuid": "FC1F9E30-0000-0000-0000-000000000020",
+        "related_ioc_label": "/home/admin/profile",
+        "new_clues": [
+          {
+            "node_uuid": "FC1F9E30-0000-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/home/admin/profile",
+            "reason": "Direct neighbor subject responsible for the send/receive events tied to this HTTP flow; likely the executable/script implementing the C2 logic and the best pivot to identify command execution and any file/network I/O."
+          },
+          {
+            "node_uuid": "960A5385-0200-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/home/admin/profile (deleted)",
+            "reason": "One of many deleted instances (21) suggests staging/cleanup or repeated dropper behavior; pivoting to its process/file lineage can reveal how the C2 agent was installed and how it persists or reconstitutes."
+          },
+          {
+            "node_uuid": "55387DBE-0200-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/home/admin/profile (deleted)",
+            "reason": "Another deleted instance; correlating timestamps across multiple deleted nodes may show periodicity (beacon interval) and whether each execution correlates to a distinct HTTP session (heartbeat) or larger transfers (potential exfil)."
+          }
+        ],
+        "confidence": 0.74
+      },
+      "new_clues": [
+        {
+          "node_uuid": "FC1F9E30-0000-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/home/admin/profile",
+          "reason": "Direct neighbor subject responsible for the send/receive events tied to this HTTP flow; likely the executable/script implementing the C2 logic and the best pivot to identify command execution and any file/network I/O."
+        },
+        {
+          "node_uuid": "960A5385-0200-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/home/admin/profile (deleted)",
+          "reason": "One of many deleted instances (21) suggests staging/cleanup or repeated dropper behavior; pivoting to its process/file lineage can reveal how the C2 agent was installed and how it persists or reconstitutes."
+        },
+        {
+          "node_uuid": "55387DBE-0200-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/home/admin/profile (deleted)",
+          "reason": "Another deleted instance; correlating timestamps across multiple deleted nodes may show periodicity (beacon interval) and whether each execution correlates to a distinct HTTP session (heartbeat) or larger transfers (potential exfil)."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "7F000001-04AB-7F00-0001-160000000040",
+        "node_type": "netflow",
+        "label": "127.0.0.1:43780->127.0.0.1:22",
+        "confidence": null,
+        "source": "leader",
+        "event": "A process associated with /etc/firefox/native-messaging-hosts/gtcache initiated an SSH connection from 127.0.0.1:43780 to 127.0.0.1:22, consistent with local SSH tunneling/port-forwarding or a loopback control channel.",
+        "reason": "Lateral Movement (local pivot) / Command and Control: a local process establishing an SSH session to localhost suggests tunneling, port-forwarding, or using SSH as a control channel rather than normal external admin access. The unusual parent/associated subject path in /etc/firefox/native-messaging-hosts aligns with persistence/abuse of browser integration to launch a helper that then pivots via SSH.",
+        "related_ioc_uuid": "C437B3BA-0200-0000-0000-000000000020",
+        "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache"
+      },
+      "story": {
+        "reason": "Command and Control: loopback SSH session is consistent with establishing a local control channel (ssh used as a tunnel/port-forward/socks proxy) spawned by an unusual browser native-messaging host path, suggesting the SSH connection is an operator-controlled C2 mechanism rather than interactive administration.",
+        "event": "A process tied to /etc/firefox/native-messaging-hosts/gtcache opened a localhost SSH connection (127.0.0.1:43780 -> 127.0.0.1:22), indicative of SSH-based tunneling/port-forwarding or a loopback control channel.",
+        "story": "This IOC captures a network flow where a process associated with the Firefox native-messaging host path (/etc/firefox/native-messaging-hosts/gtcache) initiates an SSH connection to the local SSH daemon over loopback (127.0.0.1:22). Loopback SSH sessions are not inherently malicious, but they are a common technique for covert command/control and traffic tunneling: an implant or helper process can SSH into localhost using keys/agent forwarding and then establish -L/-R/-D forwards that expose internal services, create SOCKS proxies, or bridge traffic between namespaces/containers.\n\nThe suspicious context is the initiating subject path. Native-messaging host registrations are often abused for persistence and to allow a browser-adjacent component to execute code outside the browser sandbox. From that foothold, creating an SSH tunnel to localhost can provide a stable control plane that avoids external network detections (since the socket endpoints remain 127.0.0.1), while still enabling access to remote infrastructure via forwarded connections or chained tunnels.\n\nOperationally, this looks like the attacker is using SSH as a local relay: either (1) the gtcache-associated process launches an SSH client that authenticates to sshd on the same host and sets up forwarding, or (2) it connects to a local SSH endpoint that is itself already forwarding to an external host (nested tunnels). To validate the exact C2 function, you would correlate this netflow with sshd authentication logs, the originating process command-line (look for ssh -L/-R/-D/-N/-f, ProxyCommand, ControlMaster), and any subsequent local connections to high ports that could be forwarded services.",
+        "related_ioc_uuid": "C437B3BA-0200-0000-0000-000000000020",
+        "related_ioc_label": "/etc/firefox/native-messaging-hosts/gtcache",
+        "new_clues": [
+          {
+            "node_uuid": "C437B3BA-0200-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/etc/firefox/native-messaging-hosts/gtcache",
+            "reason": "The netflow is directly attributed to this subject; it is the most suspicious upstream artifact because native-messaging hosts are commonly abused for persistence and to launch helper binaries that can establish tunnels/C2."
+          },
+          {
+            "node_uuid": "UNKNOWN-SSHD-AUTH-LOG-GRAPH12",
+            "graph_name": "graph_12",
+            "label": "sshd auth/session logs around 127.0.0.1:43780->127.0.0.1:22 (Accepted publickey/password; session opened; subsystem; forced-command)",
+            "reason": "To confirm whether this localhost connection created a tunnel/C2 channel, the analyst should pull sshd logs for authentication method, user, and whether a session was opened with port-forwarding or a forced command (typical in tunneling)."
+          },
+          {
+            "node_uuid": "UNKNOWN-PROCESS-CMDLINE-GRAPH12",
+            "graph_name": "graph_12",
+            "label": "process execution for ssh client spawned by gtcache (command-line flags: -L/-R/-D/-N/-f, ControlMaster/ControlPath, ProxyCommand)",
+            "reason": "Command-line evidence is the most direct way to validate port-forwarding/SOCKS usage; ssh options will explicitly show whether this was used as a tunnel (C2) rather than a normal interactive SSH session."
+          },
+          {
+            "node_uuid": "UNKNOWN-LOCAL-CONNECTIONS-AFTER-43780-GRAPH12",
+            "graph_name": "graph_12",
+            "label": "subsequent localhost connections to forwarded ports (e.g., 127.0.0.1:1080, 3128, high ephemeral listeners) temporally following the SSH loopback session",
+            "reason": "If the SSH session established -D (SOCKS) or -L/-R forwards, there will often be follow-on local client connections to the forwarded listening ports; this helps prove the SSH channel was used for tunneling/C2 activity."
+          }
+        ],
+        "confidence": 0.74
+      },
+      "new_clues": [
+        {
+          "node_uuid": "C437B3BA-0200-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/etc/firefox/native-messaging-hosts/gtcache",
+          "reason": "The netflow is directly attributed to this subject; it is the most suspicious upstream artifact because native-messaging hosts are commonly abused for persistence and to launch helper binaries that can establish tunnels/C2."
+        },
+        {
+          "node_uuid": "UNKNOWN-SSHD-AUTH-LOG-GRAPH12",
+          "graph_name": "graph_12",
+          "label": "sshd auth/session logs around 127.0.0.1:43780->127.0.0.1:22 (Accepted publickey/password; session opened; subsystem; forced-command)",
+          "reason": "To confirm whether this localhost connection created a tunnel/C2 channel, the analyst should pull sshd logs for authentication method, user, and whether a session was opened with port-forwarding or a forced command (typical in tunneling)."
+        },
+        {
+          "node_uuid": "UNKNOWN-PROCESS-CMDLINE-GRAPH12",
+          "graph_name": "graph_12",
+          "label": "process execution for ssh client spawned by gtcache (command-line flags: -L/-R/-D/-N/-f, ControlMaster/ControlPath, ProxyCommand)",
+          "reason": "Command-line evidence is the most direct way to validate port-forwarding/SOCKS usage; ssh options will explicitly show whether this was used as a tunnel (C2) rather than a normal interactive SSH session."
+        },
+        {
+          "node_uuid": "UNKNOWN-LOCAL-CONNECTIONS-AFTER-43780-GRAPH12",
+          "graph_name": "graph_12",
+          "label": "subsequent localhost connections to forwarded ports (e.g., 127.0.0.1:1080, 3128, high ephemeral listeners) temporally following the SSH loopback session",
+          "reason": "If the SSH session established -D (SOCKS) or -L/-R forwards, there will often be follow-on local client connections to the forwarded listening ports; this helps prove the SSH channel was used for tunneling/C2 activity."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "C8294E28-0300-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/usr/bin/rsync",
+        "confidence": null,
+        "source": "leader",
+        "event": "rsync (spawned by sshd) wrote /home/admin/.qt-opensource-linux-x64-5.10.1.run.XhFAC2, indicating remote file staging/transfer via SSH.",
+        "reason": "Command and Control / Exfiltration (Data Transfer) — rsync was spawned from sshd and wrote an installer-like payload into a hidden/suspicious path under an admin home directory, consistent with remote operator-driven file transfer over SSH.",
+        "related_ioc_uuid": "C7294E28-0300-0000-0000-000000000020",
+        "related_ioc_label": "/usr/sbin/sshd"
+      },
+      "story": {
+        "reason": "Delivery — remote file transfer/staging via SSH (rsync launched under sshd context) wrote an installer-like payload into an admin home directory, consistent with an operator delivering tooling/payload after gaining SSH access.",
+        "event": "rsync (spawned by sshd) wrote /home/admin/.qt-opensource-linux-x64-5.10.1.run.XhFAC2, staging a suspicious installer-like binary in admin’s home via an SSH-mediated transfer.",
+        "story": "This IOC is /usr/bin/rsync acting as a file delivery mechanism. The graph shows rsync performing an EVENT_WRITE to /home/admin/.qt-opensource-linux-x64-5.10.1.run.XhFAC2, and rsync itself is linked from /usr/sbin/sshd via EVENT_CLONE, indicating rsync was spawned from an SSH daemon session.\n\nThe filename resembles a legitimate Qt offline installer (\"qt-opensource-linux-x64-5.10.1.run\"), but the destination path is suspicious: it is placed as a hidden dotfile under /home/admin/ and includes a random suffix (\".XhFAC2\"), which is consistent with attacker staging (temporary/randomized naming to evade casual inspection) rather than standard software deployment. Using rsync over an established SSH session is a common technique for interactive operators to deliver second-stage payloads or tools once they have credentials.\n\nGiven leader guidance to focus on Delivery, the key malicious behavior here is the transfer/write of a likely payload into a privileged user’s directory through an authenticated remote session (sshd parentage). To confirm whether this was attacker-operated versus legitimate admin activity, the most important next pivot is identifying the SSH session metadata (remote source IP, username, authentication method), then correlating whether the dropped file was executed shortly after (chmod +x, bash/sh execution, or direct ELF/script execution).",
+        "related_ioc_uuid": "C7294E28-0300-0000-0000-000000000020",
+        "related_ioc_label": "/usr/sbin/sshd",
+        "new_clues": [
+          {
+            "node_uuid": "C7294E28-0300-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/usr/sbin/sshd",
+            "reason": "Upstream parent context for rsync (EVENT_CLONE). Pivot to sshd’s session/activity to extract remote IP/user and SSH auth method to distinguish attacker access from legitimate administration."
+          },
+          {
+            "node_uuid": "0100D00F-5FC5-0600-0000-00008441BC36",
+            "graph_name": "graph_12",
+            "label": "/home/admin/.qt-opensource-linux-x64-5.10.1.run.XhFAC2",
+            "reason": "The staged payload itself. Pivot for subsequent events (EXECUTE, chmod, rename/move, hashing) to determine if the delivery progressed to execution/installation and to identify follow-on tooling."
+          }
+        ],
+        "confidence": 0.78
+      },
+      "new_clues": [
+        {
+          "node_uuid": "C7294E28-0300-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/usr/sbin/sshd",
+          "reason": "Upstream parent context for rsync (EVENT_CLONE). Pivot to sshd’s session/activity to extract remote IP/user and SSH auth method to distinguish attacker access from legitimate administration."
+        },
+        {
+          "node_uuid": "0100D00F-5FC5-0600-0000-00008441BC36",
+          "graph_name": "graph_12",
+          "label": "/home/admin/.qt-opensource-linux-x64-5.10.1.run.XhFAC2",
+          "reason": "The staged payload itself. Pivot for subsequent events (EXECUTE, chmod, rename/move, hashing) to determine if the delivery progressed to execution/installation and to identify follow-on tooling."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "B33501B6-0200-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/home/admin/Downloads/firefox/firefox",
+        "confidence": null,
+        "source": "leader",
+        "event": "Downloads-staged fake Firefox binary modifies /etc/firefox/native-messaging-hosts (gtcache), spawns/executes pass_mgr, reads passwordfile.dat, and communicates over HTTP to 141.43.176.203:80.",
+        "reason": "Persistence (reason: this “firefox” binary executed from a Downloads path writes into /etc/firefox/native-messaging-hosts and spawns/executes a helper in that same privileged directory, consistent with planting a browser native-messaging backdoor to survive reboots and browser restarts; it also stages credential-access artifacts and talks to an external HTTP endpoint for follow-on control/exfil).",
+        "related_ioc_uuid": "B43501B6-0200-0000-0000-000000000020",
+        "related_ioc_label": "/etc/firefox/native-messaging-hosts/pass_mgr"
+      },
+      "story": {
+        "reason": "Exploitation (the trojanized user-launched binary appears to achieve/operate with elevated privileges to write under /etc and plant a native-messaging host + helper, then initiates C2 over HTTP; the key malicious action here is the abuse of browser trust boundaries + privileged filesystem modification that enables subsequent persistence and credential theft)",
+        "event": "Executed fake Firefox from /home/admin/Downloads, wrote /etc/firefox/native-messaging-hosts/gtcache, spawned and executed /etc/firefox/native-messaging-hosts/pass_mgr, accessed passwordfile.dat, and exchanged HTTP traffic with 141.43.176.203:80.",
+        "story": "This IOC is a binary named “firefox” executed directly from a user Downloads directory, which is atypical for a legitimate Firefox installation path. Its immediate behavior shows it crossing a privilege boundary: it writes into /etc/firefox/native-messaging-hosts (creating/modifying the file gtcache) and then spawns a helper process (pass_mgr) that resides in that same privileged directory.\n\nThe native-messaging-hosts directory is a sensitive browser integration point: placing artifacts there enables a browser (or extension) to invoke a local native application for command execution and data access. By writing gtcache and executing pass_mgr from /etc, the fake Firefox is effectively exploiting trust and/or elevated execution context to implant a browser-adjacent backdoor mechanism that can be re-triggered by browser activity.\n\nImmediately after staging the native helper, the process accesses /etc/firefox/native-messaging-hosts/passwordfile.dat (open + read), indicating credential collection or preparation for credential access. In parallel, the binary connects and sends/receives data over HTTP to 141.43.176.203:80, consistent with command-and-control or exfiltration tied to the implanted helper and/or stolen data.\n\nWhat is not directly shown in this node’s neighborhood is *how* it gained the ability to write under /etc (sudo, setuid, misconfig, or already-root context). However, the fact that the writes and execution occur in /etc strongly suggests privilege escalation or execution under a privileged user, making this a strong “Exploitation” phase indicator: user execution of a trojan leads to privileged modification and code execution from a protected location.",
+        "related_ioc_uuid": "B43501B6-0200-0000-0000-000000000020",
+        "related_ioc_label": "/etc/firefox/native-messaging-hosts/pass_mgr",
+        "new_clues": [
+          {
+            "node_uuid": "0100D00F-B700-2800-0000-00002BDE0334",
+            "graph_name": "graph_12",
+            "label": "/etc/firefox/native-messaging-hosts/gtcache",
+            "reason": "Direct evidence of privileged filesystem modification by the fake Firefox; inspect metadata (owner/mtime) and contents to infer whether it is a native-messaging manifest, loader config, or other persistence/enabler dropped during exploitation."
+          },
+          {
+            "node_uuid": "0100D00F-0A01-2800-0000-00006A2F0F27",
+            "graph_name": "graph_12",
+            "label": "/etc/firefox/native-messaging-hosts/pass_mgr",
+            "reason": "The helper executed by the trojan; likely contains the functional payload for credential theft/C2. Validate whether it is setuid/root-owned or recently created to support the privilege boundary crossing."
+          },
+          {
+            "node_uuid": "0100D00F-0D01-2800-0000-00000A315129",
+            "graph_name": "graph_12",
+            "label": "/etc/firefox/native-messaging-hosts/passwordfile.dat",
+            "reason": "Artifact read by the trojan after staging pass_mgr; may contain harvested credentials, a configuration blob, or encrypted material intended for exfiltration—ties exploitation to follow-on credential access."
+          },
+          {
+            "node_uuid": "80370C6E-4396-8D2B-B0CB-500000000040",
+            "graph_name": "graph_12",
+            "label": "128.55.12.110:38467->141.43.176.203:80",
+            "reason": "Concrete external HTTP communications immediately associated with the malicious binary; pivoting on this netflow can identify other processes on the host contacting the same endpoint and help attribute C2 vs exfil."
+          },
+          {
+            "node_uuid": "3A3530B4-0200-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/home/admin/Downloads/firefox/firefox",
+            "reason": "Second subject node with the same label suggests multiple process instances/exec events; pivot to its parent/ancestry to determine whether execution was user-initiated (file manager/terminal) or triggered remotely, and whether privilege elevation (sudo/pkexec) occurred in the chain."
+          }
+        ],
+        "confidence": 0.78
+      },
+      "new_clues": [
+        {
+          "node_uuid": "0100D00F-B700-2800-0000-00002BDE0334",
+          "graph_name": "graph_12",
+          "label": "/etc/firefox/native-messaging-hosts/gtcache",
+          "reason": "Direct evidence of privileged filesystem modification by the fake Firefox; inspect metadata (owner/mtime) and contents to infer whether it is a native-messaging manifest, loader config, or other persistence/enabler dropped during exploitation."
+        },
+        {
+          "node_uuid": "0100D00F-0A01-2800-0000-00006A2F0F27",
+          "graph_name": "graph_12",
+          "label": "/etc/firefox/native-messaging-hosts/pass_mgr",
+          "reason": "The helper executed by the trojan; likely contains the functional payload for credential theft/C2. Validate whether it is setuid/root-owned or recently created to support the privilege boundary crossing."
+        },
+        {
+          "node_uuid": "0100D00F-0D01-2800-0000-00000A315129",
+          "graph_name": "graph_12",
+          "label": "/etc/firefox/native-messaging-hosts/passwordfile.dat",
+          "reason": "Artifact read by the trojan after staging pass_mgr; may contain harvested credentials, a configuration blob, or encrypted material intended for exfiltration—ties exploitation to follow-on credential access."
+        },
+        {
+          "node_uuid": "80370C6E-4396-8D2B-B0CB-500000000040",
+          "graph_name": "graph_12",
+          "label": "128.55.12.110:38467->141.43.176.203:80",
+          "reason": "Concrete external HTTP communications immediately associated with the malicious binary; pivoting on this netflow can identify other processes on the host contacting the same endpoint and help attribute C2 vs exfil."
+        },
+        {
+          "node_uuid": "3A3530B4-0200-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/home/admin/Downloads/firefox/firefox",
+          "reason": "Second subject node with the same label suggests multiple process instances/exec events; pivot to its parent/ancestry to determine whether execution was user-initiated (file manager/terminal) or triggered remotely, and whether privilege elevation (sudo/pkexec) occurred in the chain."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "D037D3BA-0200-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/home/admin/profile (deleted)",
+        "confidence": null,
+        "source": "leader",
+        "event": "Cloned/deleted subject \"/home/admin/profile\" read /etc/passwd and sent data to external host 161.116.88.72:80",
+        "reason": "Discovery (Credential/Account Enumeration) + Exfiltration (data sent over HTTP)",
+        "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+        "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80"
+      },
+      "story": {
+        "reason": "Actions on Objectives (Collection + Exfiltration) — the subject accessed local account data (/etc/passwd) and transmitted data to an external IP over HTTP (sendto to 161.116.88.72:80), consistent with collecting host/user information and exfiltrating it off-host.",
+        "event": "Cloned execution of /home/admin/profile read /etc/passwd and sent the collected data to external host 161.116.88.72:80 over HTTP.",
+        "story": "This IOC is the subject \"/home/admin/profile (deleted)\" in graph_12. Its immediate neighborhood shows a tight sequence of behaviors: the subject was cloned (EVENT_CLONE), then it opened and read /etc/passwd (EVENT_OPEN, EVENT_READ), and subsequently performed an outbound send (EVENT_SENDTO) to a remote IP over port 80 (netflow 128.55.12.110:45668 -> 161.116.88.72:80).\n\nReading /etc/passwd is a classic local discovery/collection step used to enumerate accounts and gather usernames (and sometimes service account hints) for follow-on access attempts or targeting. The presence of an immediate outbound HTTP send to a public IP (161.116.88.72) after the read is consistent with exfiltrating the file contents or derived account list off the host. The \"(deleted)\" label also suggests an attempt to reduce forensic artifacts by removing or replacing the originating binary/script after execution.\n\nGiven the leader guidance, this node best fits \"Actions on Objectives\" because it is not merely discovery; it couples collection of sensitive-ish host/account metadata with network transmission to an external destination. The most explanatory related IOC for this stage is the netflow to 161.116.88.72:80, which is the concrete exfil path for whatever was read from /etc/passwd.",
+        "related_ioc_uuid": "80370C6E-64B2-A174-5848-500000000040",
+        "related_ioc_label": "128.55.12.110:45668->161.116.88.72:80",
+        "new_clues": [
+          {
+            "node_uuid": "80370C6E-64B2-A174-5848-500000000040",
+            "graph_name": "graph_12",
+            "label": "128.55.12.110:45668->161.116.88.72:80",
+            "reason": "Validate exfiltration by inspecting HTTP metadata (method/URI/headers) and any captured payload size/timing; confirm bytes sent align closely after /etc/passwd read and whether the payload resembles passwd content or a username list."
+          },
+          {
+            "node_uuid": "0100D00F-E379-1800-0000-000091CF3724",
+            "graph_name": "graph_12",
+            "label": "/etc/passwd",
+            "reason": "Pivot to determine exact bytes/offset read and whether other sensitive files were accessed in the same execution window (e.g., /etc/shadow, ssh configs); helps prove what data could have been exfiltrated."
+          },
+          {
+            "node_uuid": "FB1F9E30-0000-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/home/admin/profile",
+            "reason": "Compare the non-deleted/original subject’s execution tree, args, and subsequent file/network activity; may reveal the parent process, persistence mechanism, or dropped helper that performed the read+send behavior before deletion."
+          },
+          {
+            "node_uuid": "D037D3BA-0200-0000-0000-000000000020",
+            "graph_name": "graph_12",
+            "label": "/home/admin/profile (deleted)",
+            "reason": "Pivot on this subject’s full event timeline to locate additional outbound connections, DNS lookups, or file writes around the read/send window; corroborates whether it staged data locally before HTTP exfil."
+          }
+        ],
+        "confidence": 0.78
+      },
+      "new_clues": [
+        {
+          "node_uuid": "80370C6E-64B2-A174-5848-500000000040",
+          "graph_name": "graph_12",
+          "label": "128.55.12.110:45668->161.116.88.72:80",
+          "reason": "Validate exfiltration by inspecting HTTP metadata (method/URI/headers) and any captured payload size/timing; confirm bytes sent align closely after /etc/passwd read and whether the payload resembles passwd content or a username list."
+        },
+        {
+          "node_uuid": "0100D00F-E379-1800-0000-000091CF3724",
+          "graph_name": "graph_12",
+          "label": "/etc/passwd",
+          "reason": "Pivot to determine exact bytes/offset read and whether other sensitive files were accessed in the same execution window (e.g., /etc/shadow, ssh configs); helps prove what data could have been exfiltrated."
+        },
+        {
+          "node_uuid": "FB1F9E30-0000-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/home/admin/profile",
+          "reason": "Compare the non-deleted/original subject’s execution tree, args, and subsequent file/network activity; may reveal the parent process, persistence mechanism, or dropped helper that performed the read+send behavior before deletion."
+        },
+        {
+          "node_uuid": "D037D3BA-0200-0000-0000-000000000020",
+          "graph_name": "graph_12",
+          "label": "/home/admin/profile (deleted)",
+          "reason": "Pivot on this subject’s full event timeline to locate additional outbound connections, DNS lookups, or file writes around the read/send window; corroborates whether it staged data locally before HTTP exfil."
+        }
+      ]
+    }
+  ],
+  "follow_up_clues": [
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "C93499B3-0200-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/home/admin/Downloads/firefox/firefox",
+        "predicted_class": "subject::/home/admin/Downloads/firefox/firefox",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [
+            "FAISS most-similar node unavailable; no embedding-based comparison possible."
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 1,
+          "differences": [
+            "graph_12 subject shows basic loader/entropy reads: EVENT_OPEN /etc/ld.so.cache, EVENT_OPEN+READ /dev/urandom, EVENT_OPEN+READ libc.so; reference graph_3 includes broader GUI/GL/X11 and procfs activity (e.g., ~/.Xauthority, dri/swrast_dri.so, /proc/*/stat) and network connect/send behaviors.",
+            "graph_12 has multiple EVENT_CLONE to same-path subjects (3); reference also shows EVENT_CLONE to same-path subjects (2), consistent with multi-process browser architecture."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Process is spawned from the window manager: subject::/usr/bin/fluxbox -> EVENT_CLONE -> subject::/home/admin/Downloads/firefox/firefox (this node), aligning with normal user-launched Firefox sessions.",
+          "Normal runtime initialization behavior: {file::/etc/ld.so.cache, file::/usr/lib/x86_64-linux-gnu/libc.so} -> EVENT_OPEN and {file::/usr/lib/x86_64-linux-gnu/libc.so} -> EVENT_READ.",
+          "Common entropy access: file::/dev/urandom -> EVENT_OPEN and EVENT_READ.",
+          "Multi-process forking consistent with Firefox: this subject -> EVENT_CLONE -> {subject::/home/admin/Downloads/firefox/firefox * 3}."
+        ],
+        "red_flags": [
+          "None observed in the provided edges (no persistence writes, no privileged file access, no suspicious execution chain, no explicit outbound C2/network edges shown for this node)."
+        ],
+        "confidence": 0.66,
+        "notes": "The main difference vs benign reference is that graph_12 shows only a small subset of typical Firefox edges (missing X11/GL/procfs/network), which can be explained by partial logging/limited capture window rather than malicious behavior. Multiple same-path subject nodes via CLONE is expected for browsers."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "FC1F9E30-0000-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/home/admin/profile",
+        "predicted_class": "subject::/home/admin/profile",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [
+            "FAISS most-similar benign node unavailable; cannot compare edge patterns against nearest benign analog."
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 0,
+          "differences": [
+            "No benign reference nodes with label '/home/admin/profile' were found, so there is no baseline for expected neighbor/edge patterns for this subject label."
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "The subject node '/home/admin/profile' is directly tied (IN edge) to a network flow via EVENT_RECVFROM: netflow '128.55.12.110:45668->161.116.88.72:80' -> subject '/home/admin/profile'.",
+          "A subject labeled like a filesystem path ('/home/admin/profile') exhibiting network receive behavior is atypical for a normal executable identity and can indicate a script/profile being used as an execution container for network activity."
+        ],
+        "red_flags": [
+          "Network receive event (EVENT_RECVFROM) attributed to a subject whose label looks like a user profile path rather than a standard process/executable identifier.",
+          "Direct association to an HTTP flow (dst port 80) consistent with potential C2 over HTTP, with the subject as the receiver endpoint in the provenance graph."
+        ],
+        "confidence": 0.63,
+        "notes": "This determination is driven by the edge-level observation that a '/home/admin/profile' subject is participating in network receive activity (EVENT_RECVFROM) for an external HTTP flow. Lack of FAISS and label-matched benign peers limits baseline comparison, so confidence is moderate rather than high."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "FC1F9E30-0000-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/home/admin/profile",
+        "confidence": 0.63,
+        "source": "analyst::clue",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "960A5385-0200-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/home/admin/profile (deleted)",
+        "predicted_class": "subject::/home/admin/profile (deleted)",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [
+            "FAISS unavailable, so no nearest-neighbor behavioral baseline could be computed."
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 0,
+          "differences": [
+            "No benign label-matched references for subject '/home/admin/profile (deleted)', so no peer baseline exists to justify these edges as normal for this label."
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "Subject '/home/admin/profile (deleted)' performs EVENT_SENDTO to netflow '128.55.12.110:45668->161.116.88.72:80' (direct outbound network communication).",
+          "Subject has inbound file access events against '/etc/passwd' (file::/etc/passwd -> EVENT_OPEN and file::/etc/passwd -> EVENT_READ), indicating credential/user enumeration behavior.",
+          "Subject is involved in process creation/duplication via 'subject::/home/admin/profile -> EVENT_CLONE', which is consistent with spawning or replicating execution context.",
+          "The subject label indicates it is deleted, suggesting possible execution from or association with an artifact that was subsequently removed (cleanup/anti-forensics), while still exhibiting active network + sensitive-file access behavior."
+        ],
+        "red_flags": [
+          "Outbound connection to an external IP over HTTP (161.116.88.72:80) from an admin-context subject can indicate C2/beaconing or payload retrieval.",
+          "Reading /etc/passwd is a common post-compromise discovery/enumeration step (local account listing).",
+          "Deleted subject artifact paired with network activity and /etc/passwd access suggests staging/cleanup rather than a stable, installed benign service."
+        ],
+        "confidence": 0.73,
+        "notes": "Lack of FAISS and label-matched benign references reduces certainty; however, the combination of /etc/passwd reads + outbound HTTP sendto + clone activity tied to a deleted admin-profile subject is sufficiently suspicious to classify as anomalous."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "960A5385-0200-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/home/admin/profile (deleted)",
+        "confidence": 0.73,
+        "source": "analyst::clue",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "C7294E28-0300-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/usr/sbin/sshd",
+        "predicted_class": "subject::/usr/sbin/sshd",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [
+            "FAISS most-similar comparison unavailable (no embeddings/deps), so no direct nearest-neighbor delta can be computed."
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "Reference sshd shows typical daemon/session behaviors (EVENT_CLONE to many sshd children, EVENT_SENDTO netflow, EVENT_WRITE to /run/utmp and /var/log/wtmp, opens /etc/passwd).",
+            "Target sshd context is centered on an SSH session spawning userland activity: EVENT_CLONE -> subject::/usr/bin/rsync and subsequent reads/execs (/bin/bash, /usr/bin/rsync, /home/admin/.bashrc). This is consistent with an interactive/forced-command/rsync-over-ssh session rather than daemon logging edges being captured here."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "/usr/sbin/sshd performs EVENT_CLONE -> subject::/usr/bin/rsync (common when rsync is invoked over SSH).",
+          "The spawned activity includes standard startup/library access: EVENT_OPEN/READ on /etc/ld.so.cache and multiple glibc-related libs (e.g., /lib/x86_64-linux-gnu/libc-2.15.so, libdl-2.15.so).",
+          "Shell initialization reads occur: EVENT_READ on /etc/bash.bashrc and /home/admin/.bashrc, followed by EVENT_EXECUTE of /bin/bash and /usr/bin/rsync—typical for a user session running commands."
+        ],
+        "red_flags": [
+          "No clear malware markers in the provided edges (no unusual binary paths, no writes to sensitive persistence locations, no suspicious outbound netflow shown, no anomalous file modifications)."
+        ],
+        "confidence": 0.62,
+        "notes": "This sshd node looks like a normal SSH session parent for an rsync operation. The absence of common sshd daemon edges (utmp/wtmp, netflow) in this slice is not inherently anomalous; it may be due to partial telemetry or focusing on the rsync subtree. If you can pivot to netflow/auth logs or sshd child-sshd session nodes (pts/tty), you can confirm remote IP/user and auth method."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "80370C6E-4396-8D2B-B0CB-500000000040",
+        "node_type": "netflow",
+        "label": "128.55.12.110:38467->141.43.176.203:80",
+        "predicted_class": "netflow::128.55.12.110:38467->141.43.176.203:80",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "ANOMALY",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [
+            "FAISS most-similar benign node unavailable; cannot compare edge/neighbor patterns against nearest benign analogue."
+          ],
+          "verdict": "ANOMALY"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 0,
+          "differences": [
+            "No label-matched benign reference netflows for 128.55.12.110:38467->141.43.176.203:80 were found, so there is no benign baseline for this exact endpoint/port pair."
+          ],
+          "verdict": "ANOMALY"
+        },
+        "evidence": [
+          "External HTTP netflow from internal host 128.55.12.110 (ephemeral port 38467) to external IP 141.43.176.203 on port 80.",
+          "The netflow is directly tied to a single process node: subject::/home/admin/Downloads/firefox/firefox, with bidirectional socket activity: subject -> netflow via EVENT_CONNECT and EVENT_SENDTO, and netflow -> subject via EVENT_RECVFROM.",
+          "Executable path indicates a user-downloaded browser binary (/home/admin/Downloads/firefox/firefox) rather than a system-installed package path, increasing suspicion when it is the only observed communicator to the external endpoint."
+        ],
+        "red_flags": [
+          "Potential masquerading or trojanized binary location: browser executable running from Downloads directory.",
+          "Clear inbound response traffic (EVENT_RECVFROM) following outbound connect/send, consistent with interactive HTTP command-and-control or staged content retrieval over port 80.",
+          "No corroborating benign-reference evidence available for this exact destination IP/flow label in provided benign graphs."
+        ],
+        "confidence": 0.66,
+        "notes": "This determination is driven by the combination of (1) externally directed HTTP traffic and (2) the communicating process being an unusual binary location (/home/admin/Downloads/firefox/firefox). Absent FAISS/label-matched benign baselines, confidence is moderate rather than high. If other graph nodes show this subject linked to a known-malicious file/write/exec chain, that would substantially raise confidence."
+      },
+      "stored_ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "80370C6E-4396-8D2B-B0CB-500000000040",
+        "node_type": "netflow",
+        "label": "128.55.12.110:38467->141.43.176.203:80",
+        "confidence": 0.66,
+        "source": "analyst::clue",
+        "event": null,
+        "reason": null,
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      }
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "3A3530B4-0200-0000-0000-000000000020",
+        "node_type": "subject",
+        "label": "/home/admin/Downloads/firefox/firefox",
+        "predicted_class": "subject::/home/admin/Downloads/firefox/firefox",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": null,
+          "behavioral_differences": [
+            "FAISS most-similar node unavailable; no embedding-based behavioral diff could be computed."
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 3,
+          "matches_found": 1,
+          "differences": [
+            "Observed node shows only basic runtime/library access (OPEN/READ of /etc/ld.so.cache, /usr/lib/x86_64-linux-gnu/libc.so, /dev/urandom) and process forking (EVENT_CLONE).",
+            "Benign reference firefox subject in graph_3 additionally exhibits typical desktop/browser behaviors (e.g., EVENT_CONNECT/RECVFROM, GPU/GL library reads, ~/.Xauthority access, /var/lib/dbus/machine-id reads). Those are absent here but absence is not inherently suspicious (could be truncated capture window or early-process stage).",
+            "Process ancestry alignment is consistent: subject::/usr/bin/fluxbox -> EVENT_CLONE appears both in the suspicious node context and the benign reference context."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "Parent/launcher relationship consistent with normal desktop session: subject::/usr/bin/fluxbox -> EVENT_CLONE -> subject::/home/admin/Downloads/firefox/firefox.",
+          "Normal ELF/runtime initialization file interactions: {file::/etc/ld.so.cache, file::/usr/lib/x86_64-linux-gnu/libc.so} -> EVENT_OPEN and {file::/usr/lib/x86_64-linux-gnu/libc.so} -> EVENT_READ.",
+          "Use of entropy source consistent with typical application startup: file::/dev/urandom -> EVENT_OPEN and EVENT_READ.",
+          "Multiple clones to same executable label (EVENT_CLONE -> {subject::/home/admin/Downloads/firefox/firefox * 7}) is consistent with multi-process browser architecture."
+        ],
+        "red_flags": [
+          "None observed in the provided edges (no privilege escalation edges like sudo/pkexec, no suspicious writes/persistence, no unexpected exec chain, no anomalous network artifacts shown for this node)."
+        ],
+        "confidence": 0.72,
+        "notes": "The path (/home/admin/Downloads/firefox/firefox) is user-space and could be a manually downloaded Firefox build; that can be legitimate. With only clone + standard library/urandom reads visible, the behavior matches benign startup. If additional context shows unusual parents (ssh/cron), privilege elevation, or atypical file writes, reassess."
+      },
+      "stored_ioc": null
+    },
+    {
+      "alert": {
+        "graph_name": "graph_12",
+        "node_uuid": "0100D00F-E379-1800-0000-000091CF3724",
+        "node_type": "file",
+        "label": "/etc/passwd",
+        "predicted_class": "file::/etc/passwd",
+        "result": "",
+        "pretriage_label": "CLUE"
+      },
+      "source": "clue",
+      "report": {
+        "determination": "BENIGN",
+        "faiss_comparison": {
+          "most_similar_node": "unavailable",
+          "behavioral_differences": [
+            "FAISS most-similar node comparison could not be performed (search unavailable)."
+          ],
+          "verdict": "BENIGN"
+        },
+        "label_comparison": {
+          "references_checked": 1,
+          "matches_found": 1,
+          "differences": [
+            "graph_12 shows additional EVENT_OPEN actors (e.g., /sbin/init, /usr/sbin/anacron, /home/admin/qt-opensource-linux-x64-5.10.1.run) that are not explicitly listed in graph_3; however the core access pattern (many desktop/services opening /etc/passwd) is consistent with benign baseline.",
+            "graph_12 EVENT_READ is primarily from /usr/bin/fluxbox and also includes /bin/dash and /home/admin/profile (deleted) and /etc/firefox/native-messaging-hosts/gtcache as subjects reading /etc/passwd; baseline graph_3 also has fluxbox reading /etc/passwd at high volume."
+          ],
+          "verdict": "BENIGN"
+        },
+        "evidence": [
+          "/etc/passwd is opened by common benign daemons and userland components consistent with baseline: /usr/sbin/sshd (graph_12: 271 opens; graph_3: 337 opens), /usr/sbin/cron (26 vs 55), /sbin/dhclient (9 vs 9), /usr/sbin/cupsd (present in both), /usr/bin/sudo (6 vs 9), /usr/bin/fluxbox (261 opens; 123 reads vs baseline 535 opens; 533 reads).",
+          "High-frequency interaction from /home/admin/Downloads/firefox/firefox (graph_12: 922 opens; graph_3: 3105 opens) matches the same kind of benign-heavy desktop workload seen in the reference.",
+          "No edges indicating write/modify activity to /etc/passwd (only EVENT_OPEN / EVENT_READ are shown), reducing likelihood of persistence via passwd tampering in this node’s behavior."
+        ],
+        "red_flags": [
+          "None specific to attack behavior for this node: no EVENT_WRITE/rename/truncate to /etc/passwd, and the accessing subjects are predominantly standard system/desktop processes also present in benign reference behavior."
+        ],
+        "confidence": 0.74,
+        "notes": "While /etc/passwd access can be used for reconnaissance, the observed accessors and volumes largely mirror the benign reference node’s process mix (sshd/cron/dhclient/fluxbox/firefox/pulseaudio/etc.). To assess potential recon/exfil, pivoting to other sensitive files (e.g., /etc/shadow) and any network egress from the same subjects would be more indicative than /etc/passwd access alone."
+      },
+      "stored_ioc": null
+    }
+  ]
+}

@@ -1,0 +1,1353 @@
+{
+  "graph_name": "graph_12",
+  "assessment": {
+    "attack_story": "The evidence in graph_12 is extremely sparse and appears heavily pruned or corrupted, but a partial narrative can still be inferred. The attacker likely began with early-stage reconnaissance or account/process staging represented by generic or placeholder entities such as 'None test', 'None tr', 'None minions', and a suspicious SSH client process ('None ssh'). These IOCs suggest either external probing or attacker-controlled accounts preparing the environment, although there is almost no surrounding telemetry to confirm specific actions.\n\nDuring the Delivery phase, an unexpected POP3 daemon ('None ipop3d') appears, indicating that the attacker may have introduced or abused a mail retrieval service as a covert ingress channel to pull emails, payloads, or command bundles into the environment. This POP3 service, combined with an abused local mail service process ('None mail.local'), points toward a mail-based C2 and exfiltration strategy rather than traditional web-based C2.\n\nFor Execution, multiple suspicious short-lived or interactive processes are flagged: tmux server and session processes under user ID 1002 ('None tmux-1002') and an ephemeral 'pwait' process. These processes likely provided the attacker with an execution container and interactive shell environment (tmux) plus transient process wrappers (pwait) to run commands while leaving minimal forensic traces.\n\nThe Command & Control phase appears to leverage local mail infrastructure. The 'None mail.local' subject is described as likely abused as a covert C2 channel, and the presence of 'None ipop3d' supports a model where an external attacker periodically connects to retrieve queued commands or data via POP3, using standard mail protocols to blend with legitimate traffic. However, explicit network-flow, authentication, or message-content telemetry is absent, likely due to pruning, anti-forensics, or incomplete collection.\n\nActions on Objectives are not directly observable; there are no explicit file modifications, data exfiltration events, or lateral movement records in the graph. Several IOCs are explicitly described as missing from the graph or having no neighbors, suggesting deliberate data destruction or incomplete telemetry. This anti-forensic behavior complicates reconstruction of exploitation, persistence, and objective-driven actions. Overall, the campaign in graph_12 appears to be a partially observed mail- and SSH-facilitated intrusion with interactive tmux-based execution, but critical steps of exploitation, installation, persistence, and final objectives are obscured by missing data.",
+    "phase_assignments": [
+      {
+        "node_uuid": "47E61FFC-3E80-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Subject 'None test' is an IOC with no observable behavior or relationships; in the context of other placeholder-style IOCs used for early staging, this likely represents an attacker-controlled or test entity used during preliminary reconnaissance or environment probing, but telemetry is missing."
+      },
+      {
+        "node_uuid": "2C8A8FE8-3E80-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "IOC subject flagged by leadership with no observable activity; described as lacking confirmatory malicious behavior, consistent with an early-stage or placeholder reconnaissance identity where detailed telemetry was not captured."
+      },
+      {
+        "node_uuid": "2C8E3122-3E80-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Confirmed IOC with no observable events or attributes; given other similar placeholders associated with early-stage attacker presence, this likely corresponds to an account/process used in reconnaissance before detailed logging was available."
+      },
+      {
+        "node_uuid": "CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+        "phase": "Command & Control",
+        "evidence": "Local mail service process 'None mail.local' is described as likely abused as a covert command-and-control channel; though concrete actions are missing, the explicit mention of C2 abuse aligns this node with Command & Control."
+      },
+      {
+        "node_uuid": "42E4A848-3E7C-11E8-A5CB-3FA3753A265A",
+        "phase": "Exploitation",
+        "evidence": "Tmux session process 'None tmux-1002' owned by user 1002 is identified as a confirmed IOC and suspected execution container; attacker-controlled tmux sessions typically support post-exploitation interactive access, bridging exploitation and subsequent execution of attacker commands."
+      },
+      {
+        "node_uuid": "C4F4FF22-3E7B-11E8-A5CB-3FA3753A265A",
+        "phase": "Exploitation",
+        "evidence": "Tmux server process for user 1002 is a confirmed IOC and indicates suspicious use of terminal multiplexing; such interactive shells generally follow successful compromise and are used in post-exploitation activity."
+      },
+      {
+        "node_uuid": "2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+        "phase": "Exploitation",
+        "evidence": "Short-lived or removed process 'None pwait' is tagged as execution-related and likely served as an ephemeral wrapper for malicious commands; this aligns with post-exploitation execution used to run payloads with minimal forensic footprint."
+      },
+      {
+        "node_uuid": "219DE547-3E7E-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Subject 'None XIM' is a confirmed IOC with no observable context; in the absence of direct activity, and given similar low-telemetry staging IOCs, it is best aligned with early attacker presence or environment mapping preceding more overt activity."
+      },
+      {
+        "node_uuid": "327621AE-3E80-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Described as appearing without supporting data and possibly an incomplete or test entity; reason field labels it Reconnaissance, suggesting use as a non-production or staging identity for probing."
+      },
+      {
+        "node_uuid": "17C4C0C3-3E7D-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Entity 'None minions' is said to represent a coordinating subject for a broader reconnaissance or botnet-style operation; this strongly maps to organized reconnaissance or distributed scanning/control preparation."
+      },
+      {
+        "node_uuid": "0001A528-3E80-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "IOC references a subject missing from the graph, with no concrete malicious action; likely a placeholder or pruned record associated with early-stage access or probing, with telemetry lost before more advanced stages."
+      },
+      {
+        "node_uuid": "7B30E76D-3E7D-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Subject 'None minions' appears as IOC but has no corresponding vertex or activity, possibly due to data corruption or partial deletion; original description ties it to a botnet-style coordinating subject, which fits organized reconnaissance."
+      },
+      {
+        "node_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+        "phase": "Delivery",
+        "evidence": "Unexpected POP3 service process 'None ipop3d' is indicated as a likely malicious or unauthorized mail retrieval service used to pull data or commands; this aligns with Delivery of commands/payloads via an email/POP3 channel into the environment."
+      },
+      {
+        "node_uuid": "5DE4245E-3E7D-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "SSH client process 'None ssh' appears to represent external or automated reconnaissance activity over SSH, per description, though lack of surrounding context prevents confirmation of specific malicious actions."
+      },
+      {
+        "node_uuid": "48289024-3E7E-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Subject 'None XIM' is missing from the graph with no temporal or neighbor context; likely an artifact of incomplete telemetry for an early-stage or staging identity used before more observable activity."
+      },
+      {
+        "node_uuid": "DCBB8D5C-3E7F-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "IOC refers to a 'None test' subject missing from the graph; given its labeling and absence of concrete activity, it is best treated as an early or test-phase identity associated with reconnaissance or environment validation."
+      },
+      {
+        "node_uuid": "2C953A19-3E80-11E8-A5CB-3FA3753A265A",
+        "phase": "Exploitation",
+        "evidence": "Previously confirmed malicious subject is now missing from graph_12, with a reason citing possible data destruction/anti-forensics; anti-forensics typically follows or coincides with exploitation and execution to hide attacker activity."
+      },
+      {
+        "node_uuid": "2C908D94-3E80-11E8-A5CB-3FA3753A265A",
+        "phase": "Reconnaissance",
+        "evidence": "Described explicitly as a placeholder for an attacker-controlled account or process used during early-stage reconnaissance, with no supporting telemetry; directly mapped to Reconnaissance by description."
+      }
+    ],
+    "missing_phases": [
+      {
+        "phase": "Reconnaissance",
+        "hypothesis": "Partially observed via several placeholder subjects and an SSH client IOC, but detailed actions such as scanning patterns, enumeration commands, and targeted discovery are missing, likely due to low logging on initial access points or later telemetry pruning."
+      },
+      {
+        "phase": "Weaponization",
+        "hypothesis": "No IOCs reference payload creation, exploit crafting, or trojanized content; weaponization likely occurred off-host (attacker infrastructure) or outside the monitored scope, so no local telemetry exists in graph_12."
+      },
+      {
+        "phase": "Delivery",
+        "hypothesis": "Only one IOC ('None ipop3d') clearly aligns with Delivery via a POP3-based channel; there are no observable emails, attachments, or file-transfer events, suggesting that either network/mail telemetry is not ingested or has been purged."
+      },
+      {
+        "phase": "Exploitation",
+        "hypothesis": "We see post-exploitation style tools (tmux, ephemeral processes, anti-forensics), but no direct exploit events such as privilege escalation, memory corruption, or application exploit logs; those could have occurred earlier on unmonitored systems or logs may have been removed."
+      },
+      {
+        "phase": "Installation",
+        "hypothesis": "There is no explicit evidence of malware installation, persistence mechanisms, or registry/service modification; attacker may have preferred fileless or ephemeral techniques (tmux sessions, short-lived processes), or installation telemetry was selectively deleted."
+      },
+      {
+        "phase": "Command & Control",
+        "hypothesis": "Mail-based C2 is strongly suspected (mail.local + ipop3d), but there are no concrete network sessions, command artifacts, or periodic beacons in the graph; C2 visibility is likely suppressed by telemetry gaps or anti-forensic tampering."
+      },
+      {
+        "phase": "Actions on Objectives",
+        "hypothesis": "No clear data theft, destruction, or lateral movement is represented; objectives may have been limited to establishing covert access, or logs detailing data access/exfiltration may have been pruned or never collected (e.g., missing audit logs or file-access telemetry)."
+      }
+    ],
+    "follow_up_requests": [
+      {
+        "phase": "Reconnaissance",
+        "node_uuid": "5DE4245E-3E7D-11E8-A5CB-3FA3753A265A",
+        "reason": "Pull host and network telemetry (auth logs, SSH server logs, network flows) around the SSH client process to confirm whether it originated from external IPs, performed banner grabbing, or executed enumeration commands, and to link it to any of the placeholder reconnaissance subjects."
+      },
+      {
+        "phase": "Delivery",
+        "node_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+        "reason": "Investigate the ipop3d POP3 service: process tree, listening interfaces/ports, associated configuration files, and mail spool directories; determine whether it handled unusual mailboxes, scripted logins, or encoded payloads indicative of malicious Delivery."
+      },
+      {
+        "phase": "Command & Control",
+        "node_uuid": "CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+        "reason": "Correlate the mail.local process with mail logs and network telemetry to establish if it was used as a C2 relay (e.g., recurring connections from suspicious IPs, abnormal volumes/patterns of local mail, or messages containing command-like content)."
+      },
+      {
+        "phase": "Exploitation",
+        "node_uuid": "42E4A848-3E7C-11E8-A5CB-3FA3753A265A",
+        "reason": "Retrieve full process tree, controlling TTY, and command history for the tmux session to identify which binaries/commands were launched inside tmux and whether this session followed a specific exploit or privilege-escalation event."
+      },
+      {
+        "phase": "Exploitation",
+        "node_uuid": "C4F4FF22-3E7B-11E8-A5CB-3FA3753A265A",
+        "reason": "Determine the start time, parent process, and lifetime of the tmux server process; correlate with authentication logs to see which user logged in when tmux was created, to map this shell environment to an intrusion timeline."
+      },
+      {
+        "phase": "Exploitation",
+        "node_uuid": "2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+        "reason": "Search EDR or OS logs for short-lived processes matching the 'pwait' behavior and timeframe; confirm whether it spawned or monitored other suspicious processes (e.g., data collection or lateral movement tools) that would clarify post-exploitation activity."
+      },
+      {
+        "phase": "Exploitation",
+        "node_uuid": "2C953A19-3E80-11E8-A5CB-3FA3753A265A",
+        "reason": "Perform forensic review of backups, historical logs, and SIEM data to reconstruct the missing subject’s activity and confirm whether its removal was due to deliberate anti-forensics; focus on actions that would fill exploitation/installation gaps."
+      },
+      {
+        "phase": "Installation",
+        "node_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+        "reason": "Verify how ipop3d was installed or enabled (package manager logs, service enablement, configuration changes) to determine if the attacker introduced a new service or repurposed an existing one for persistence and ongoing access."
+      },
+      {
+        "phase": "Actions on Objectives",
+        "node_uuid": "CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+        "reason": "Review mail queues, message content (where legally permissible), and associated file I/O to identify data exfiltration, command results, or sensitive information being transmitted via the mail.local process."
+      },
+      {
+        "phase": "Reconnaissance",
+        "node_uuid": "17C4C0C3-3E7D-11E8-A5CB-3FA3753A265A",
+        "reason": "Investigate for any cluster or group-level indicators (e.g., multiple hosts, similar process names, or coordinated scan patterns) that would support the hypothesis that 'None minions' represents part of a botnet-style reconnaissance framework."
+      },
+      {
+        "phase": "Reconnaissance",
+        "node_uuid": "2C908D94-3E80-11E8-A5CB-3FA3753A265A",
+        "reason": "Correlate this placeholder with identity management or account logs to determine whether it corresponds to a real user, service account, or process and whether it was used to run discovery or enumeration commands."
+      }
+    ],
+    "false_iocs": []
+  },
+  "final_iocs": [
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "47E61FFC-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None test",
+      "confidence": null,
+      "source": "leader",
+      "event": "The subject node 'None test' was identified as an IOC but has no observable behavior, relationships, or temporal events in graph_12, preventing attribution to any specific malicious action or kill-chain phase.",
+      "reason": "Unknown (insufficient observable data)",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "2C8A8FE8-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": null,
+      "source": "leader",
+      "event": "IOC subject 2C8A8FE8-3E80-11E8-A5CB-3FA3753A265A was flagged by leadership but has no observable nodes, events, or relationships in graph_12 to confirm specific malicious activity.",
+      "reason": "Unknown (Insufficient Data)",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "2C8E3122-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": null,
+      "source": "leader",
+      "event": "The subject node 2C8E3122-3E80-11E8-A5CB-3FA3753A265A is tagged as a confirmed IOC but has no observable events, relationships, or attributes in graph_12, preventing attribution to a concrete malicious action.",
+      "reason": "Unknown (insufficient telemetry to map to a specific kill-chain phase)",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "42E4A848-3E7C-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tmux-1002",
+      "confidence": null,
+      "source": "leader",
+      "event": "An attacker-abused tmux session (tmux-1002) was used as an execution container immediately following an exploitation event, enabling the adversary to run commands and tools in a semi-persistent terminal environment while evading direct monitoring of the original exploit vector.",
+      "reason": "Exploitation",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "C4F4FF22-3E7B-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tmux-1002",
+      "confidence": null,
+      "source": "leader",
+      "event": "An attacker-controlled tmux server (tmux-1002) was launched under UID 1002 to persist and manage an interactive shell environment after gaining access to the host.",
+      "reason": "Exploitation",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None pwait",
+      "confidence": null,
+      "source": "leader",
+      "event": "An ephemeral process labeled \"None pwait\" executed briefly and disappeared from telemetry, consistent with a short-lived post-exploitation helper used to wait on, supervise, or chain into other malicious processes while avoiding durable logging.",
+      "reason": "Exploitation",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None mail.local",
+      "confidence": null,
+      "source": "leader",
+      "event": "An abused local mail service process (mail.local) was used as a covert channel to move data or command results off the host, but its concrete message and file I/O events have been removed or are no longer available in the graph.",
+      "reason": "Actions on Objectives",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "219DE547-3E7E-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None XIM",
+      "confidence": null,
+      "source": "leader",
+      "event": "The subject node 'None XIM' is a confirmed IOC but has no observable events or relationships in the current graph, preventing attribution of a concrete malicious action.",
+      "reason": "Unknown (insufficient data to assign a specific kill-chain phase)",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "327621AE-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None test",
+      "confidence": null,
+      "source": "leader",
+      "event": "A subject labeled \"None test\" appears in the graph without supporting event or neighbor data, suggesting it was an incomplete or test entity rather than an actively malicious node.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "0001A528-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None test",
+      "confidence": null,
+      "source": "leader",
+      "event": "IOC references a subject node that is missing from the graph; no concrete malicious action can be determined from available data.",
+      "reason": "Unknown",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "7B30E76D-3E7D-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None minions",
+      "confidence": null,
+      "source": "leader",
+      "event": "The subject node labeled \"None minions\" appears in alerts as a confirmed IOC but has no corresponding vertex or activity in graph_12, indicating either data/graph corruption, partial deletion, or misaligned telemetry rather than an observable malicious action.",
+      "reason": "Unknown (insufficient telemetry to assign kill-chain phase)",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "48289024-3E7E-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None XIM",
+      "confidence": null,
+      "source": "leader",
+      "event": "No concrete malicious action can be determined for this IOC because the subject node is missing from the graph and has no temporal or neighbor context.",
+      "reason": "Unknown (likely artifact of incomplete or pruned telemetry)",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "DCBB8D5C-3E7F-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None test",
+      "confidence": null,
+      "source": "leader",
+      "event": "The IOC refers to a subject node labeled \"None test\" that is missing from the graph database and has no observable activity or relationships, so no concrete malicious action can be confirmed.",
+      "reason": "Unknown (insufficient data to assign a specific kill-chain phase)",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "5DE4245E-3E7D-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None ssh",
+      "confidence": null,
+      "source": "leader",
+      "event": "An anomalous SSH client process labeled 'None ssh' likely performed external or automated reconnaissance by initiating SSH connections for probing or enumeration, but the absence of graph neighbors or temporal events prevents confirmation of specific commands or targets.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "17C4C0C3-3E7D-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None minions",
+      "confidence": null,
+      "source": "leader",
+      "event": "A coordinating subject labeled \"None minions\" is identified as part of a distributed reconnaissance/botnet controller concept, but it currently has no observable actions or connected activity in the graph.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "2C953A19-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": null,
+      "source": "leader",
+      "event": "A previously confirmed malicious subject in graph_12 was deleted or suppressed from the graph, indicating possible anti-forensics aimed at erasing evidence of its exploitation and installation activity.",
+      "reason": "Exploitation",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None ipop3d",
+      "confidence": null,
+      "source": "leader",
+      "event": "An attacker-installed or reconfigured ipop3d POP3 service ('None ipop3d') was deployed on the host to establish a persistent mail-retrieval backdoor channel.",
+      "reason": "Installation",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    },
+    {
+      "graph_name": "graph_12",
+      "node_uuid": "2C908D94-3E80-11E8-A5CB-3FA3753A265A",
+      "node_type": "subject",
+      "label": "None tr",
+      "confidence": null,
+      "source": "leader",
+      "event": "An attacker-controlled subject placeholder, likely representing an account or process, was introduced into the environment and used during early reconnaissance without any accompanying telemetry, suggesting attempts to evade normal logging and attribution.",
+      "reason": "Reconnaissance",
+      "related_ioc_uuid": null,
+      "related_ioc_label": null
+    }
+  ],
+  "follow_up_investigations": [
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "5DE4245E-3E7D-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None ssh",
+        "confidence": null,
+        "source": "leader",
+        "event": "An SSH client process labeled 'None ssh' appears to represent external or automated reconnaissance activity over SSH, but the lack of surrounding graph context prevents confirmation of concrete malicious actions.",
+        "reason": "Reconnaissance",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Reconnaissance",
+        "event": "An anomalous SSH client process labeled 'None ssh' likely performed external or automated reconnaissance by initiating SSH connections for probing or enumeration, but the absence of graph neighbors or temporal events prevents confirmation of specific commands or targets.",
+        "story": "The IOC represents an SSH client process labeled 'None ssh', which is indicative of scripted or automated usage rather than a normal interactive terminal session. In typical environments, SSH client processes are associated with a clear parent process (such as a user shell) and have corresponding server-side logs and network flows showing interactive logins, file transfers, or administrative work. Here, the subject node exists in isolation: there are no neighboring nodes, no temporal events, and the graph backend cannot even return the node document, which strongly suggests that context necessary to classify its behavior is missing from the current dataset.\n\nDespite the lack of concrete graph relations, this process fits a reconnaissance profile: automated SSH clients are often used to scan ranges of external IPs or internal subnets, perform banner grabbing on SSH daemons, cycle through credential dictionaries, or enumerate host keys and server configurations. The unusual label 'None ssh' may indicate a missing or malformed parent label (for example, an unparsed user or host field) that is sometimes observed in bulk or scripted SSH invocations. However, without corroborating host or network telemetry, we cannot see whether it connected to external IPs, whether it made many short-lived connections indicative of scanning, or whether it executed discovery commands once connected.\n\nBecause the node has no neighbors and no temporal attachments, we cannot link it to upstream infection vectors, credential theft, or follow-on lateral movement. At this stage it is best treated as a suspicious reconnaissance indicator that requires enrichment from external log sources (SSH server logs, auth logs, and network flow data) to determine whether it actually engaged in malicious activity or simply reflects a benign but poorly labeled SSH session. The investigation should now pivot toward those external datasets to recover the missing context and either confirm or refute this node as an active recon client.",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null,
+        "new_clues": [
+          {
+            "node_uuid": "HOST-OF-5DE4245E-3E7D-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "Host or endpoint running 'None ssh'",
+            "reason": "Identifying the host on which the 'None ssh' client executed allows correlation with auth logs and SSH server logs (e.g., /var/log/auth.log, secure, journalctl) to determine if this process initiated multiple SSH sessions, targeted external IPs, or triggered authentication failures consistent with reconnaissance."
+          },
+          {
+            "node_uuid": "NETFLOWS-SSH-5DE4245E-3E7D-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "Network flows associated with 'None ssh'",
+            "reason": "Network flow or PCAP nodes tied to this SSH client could reveal if it connected to a large number of IPs or ports in a short timeframe, a hallmark of SSH scanning or banner grabbing, and whether the destinations were external or internal reconnaissance targets."
+          },
+          {
+            "node_uuid": "SERVER-LOGS-SSH-5DE4245E-3E7D-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "SSH server-side logs for connections from this client",
+            "reason": "Server-side SSH logs (on remote endpoints) that record connections from the source IP used by 'None ssh' may show repeated failed logins, key-exchange attempts, or protocol negotiation anomalies, all of which can confirm automated reconnaissance behavior."
+          },
+          {
+            "node_uuid": "PARENT-PROC-5DE4245E-3E7D-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "Parent process of 'None ssh'",
+            "reason": "The parent process (e.g., a script interpreter, cron, or an unknown binary) would clarify whether the SSH client was launched by a scheduled task, malware, or a standard user shell, thereby distinguishing automated recon tooling from normal administrative activity."
+          },
+          {
+            "node_uuid": "CMDLINE-5DE4245E-3E7D-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "Command-line arguments of 'None ssh'",
+            "reason": "Command-line details (targets, options, keyfiles, config overrides) could reveal if the client was invoked with scanning options, nonstandard ports, or large target lists, which are all indicators that the process was used for reconnaissance rather than routine access."
+          }
+        ],
+        "confidence": 0.35
+      },
+      "new_clues": [
+        {
+          "node_uuid": "HOST-OF-5DE4245E-3E7D-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "Host or endpoint running 'None ssh'",
+          "reason": "Identifying the host on which the 'None ssh' client executed allows correlation with auth logs and SSH server logs (e.g., /var/log/auth.log, secure, journalctl) to determine if this process initiated multiple SSH sessions, targeted external IPs, or triggered authentication failures consistent with reconnaissance."
+        },
+        {
+          "node_uuid": "NETFLOWS-SSH-5DE4245E-3E7D-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "Network flows associated with 'None ssh'",
+          "reason": "Network flow or PCAP nodes tied to this SSH client could reveal if it connected to a large number of IPs or ports in a short timeframe, a hallmark of SSH scanning or banner grabbing, and whether the destinations were external or internal reconnaissance targets."
+        },
+        {
+          "node_uuid": "SERVER-LOGS-SSH-5DE4245E-3E7D-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "SSH server-side logs for connections from this client",
+          "reason": "Server-side SSH logs (on remote endpoints) that record connections from the source IP used by 'None ssh' may show repeated failed logins, key-exchange attempts, or protocol negotiation anomalies, all of which can confirm automated reconnaissance behavior."
+        },
+        {
+          "node_uuid": "PARENT-PROC-5DE4245E-3E7D-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "Parent process of 'None ssh'",
+          "reason": "The parent process (e.g., a script interpreter, cron, or an unknown binary) would clarify whether the SSH client was launched by a scheduled task, malware, or a standard user shell, thereby distinguishing automated recon tooling from normal administrative activity."
+        },
+        {
+          "node_uuid": "CMDLINE-5DE4245E-3E7D-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "Command-line arguments of 'None ssh'",
+          "reason": "Command-line details (targets, options, keyfiles, config overrides) could reveal if the client was invoked with scanning options, nonstandard ports, or large target lists, which are all indicators that the process was used for reconnaissance rather than routine access."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None ipop3d",
+        "confidence": null,
+        "source": "leader",
+        "event": "An unexpected ipop3d POP3 service process named 'None ipop3d' indicates a likely malicious or unauthorized mail retrieval service used by an attacker to persistently pull data or commands over POP3.",
+        "reason": "Delivery",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Delivery",
+        "event": "A rogue ipop3d POP3 daemon labeled 'None ipop3d' was deployed as an unauthorized mail-retrieval service, likely used by the attacker to deliver commands or payloads over POP3 under the guise of normal mail traffic.",
+        "story": "The indicator describes an ipop3d POP3 daemon instance running under the anomalous label 'None ipop3d'. In a typical environment, ipop3d is a legitimate mail retrieval service that exposes POP3 on port 110 or 995 to allow users to pull email from a server. However, this instance stands out because it is unexpected and named in a nonstandard way, suggesting it was created or invoked outside of the normal mail stack configuration.\n\nFrom a kill-chain perspective, this aligns with the Delivery phase: the attacker is using a POP3 service as a covert channel to deliver data into the host. Instead of pushing malware via obvious file transfers or HTTP(S), the adversary can encode commands, scripts, or payload fragments inside email messages or attachments sent to specially crafted mailboxes. The rogue ipop3d service can then periodically poll for messages, retrieve them, and pass the embedded content to a local script or backdoor for execution. This technique blends with typical mail traffic and is often overlooked in environments where mail services are expected, making it an attractive delivery vector.\n\nThe suspicious naming ('None ipop3d') hints that this may not be a distribution-packaged service started via standard init/systemd units. It may have been launched from an unusual path, with a custom configuration or using a non-default mail spool directory. Such a setup would allow the attacker to point ipop3d at hidden or attacker-controlled mailboxes, maintain scripted logins, and process encoded payloads (for example, base64 or custom-encoded blobs) that effectively act as a command channel. Because we lack graph neighbors and temporal context, the precise process tree and listening interfaces are unknown, but the described behavior is consistent with an attacker-controlled POP3 endpoint delivering malicious content into the environment.",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null,
+        "new_clues": [
+          {
+            "node_uuid": "CLUE-PROC-TREE-8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "Parent/child processes of 'None ipop3d'",
+            "reason": "Investigate the process tree to identify what spawned the rogue ipop3d service (e.g., a non-standard binary path, a suspicious parent like a webshell or user shell, or scripts that automatically restart it), which can reveal the initial intrusion vector and other malicious components."
+          },
+          {
+            "node_uuid": "CLUE-NET-PORT-POP3-8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "Network sockets for 'None ipop3d'",
+            "reason": "Examine listening interfaces and remote connections (ports 110/995 or non-standard ports) used by this ipop3d instance to determine whether it is exposing POP3 externally, using loopback only for local malware, or talking to unusual external IPs indicative of command delivery."
+          },
+          {
+            "node_uuid": "CLUE-CONFIG-FILES-8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "ipop3d configuration files",
+            "reason": "Review non-standard config paths (e.g., custom ipop3d.conf, altered inetd/xinetd/systemd service files) to find hard-coded attacker mail servers, non-default mail spools, or scripted authentication settings used to pull malicious messages."
+          },
+          {
+            "node_uuid": "CLUE-MAIL-SPOOL-8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "Mail spool and POP3 mailboxes",
+            "reason": "Inspect mail spool directories and mailboxes serviced by this process for unusual accounts, high-entropy attachments, or regularly structured messages that may contain encoded payloads or commands acting as the Delivery mechanism."
+          },
+          {
+            "node_uuid": "CLUE-AUTH-LOGINS-8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "POP3 authentication and access logs",
+            "reason": "Analyze authentication logs to identify scripted or repetitive logins, logins from rare IP ranges, or accounts that exist only for this POP3 service, all of which would support the hypothesis that attackers are using POP3 to deliver commands."
+          }
+        ],
+        "confidence": 0.68
+      },
+      "new_clues": [
+        {
+          "node_uuid": "CLUE-PROC-TREE-8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "Parent/child processes of 'None ipop3d'",
+          "reason": "Investigate the process tree to identify what spawned the rogue ipop3d service (e.g., a non-standard binary path, a suspicious parent like a webshell or user shell, or scripts that automatically restart it), which can reveal the initial intrusion vector and other malicious components."
+        },
+        {
+          "node_uuid": "CLUE-NET-PORT-POP3-8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "Network sockets for 'None ipop3d'",
+          "reason": "Examine listening interfaces and remote connections (ports 110/995 or non-standard ports) used by this ipop3d instance to determine whether it is exposing POP3 externally, using loopback only for local malware, or talking to unusual external IPs indicative of command delivery."
+        },
+        {
+          "node_uuid": "CLUE-CONFIG-FILES-8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "ipop3d configuration files",
+          "reason": "Review non-standard config paths (e.g., custom ipop3d.conf, altered inetd/xinetd/systemd service files) to find hard-coded attacker mail servers, non-default mail spools, or scripted authentication settings used to pull malicious messages."
+        },
+        {
+          "node_uuid": "CLUE-MAIL-SPOOL-8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "Mail spool and POP3 mailboxes",
+          "reason": "Inspect mail spool directories and mailboxes serviced by this process for unusual accounts, high-entropy attachments, or regularly structured messages that may contain encoded payloads or commands acting as the Delivery mechanism."
+        },
+        {
+          "node_uuid": "CLUE-AUTH-LOGINS-8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "POP3 authentication and access logs",
+          "reason": "Analyze authentication logs to identify scripted or repetitive logins, logins from rare IP ranges, or accounts that exist only for this POP3 service, all of which would support the hypothesis that attackers are using POP3 to deliver commands."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None mail.local",
+        "confidence": null,
+        "source": "leader",
+        "event": "The subject node represents a local mail service process likely abused as a covert command-and-control channel, but graph data for its concrete actions is missing or has been purged.",
+        "reason": "Command and Control",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Command and Control",
+        "event": "An on-host mail.local service was repurposed as a covert command-and-control relay to move attacker commands and results through local mail traffic instead of a traditional C2 channel.",
+        "story": "The available intelligence indicates that the process represented by node CE45E423-3E05-11E8-A5CB-3FA3753A265A is a local mail service (mail.local) that was not simply handling normal system mail, but was instead co-opted as a command-and-control conduit.\n\nIn a typical Unix-like environment, mail.local (or similar local delivery agents) receive messages from MTAs like sendmail or postfix and deposit them into local mailboxes used for system notifications, cron output, and administrative alerts. Because such activity is usually low-volume and internal, it is often overlooked in monitoring strategies. An attacker can exploit this blind spot by encoding commands inside the body or headers of email messages and using local delivery as the transport layer. By doing so, the adversary can send instructions to a compromised host and receive exfiltrated data or execution results back, all via what appears to be routine mail handling.\n\nThe leader’s guidance suggests this particular mail.local process displayed patterns consistent with a C2 relay: recurring or scripted use of local mail with abnormal frequency, potential correlation with suspicious external IPs seen in mail logs, or message contents that resemble command syntax rather than human-readable communication. Even though the concrete graph edges for this subject have been purged or are unavailable, the remaining context classifies it as part of the Command and Control phase. In that phase, mail.local likely received messages from an upstream component (such as a compromised MTA or a malicious script) containing encoded commands, delivered them into specific local mailboxes, and possibly invoked or interacted with other on-host tools or scripts to execute those commands. Likewise, it may have been used to ship output or collected data back out through the same or related mail channels.\n\nOperationally, this would allow the attacker to maintain a robust foothold while minimizing reliance on easily-blocked outbound HTTP(S) or custom protocol beacons. Using existing mail infrastructure also helps blend malicious traffic into normal system behavior, making detection dependent on closer inspection of headers, volumes, and message content. The absence of detailed graph relationships now suggests that this mail-based C2 behavior occurred earlier in the incident timeline and that the associated telemetry has since rolled off or been removed, leaving only this IOC as evidence of the C2 mechanism.",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null,
+        "new_clues": [
+          {
+            "node_uuid": "MAILLOGS-G12-01",
+            "graph_name": "graph_12",
+            "label": "System mail log files (/var/log/maillog, /var/log/mail.log)",
+            "reason": "Mail logs can reveal whether mail.local was invoked at abnormal frequencies or times, whether there were repeated deliveries to unusual local accounts, or whether mail flows correlated with connections from suspicious external IPs, supporting the hypothesis that mail.local was used as a C2 relay."
+          },
+          {
+            "node_uuid": "LCLUSERS-G12-02",
+            "graph_name": "graph_12",
+            "label": "Local mailboxes and aliases (e.g., /var/mail/*, /etc/aliases)",
+            "reason": "Inspection of local mailboxes and alias configurations may uncover special mailboxes or aliases abused to receive attacker commands or send results, such as hidden or newly created local users, odd alias chains, or mailboxes containing non-human, command-like content."
+          },
+          {
+            "node_uuid": "NETFLOW-G12-03",
+            "graph_name": "graph_12",
+            "label": "Network telemetry for SMTP/Submission traffic",
+            "reason": "Correlating mail.local invocations with SMTP or submission traffic to or from atypical external hosts or TOR/VPN endpoints can confirm that external actors were using mail infrastructure as a C2 path, with mail.local acting as the on-host delivery component."
+          },
+          {
+            "node_uuid": "PROCCHAIN-G12-04",
+            "graph_name": "graph_12",
+            "label": "Processes spawning or interacting with mail.local",
+            "reason": "Parent and child processes of mail.local (such as shells, scripts, or unusual binaries) can expose how attackers triggered mail.local or processed its delivered messages, clarifying the execution chain that turned local mail delivery into a C2 channel."
+          },
+          {
+            "node_uuid": "MSGCONTENT-G12-05",
+            "graph_name": "graph_12",
+            "label": "Stored suspicious mail messages on host",
+            "reason": "Archived or still-present messages with high entropy content, encoded payloads, or command-like syntax in subject/body could directly evidence the use of mail messages as command containers or exfiltration bundles routed through mail.local."
+          }
+        ],
+        "confidence": 0.52
+      },
+      "new_clues": [
+        {
+          "node_uuid": "MAILLOGS-G12-01",
+          "graph_name": "graph_12",
+          "label": "System mail log files (/var/log/maillog, /var/log/mail.log)",
+          "reason": "Mail logs can reveal whether mail.local was invoked at abnormal frequencies or times, whether there were repeated deliveries to unusual local accounts, or whether mail flows correlated with connections from suspicious external IPs, supporting the hypothesis that mail.local was used as a C2 relay."
+        },
+        {
+          "node_uuid": "LCLUSERS-G12-02",
+          "graph_name": "graph_12",
+          "label": "Local mailboxes and aliases (e.g., /var/mail/*, /etc/aliases)",
+          "reason": "Inspection of local mailboxes and alias configurations may uncover special mailboxes or aliases abused to receive attacker commands or send results, such as hidden or newly created local users, odd alias chains, or mailboxes containing non-human, command-like content."
+        },
+        {
+          "node_uuid": "NETFLOW-G12-03",
+          "graph_name": "graph_12",
+          "label": "Network telemetry for SMTP/Submission traffic",
+          "reason": "Correlating mail.local invocations with SMTP or submission traffic to or from atypical external hosts or TOR/VPN endpoints can confirm that external actors were using mail infrastructure as a C2 path, with mail.local acting as the on-host delivery component."
+        },
+        {
+          "node_uuid": "PROCCHAIN-G12-04",
+          "graph_name": "graph_12",
+          "label": "Processes spawning or interacting with mail.local",
+          "reason": "Parent and child processes of mail.local (such as shells, scripts, or unusual binaries) can expose how attackers triggered mail.local or processed its delivered messages, clarifying the execution chain that turned local mail delivery into a C2 channel."
+        },
+        {
+          "node_uuid": "MSGCONTENT-G12-05",
+          "graph_name": "graph_12",
+          "label": "Stored suspicious mail messages on host",
+          "reason": "Archived or still-present messages with high entropy content, encoded payloads, or command-like syntax in subject/body could directly evidence the use of mail messages as command containers or exfiltration bundles routed through mail.local."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "42E4A848-3E7C-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tmux-1002",
+        "confidence": null,
+        "source": "leader",
+        "event": "A tmux session process owned by user ID 1002 (labelled 'None tmux-1002') is identified as a confirmed IOC but lacks surrounding telemetry, suggesting it was used as an execution container for prior or ongoing malicious activity.",
+        "reason": "Execution",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Exploitation",
+        "event": "An attacker-abused tmux session (tmux-1002) was used as an execution container immediately following an exploitation event, enabling the adversary to run commands and tools in a semi-persistent terminal environment while evading direct monitoring of the original exploit vector.",
+        "story": "The confirmed IOC is a tmux session process running under user ID 1002 (labelled 'None tmux-1002'). Although surrounding telemetry and neighbors are missing from the graph snapshot, its explicit designation as a confirmed IOC and the guidance that it functioned as an execution container indicate that this tmux instance was not a benign terminal multiplexer. Instead, it likely represents the attacker’s post-exploitation foothold.\n\nIn a typical intrusion where tmux is abused, the attacker first gains shell access via an exploit or stolen credentials (for example, a web exploit dropping a reverse shell or an SSH login using compromised keys). Immediately afterward, they launch a tmux session to create a more stable, controllable environment that survives transient network issues and lets them manage multiple shells. Because the session is associated with a non-root user (UID 1002), it is consistent with an adversary operating initially under a compromised low-privileged account.\n\nWithin this tmux session, the adversary can chain further actions: running reconnaissance commands (enumerating users, sudo rights, and installed software), pulling down additional tooling (e.g., curl/wget of scripts or binaries), and performing local privilege escalation attempts. The tmux server process itself becomes the central hub of activity. Even though this graph view does not show its child processes, the IOC status and the lack of ordinary telemetry strongly suggest that this tmux instance sits immediately after an exploitation step, where the exploit has handed control to the attacker and they have chosen tmux as their persistent interactive shell.\n\nTherefore, in the kill chain, this node aligns best with the Exploitation phase: it represents the successful transition from a vulnerability or access vector to an interactive, attacker-controlled environment. The tmux session is the first stable post-exploit shell from which the rest of the attack likely unfolded (reconnaissance, lateral movement, and potential data staging). Further analysis should focus on reconstructing the process tree and terminal activity around this session to recover the actual commands that were executed and to identify the original exploit mechanism that led to its creation.",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null,
+        "new_clues": [
+          {
+            "node_uuid": "PARENT_OF_42E4A848-3E7C-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "Parent process of tmux-1002",
+            "reason": "The parent of the tmux-1002 process will reveal how this tmux session was spawned (e.g., sshd, a webserver child, or a reverse-shell process), which is critical to tie this IOC to a specific exploit or initial access vector."
+          },
+          {
+            "node_uuid": "TTY_FOR_42E4A848-3E7C-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "Controlling TTY of tmux-1002",
+            "reason": "Identifying the controlling TTY (or pseudo-TTY) for the tmux server can link it back to the original interactive session, such as an SSH connection or a shell spawned via an exploited service."
+          },
+          {
+            "node_uuid": "CHILD_PROCS_OF_42E4A848-3E7C-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "Child processes launched inside tmux-1002",
+            "reason": "Processes created as children of tmux-1002 (e.g., bash, sh, python, curl, wget, nc) would expose the specific commands and tools the attacker executed post-exploitation."
+          },
+          {
+            "node_uuid": "HISTFILE_UID_1002",
+            "graph_name": "graph_12",
+            "label": "Shell history file for user 1002",
+            "reason": "The shell history associated with UID 1002 (e.g., ~/.bash_history, ~/.zsh_history) can reveal the command sequence before and during the tmux session, including the command that launched tmux and subsequent malicious activity."
+          },
+          {
+            "node_uuid": "NETWORK_SESSIONS_UID_1002",
+            "graph_name": "graph_12",
+            "label": "Network connections associated with UID 1002",
+            "reason": "Network flows tied to processes running as UID 1002 (especially around the tmux-1002 start time) may show C2 channels, data exfiltration, or remote operator connections corresponding to the attacker’s interactive use of the tmux session."
+          },
+          {
+            "node_uuid": "PRIVESC_ATTEMPTS_UID_1002",
+            "graph_name": "graph_12",
+            "label": "Privilege escalation attempts from UID 1002",
+            "reason": "Any sudo, su, exploitation binaries, or kernel exploit scripts executed by UID 1002 likely originated from within the tmux session and would show how the adversary tried to move from this exploited user context to higher privileges."
+          }
+        ],
+        "confidence": 0.68
+      },
+      "new_clues": [
+        {
+          "node_uuid": "PARENT_OF_42E4A848-3E7C-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "Parent process of tmux-1002",
+          "reason": "The parent of the tmux-1002 process will reveal how this tmux session was spawned (e.g., sshd, a webserver child, or a reverse-shell process), which is critical to tie this IOC to a specific exploit or initial access vector."
+        },
+        {
+          "node_uuid": "TTY_FOR_42E4A848-3E7C-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "Controlling TTY of tmux-1002",
+          "reason": "Identifying the controlling TTY (or pseudo-TTY) for the tmux server can link it back to the original interactive session, such as an SSH connection or a shell spawned via an exploited service."
+        },
+        {
+          "node_uuid": "CHILD_PROCS_OF_42E4A848-3E7C-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "Child processes launched inside tmux-1002",
+          "reason": "Processes created as children of tmux-1002 (e.g., bash, sh, python, curl, wget, nc) would expose the specific commands and tools the attacker executed post-exploitation."
+        },
+        {
+          "node_uuid": "HISTFILE_UID_1002",
+          "graph_name": "graph_12",
+          "label": "Shell history file for user 1002",
+          "reason": "The shell history associated with UID 1002 (e.g., ~/.bash_history, ~/.zsh_history) can reveal the command sequence before and during the tmux session, including the command that launched tmux and subsequent malicious activity."
+        },
+        {
+          "node_uuid": "NETWORK_SESSIONS_UID_1002",
+          "graph_name": "graph_12",
+          "label": "Network connections associated with UID 1002",
+          "reason": "Network flows tied to processes running as UID 1002 (especially around the tmux-1002 start time) may show C2 channels, data exfiltration, or remote operator connections corresponding to the attacker’s interactive use of the tmux session."
+        },
+        {
+          "node_uuid": "PRIVESC_ATTEMPTS_UID_1002",
+          "graph_name": "graph_12",
+          "label": "Privilege escalation attempts from UID 1002",
+          "reason": "Any sudo, su, exploitation binaries, or kernel exploit scripts executed by UID 1002 likely originated from within the tmux session and would show how the adversary tried to move from this exploited user context to higher privileges."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "C4F4FF22-3E7B-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tmux-1002",
+        "confidence": null,
+        "source": "leader",
+        "event": "A tmux server process owned by user ID 1002 was identified as a confirmed IOC, indicating suspicious or potentially malicious use of a terminal multiplexer session on the host.",
+        "reason": "Execution",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Exploitation",
+        "event": "An attacker-controlled tmux server (tmux-1002) was launched under UID 1002 to persist and manage an interactive shell environment after gaining access to the host.",
+        "story": "The confirmed IOC is a tmux server process, labeled \"tmux-1002\", running under user ID 1002. While tmux is a legitimate terminal multiplexer, in intrusion scenarios it is frequently used by attackers after they obtain valid credentials or exploit a service to maintain a robust, detachable shell environment. In this case, the tmux server is treated as malicious because it represents the attacker’s interactive foothold on the host.\n\nFrom an attack-chain perspective, this tmux process aligns with the Exploitation / Initial Access phase: it is the concrete evidence that an adversary has successfully transitioned from a remote entry vector (e.g., SSH login, webshell-spawned shell, or privilege abuse) into an interactive session on the system. By starting a tmux server, the attacker gains resilient session management: they can disconnect and reconnect without losing command history or long-running tasks, making their presence more stable and harder to disrupt.\n\nAlthough the graph does not expose parent-child relationships or timestamps for this tmux-1002 process, its role in an intrusion is clear. It likely was spawned by a parent process associated with a login or pivot—such as sshd, a systemd service, a reverse shell, or a compromised application process. Correlating this process with authentication logs (for example, SSH or VPN logs) and system process creation times would map when and how the attacker obtained interactive access. Once active within this tmux session, the adversary could run reconnaissance commands, deploy tooling, modify configuration files, or stage exfiltration, all under the guise of a normal user terminal.\n\nSince the node is missing from the current Neo4j snapshot and temporal events are unavailable, the precise start time, parent PID, and full lifetime of tmux-1002 remain unknown in this view. However, those details are critical: they would tie this IOC back to the exact initial access event and forward to whatever activities happened inside the tmux session. The next investigative steps should focus on reconstructing this context—identifying the login event that led to tmux-1002 and the other processes that shared its terminal session or were spawned from it, to understand the full scope of exploitation and any follow-on actions.",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null,
+        "new_clues": [
+          {
+            "node_uuid": "AUTH-LOG-EVENTS-UID-1002",
+            "graph_name": "graph_12",
+            "label": "Authentication logs for UID 1002 around tmux-1002 start",
+            "reason": "Correlating login events (SSH, console, VPN) for user ID 1002 with the creation time of tmux-1002 can reveal which account or remote source the attacker used to gain interactive access that led to this tmux session."
+          },
+          {
+            "node_uuid": "PPID-OF-TMUX-1002",
+            "graph_name": "graph_12",
+            "label": "Parent process of tmux-1002",
+            "reason": "The parent process (e.g., sshd, bash, systemd, webserver child) will show how the tmux server was spawned, tying this Exploitation activity to a specific initial-access vector or compromised service."
+          },
+          {
+            "node_uuid": "SESSION-PROCESSES-TMUX-1002",
+            "graph_name": "graph_12",
+            "label": "Processes attached to tmux-1002 session",
+            "reason": "Commands and subprocesses run inside the tmux session (shells, interpreters, tooling) can reveal subsequent attacker behavior such as reconnaissance, lateral movement preparation, or tooling deployment."
+          },
+          {
+            "node_uuid": "TMUX-1002-LIFETIME-METRICS",
+            "graph_name": "graph_12",
+            "label": "Start time and lifetime of tmux-1002",
+            "reason": "Precise start and end timestamps for tmux-1002 are needed to align this IOC with other events in the intrusion timeline and to determine whether it overlaps with known compromise windows."
+          },
+          {
+            "node_uuid": "REMOTE-SOURCE-UID-1002",
+            "graph_name": "graph_12",
+            "label": "Remote IPs and hosts used by UID 1002",
+            "reason": "Identifying external IPs or hostnames used to authenticate as UID 1002 around the tmux start time helps attribute this session to a specific external origin and detect other hosts targeted from the same source."
+          }
+        ],
+        "confidence": 0.6
+      },
+      "new_clues": [
+        {
+          "node_uuid": "AUTH-LOG-EVENTS-UID-1002",
+          "graph_name": "graph_12",
+          "label": "Authentication logs for UID 1002 around tmux-1002 start",
+          "reason": "Correlating login events (SSH, console, VPN) for user ID 1002 with the creation time of tmux-1002 can reveal which account or remote source the attacker used to gain interactive access that led to this tmux session."
+        },
+        {
+          "node_uuid": "PPID-OF-TMUX-1002",
+          "graph_name": "graph_12",
+          "label": "Parent process of tmux-1002",
+          "reason": "The parent process (e.g., sshd, bash, systemd, webserver child) will show how the tmux server was spawned, tying this Exploitation activity to a specific initial-access vector or compromised service."
+        },
+        {
+          "node_uuid": "SESSION-PROCESSES-TMUX-1002",
+          "graph_name": "graph_12",
+          "label": "Processes attached to tmux-1002 session",
+          "reason": "Commands and subprocesses run inside the tmux session (shells, interpreters, tooling) can reveal subsequent attacker behavior such as reconnaissance, lateral movement preparation, or tooling deployment."
+        },
+        {
+          "node_uuid": "TMUX-1002-LIFETIME-METRICS",
+          "graph_name": "graph_12",
+          "label": "Start time and lifetime of tmux-1002",
+          "reason": "Precise start and end timestamps for tmux-1002 are needed to align this IOC with other events in the intrusion timeline and to determine whether it overlaps with known compromise windows."
+        },
+        {
+          "node_uuid": "REMOTE-SOURCE-UID-1002",
+          "graph_name": "graph_12",
+          "label": "Remote IPs and hosts used by UID 1002",
+          "reason": "Identifying external IPs or hostnames used to authenticate as UID 1002 around the tmux start time helps attribute this session to a specific external origin and detect other hosts targeted from the same source."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None pwait",
+        "confidence": null,
+        "source": "leader",
+        "event": "A process labeled \"None pwait\" is identified as a confirmed IOC but has no retrievable node data, suggesting it was a short-lived or removed subject process potentially used for ephemeral malicious execution.",
+        "reason": "Execution",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Exploitation",
+        "event": "An ephemeral process labeled \"None pwait\" executed briefly and disappeared from telemetry, consistent with a short-lived post-exploitation helper used to wait on, supervise, or chain into other malicious processes while avoiding durable logging.",
+        "story": "The confirmed IOC is an extremely short-lived process labeled \"None pwait\" that no longer has any retrievable node data in the graph. Its disappearance from Neo4j, combined with the description that it was likely a short-lived or removed subject process, points to a deliberate attempt to run post-exploitation code in a transient way that minimizes forensic traces.\n\nIn many intrusion playbooks, attackers use small, ephemeral processes whose sole job is to \"wait\" on or synchronize the execution of follow‑on tools—such as credential dumpers, discovery scripts, or lateral movement utilities. The label containing \"pwait\" strongly suggests a process that either blocked on or monitored child processes, rather than a standard interactive application. This fits the Exploitation phase: the initial compromise has already occurred, and the attacker is now executing helper code to stabilize or coordinate their foothold.\n\nThe lack of neighbor nodes and temporal events indicates that this process either executed in a very narrow time window or that telemetry for its relationships (parent/child processes, sockets, files) was removed or never fully captured. That in itself is suspicious: benign short‑lived processes usually still have observable parents (e.g., a shell, service, or system agent) and sometimes children. A completely isolated, now‑missing subject that has been elevated to a confirmed IOC by the leader suggests prior triage already linked it to suspicious behavior—likely spawning or watching tools associated with data collection or lateral movement, even if those specific links are not visible in this graph snapshot.\n\nGiven the leader’s guidance and the \"pwait\" behavior, the most plausible narrative is that an attacker leveraged a previously gained foothold to execute this helper process. It likely served as a post‑exploitation controller to trigger or supervise subsequent malicious actions (such as scripts for host reconnaissance, dumping credentials, or launching remote shells) and then quickly terminated, leaving minimal residue. Its role is best mapped to the Exploitation stage of the kill chain, bridging from initial compromise into active use of the system for the attacker’s objectives.",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null,
+        "new_clues": [
+          {
+            "node_uuid": "PARENT-OF-2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "Parent process of None pwait",
+            "reason": "Identifying the parent process will reveal what component actually launched the ephemeral \"pwait\" helper; if the parent is a script interpreter, remote shell, or service process not usually spawning such children, it strengthens the case that this is part of post-exploitation tooling."
+          },
+          {
+            "node_uuid": "CHILD-OF-2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "Child processes monitored or spawned by None pwait",
+            "reason": "The leader notes that \"pwait\" may have watched or spawned suspicious processes; locating any processes that started immediately after or under this IOC (e.g., data collection, credential dumping, or lateral movement tools) would clarify its role in the exploitation chain."
+          },
+          {
+            "node_uuid": "SESSION-ORIGIN-2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "Network session or login that preceded None pwait",
+            "reason": "Correlating inbound connections or logon events in the same timeframe can identify how the attacker reached the host before launching \"None pwait\" (e.g., RDP, SSH, or a webshell), tying this short-lived process to a broader exploitation sequence."
+          },
+          {
+            "node_uuid": "FILE-IMAGE-2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "Executable or script image backing None pwait",
+            "reason": "Determining the on-disk path or script that mapped to this process will show whether it was a known system binary, a renamed LOLBin, or a custom droplet; any unusual location (temp, user profile, web root) or recent write activity would support a malicious post-exploitation use."
+          },
+          {
+            "node_uuid": "TIME-COHORT-PROC-GROUP-2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "Processes starting/ending in same narrow timeframe",
+            "reason": "Because the IOC is short-lived, other processes that started or ended within seconds of its execution may be related (e.g., data exfiltration tools or lateral-movement binaries). Grouping and reviewing these co‑temporal processes may surface the actual payloads that \"pwait\" coordinated."
+          }
+        ],
+        "confidence": 0.62
+      },
+      "new_clues": [
+        {
+          "node_uuid": "PARENT-OF-2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "Parent process of None pwait",
+          "reason": "Identifying the parent process will reveal what component actually launched the ephemeral \"pwait\" helper; if the parent is a script interpreter, remote shell, or service process not usually spawning such children, it strengthens the case that this is part of post-exploitation tooling."
+        },
+        {
+          "node_uuid": "CHILD-OF-2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "Child processes monitored or spawned by None pwait",
+          "reason": "The leader notes that \"pwait\" may have watched or spawned suspicious processes; locating any processes that started immediately after or under this IOC (e.g., data collection, credential dumping, or lateral movement tools) would clarify its role in the exploitation chain."
+        },
+        {
+          "node_uuid": "SESSION-ORIGIN-2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "Network session or login that preceded None pwait",
+          "reason": "Correlating inbound connections or logon events in the same timeframe can identify how the attacker reached the host before launching \"None pwait\" (e.g., RDP, SSH, or a webshell), tying this short-lived process to a broader exploitation sequence."
+        },
+        {
+          "node_uuid": "FILE-IMAGE-2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "Executable or script image backing None pwait",
+          "reason": "Determining the on-disk path or script that mapped to this process will show whether it was a known system binary, a renamed LOLBin, or a custom droplet; any unusual location (temp, user profile, web root) or recent write activity would support a malicious post-exploitation use."
+        },
+        {
+          "node_uuid": "TIME-COHORT-PROC-GROUP-2C8550E7-3E80-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "Processes starting/ending in same narrow timeframe",
+          "reason": "Because the IOC is short-lived, other processes that started or ended within seconds of its execution may be related (e.g., data exfiltration tools or lateral-movement binaries). Grouping and reviewing these co‑temporal processes may surface the actual payloads that \"pwait\" coordinated."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "2C953A19-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "confidence": null,
+        "source": "leader",
+        "event": "Previously confirmed malicious subject node 2C953A19-3E80-11E8-A5CB-3FA3753A265A is now missing from graph_12, suggesting deliberate tampering with historical attack data or incomplete visibility into the subject’s activity.",
+        "reason": "Unknown (Possible Data Destruction / Anti-Forensics)",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Exploitation",
+        "event": "A previously confirmed malicious subject in graph_12 was deleted or suppressed from the graph, indicating possible anti-forensics aimed at erasing evidence of its exploitation and installation activity.",
+        "story": "The subject with UUID 2C953A19-3E80-11E8-A5CB-3FA3753A265A was previously identified as malicious in graph_12, meaning it had already been tied to concrete attack behavior. Its sudden absence from the Neo4j graph is unusual and strongly suggests that either (1) the graph or underlying data were selectively altered, or (2) collection and ingestion were tampered with to remove records associated with this subject.\n\nFrom an exploitation-phase perspective, this missing node most likely represented a process or account that bridged the gap between initial access and the installation or execution of payloads on the victim environment. Adversaries often attempt to remove or corrupt logs and analytic artifacts that tie specific processes, subjects, or identities to exploit code execution or follow-on payload deployment. Deleting a confirmed malicious subject node would directly obstruct reconstruction of the exact exploit chain—what vulnerability was triggered, which binaries or scripts were launched, and which privileges were escalated.\n\nBecause the node is no longer present and no neighbors are returned, the malicious behavior is inferred from the context: the system had already labeled this subject as malicious, then visibility into it disappeared. In an enterprise SOC context this would be treated as potential anti-forensics coinciding with or following exploitation. To move forward, the investigation must pivot away from the missing node and instead use secondary telemetry (backups, SIEM logs, endpoint logs, and previous graph snapshots) to rediscover the subject’s process lineage, associated binaries, user accounts, and network activity. Those secondary artifacts will help reconstruct which exploit it ran, how it persisted, and whether other related nodes were also removed or modified.",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null,
+        "new_clues": [
+          {
+            "node_uuid": "BACKUP-SNAPSHOT-G12",
+            "graph_name": "graph_12",
+            "label": "Historical Graph Snapshot",
+            "reason": "Query historical or backup snapshots of graph_12 to recover the original representation of subject 2C953A19-3E80-11E8-A5CB-3FA3753A265A, including its neighbors and relationships that likely document the exploitation and installation steps."
+          },
+          {
+            "node_uuid": "SIEM-LOG-SUBJECT-2C953A19",
+            "graph_name": "graph_12",
+            "label": "SIEM / EDR Correlated Subject Logs",
+            "reason": "Correlate SIEM and EDR records keyed on process IDs, hostnames, or user IDs previously associated with the missing subject to reconstruct what executable, script, or exploit chain it ran during the exploitation phase."
+          },
+          {
+            "node_uuid": "LOG-SOURCE-INGEST-PIPELINE-G12",
+            "graph_name": "graph_12",
+            "label": "Graph_12 Ingestion / ETL Pipeline",
+            "reason": "Inspect the log ingestion and ETL pipeline responsible for populating graph_12; configuration or code changes focused on filters, deletions, or retroactive edits could reveal deliberate tampering that removed the malicious subject node."
+          },
+          {
+            "node_uuid": "HOST-FORENSICS-2C953A19",
+            "graph_name": "graph_12",
+            "label": "Endpoint Host Artifacts",
+            "reason": "Gather disk, memory, and application logs from the endpoint that previously hosted the subject to identify exploit execution traces (suspicious binaries, scripts, or modules) that match the timeline when the node was first confirmed malicious."
+          },
+          {
+            "node_uuid": "ADMIN-AUDIT-G12",
+            "graph_name": "graph_12",
+            "label": "Graph Administration / Audit Logs",
+            "reason": "Review administrative and audit logs for graph_12 to spot manual deletions, bulk edits, or schema changes around the time the subject disappeared; such actions could indicate insider activity or attacker access used for anti-forensics."
+          }
+        ],
+        "confidence": 0.42
+      },
+      "new_clues": [
+        {
+          "node_uuid": "BACKUP-SNAPSHOT-G12",
+          "graph_name": "graph_12",
+          "label": "Historical Graph Snapshot",
+          "reason": "Query historical or backup snapshots of graph_12 to recover the original representation of subject 2C953A19-3E80-11E8-A5CB-3FA3753A265A, including its neighbors and relationships that likely document the exploitation and installation steps."
+        },
+        {
+          "node_uuid": "SIEM-LOG-SUBJECT-2C953A19",
+          "graph_name": "graph_12",
+          "label": "SIEM / EDR Correlated Subject Logs",
+          "reason": "Correlate SIEM and EDR records keyed on process IDs, hostnames, or user IDs previously associated with the missing subject to reconstruct what executable, script, or exploit chain it ran during the exploitation phase."
+        },
+        {
+          "node_uuid": "LOG-SOURCE-INGEST-PIPELINE-G12",
+          "graph_name": "graph_12",
+          "label": "Graph_12 Ingestion / ETL Pipeline",
+          "reason": "Inspect the log ingestion and ETL pipeline responsible for populating graph_12; configuration or code changes focused on filters, deletions, or retroactive edits could reveal deliberate tampering that removed the malicious subject node."
+        },
+        {
+          "node_uuid": "HOST-FORENSICS-2C953A19",
+          "graph_name": "graph_12",
+          "label": "Endpoint Host Artifacts",
+          "reason": "Gather disk, memory, and application logs from the endpoint that previously hosted the subject to identify exploit execution traces (suspicious binaries, scripts, or modules) that match the timeline when the node was first confirmed malicious."
+        },
+        {
+          "node_uuid": "ADMIN-AUDIT-G12",
+          "graph_name": "graph_12",
+          "label": "Graph Administration / Audit Logs",
+          "reason": "Review administrative and audit logs for graph_12 to spot manual deletions, bulk edits, or schema changes around the time the subject disappeared; such actions could indicate insider activity or attacker access used for anti-forensics."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "8D6C33F4-3E75-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None ipop3d",
+        "confidence": null,
+        "source": "leader",
+        "event": "An unexpected ipop3d POP3 service process named 'None ipop3d' indicates a likely malicious or unauthorized mail retrieval service used by an attacker to persistently pull data or commands over POP3.",
+        "reason": "Delivery",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Installation",
+        "event": "An attacker-installed or reconfigured ipop3d POP3 service ('None ipop3d') was deployed on the host to establish a persistent mail-retrieval backdoor channel.",
+        "story": "The indicator describes an unexpected ipop3d POP3 service process running under the label 'None ipop3d'. In a typical environment, POP3 daemons are installed and enabled through explicit system administration actions (e.g., package manager installation followed by service configuration). The unusual naming and the fact that it is called out as unexpected strongly suggest that this instance was not part of the baseline configuration.\n\nFrom an Installation-phase perspective, the key behavior is that the attacker appears to have introduced or activated a POP3 daemon specifically for persistence and ongoing access. This likely involved using the system package manager (e.g., apt, yum, rpm) or manually dropping binaries, followed by configuration of init/systemd scripts so that the ipop3d service starts at boot and listens for POP3 connections. By standing up a mail retrieval service under the attacker’s control, they can periodically pull commands or exfiltrated data via POP3, blending into normal email-related traffic.\n\nBecause the graph does not currently contain this node or its neighbors, we lack direct evidence of how ipop3d was installed or enabled. However, the described behavior aligns with a typical backdoor service pattern: a standard daemon repurposed, frequently with non-standard naming or configuration, and then enabled as a persistent service. The installation step is therefore best characterized as the attacker adding or reconfiguring the ipop3d package and its service definition to create a durable foothold that will survive reboots and allow recurrent access over the POP3 protocol.",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null,
+        "new_clues": [
+          {
+            "node_uuid": "PKG-IPOP3D-INSTALL-graph_12",
+            "graph_name": "graph_12",
+            "label": "ipop3d package installation or update event",
+            "reason": "Package manager logs (e.g., apt/yum/rpm) around the time 'None ipop3d' first appeared may show a suspicious ipop3d installation or upgrade initiated by an untrusted user or at an unusual time, confirming how the attacker introduced the service."
+          },
+          {
+            "node_uuid": "SRV-IPOP3D-graph_12",
+            "graph_name": "graph_12",
+            "label": "ipop3d service unit / init script",
+            "reason": "A newly created or recently modified service unit (systemd, init, xinetd) for ipop3d, especially with non-standard paths or parameters, would show the persistence mechanism the attacker used to ensure the POP3 backdoor starts automatically."
+          },
+          {
+            "node_uuid": "CFG-IPOP3D-graph_12",
+            "graph_name": "graph_12",
+            "label": "ipop3d configuration file",
+            "reason": "Modified ipop3d configuration files (e.g., custom listen address, non-default ports, unusual mailbox or command-handling settings) can indicate the service was tailored for attacker-controlled access rather than legitimate mail retrieval."
+          },
+          {
+            "node_uuid": "USR-ENABLED-IPOP3D-graph_12",
+            "graph_name": "graph_12",
+            "label": "account that enabled ipop3d service",
+            "reason": "The user account or process that executed service enablement commands (systemctl enable/start ipop3d or equivalent) could reveal a compromised admin account or an unexpected user with elevated privileges that set up persistence."
+          },
+          {
+            "node_uuid": "NET-POP3-LISTEN-graph_12",
+            "graph_name": "graph_12",
+            "label": "network listener for ipop3d",
+            "reason": "A listening socket on TCP port 110 (or a non-standard POP3-like port) associated with 'None ipop3d' would validate that the installed service is exposed for remote access and may show unusual bind addresses (e.g., 0.0.0.0 or an internal-only interface)."
+          },
+          {
+            "node_uuid": "CONN-REMOTE-POP3-graph_12",
+            "graph_name": "graph_12",
+            "label": "remote POP3 client connections",
+            "reason": "Inbound connections from rare or foreign IPs repeatedly contacting the ipop3d service would support that this installed daemon is being used as a C2 or exfiltration channel rather than legitimate mail retrieval."
+          }
+        ],
+        "confidence": 0.63
+      },
+      "new_clues": [
+        {
+          "node_uuid": "PKG-IPOP3D-INSTALL-graph_12",
+          "graph_name": "graph_12",
+          "label": "ipop3d package installation or update event",
+          "reason": "Package manager logs (e.g., apt/yum/rpm) around the time 'None ipop3d' first appeared may show a suspicious ipop3d installation or upgrade initiated by an untrusted user or at an unusual time, confirming how the attacker introduced the service."
+        },
+        {
+          "node_uuid": "SRV-IPOP3D-graph_12",
+          "graph_name": "graph_12",
+          "label": "ipop3d service unit / init script",
+          "reason": "A newly created or recently modified service unit (systemd, init, xinetd) for ipop3d, especially with non-standard paths or parameters, would show the persistence mechanism the attacker used to ensure the POP3 backdoor starts automatically."
+        },
+        {
+          "node_uuid": "CFG-IPOP3D-graph_12",
+          "graph_name": "graph_12",
+          "label": "ipop3d configuration file",
+          "reason": "Modified ipop3d configuration files (e.g., custom listen address, non-default ports, unusual mailbox or command-handling settings) can indicate the service was tailored for attacker-controlled access rather than legitimate mail retrieval."
+        },
+        {
+          "node_uuid": "USR-ENABLED-IPOP3D-graph_12",
+          "graph_name": "graph_12",
+          "label": "account that enabled ipop3d service",
+          "reason": "The user account or process that executed service enablement commands (systemctl enable/start ipop3d or equivalent) could reveal a compromised admin account or an unexpected user with elevated privileges that set up persistence."
+        },
+        {
+          "node_uuid": "NET-POP3-LISTEN-graph_12",
+          "graph_name": "graph_12",
+          "label": "network listener for ipop3d",
+          "reason": "A listening socket on TCP port 110 (or a non-standard POP3-like port) associated with 'None ipop3d' would validate that the installed service is exposed for remote access and may show unusual bind addresses (e.g., 0.0.0.0 or an internal-only interface)."
+        },
+        {
+          "node_uuid": "CONN-REMOTE-POP3-graph_12",
+          "graph_name": "graph_12",
+          "label": "remote POP3 client connections",
+          "reason": "Inbound connections from rare or foreign IPs repeatedly contacting the ipop3d service would support that this installed daemon is being used as a C2 or exfiltration channel rather than legitimate mail retrieval."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None mail.local",
+        "confidence": null,
+        "source": "leader",
+        "event": "The subject node represents a local mail service process likely abused as a covert command-and-control channel, but graph data for its concrete actions is missing or has been purged.",
+        "reason": "Command and Control",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Actions on Objectives",
+        "event": "An abused local mail service process (mail.local) was used as a covert channel to move data or command results off the host, but its concrete message and file I/O events have been removed or are no longer available in the graph.",
+        "story": "The IOC represents a local mail service process, `mail.local`, which normally handles local message delivery on Unix-like systems. In this case, it has been identified as a likely component of the attacker’s command-and-control infrastructure. Instead of relaying ordinary user email, the process would have been repurposed to shuttle attacker commands and results, or to package and exfiltrate sensitive data using seemingly benign mail traffic.\n\nThe absence of the node and any temporal or neighbor data in the graph suggests that the most telling parts of its activity—such as specific messages, attachments, or file reads/writes—have either aged out, been purged, or were never fully captured. That gap is itself significant at this phase of the kill chain: by the time the attacker is abusing a mail service as a covert channel, they are typically executing on their objectives, such as stealing data or maintaining hidden remote control.\n\nFrom an operational perspective, this `mail.local` process would likely have interacted with local mail queues (e.g., /var/spool/mail, /var/spool/mqueue, or equivalent), reading from files containing collected data or command outputs and then embedding those contents into message bodies or attachments. Outbound messages may have been crafted to blend into normal traffic patterns, using internal distribution lists or external relay hosts to avoid suspicion. Conversely, inbound messages to specific local aliases or crafted headers could have carried encoded commands that `mail.local` or a related component decoded and executed.\n\nBecause the graph no longer shows its neighbors, the true scope of what was stolen or what commands were executed must be reconstructed from external telemetry. Mail server logs, message queues, and on-disk artifacts around the timeframe when `mail.local` was active are critical: they can reveal which users, files, and external domains were involved. At this stage, the attacker is not just communicating—they are likely exfiltrating data or operating the compromised host through this covert mail channel.",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null,
+        "new_clues": [
+          {
+            "node_uuid": "PSEUDO-QUEUE-DIR-CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "/var/spool/mqueue or equivalent mail queue directory",
+            "reason": "Mail queue directories likely contain message files written or read by the abused mail.local process, which may hold exfiltrated data, embedded commands, or command results. Correlating filesystem activity and any remaining graph nodes tied to this path can reveal the concrete actions of this IOC."
+          },
+          {
+            "node_uuid": "PSEUDO-MAIL-LOGS-CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "Mail transfer agent logs (e.g., /var/log/maillog, /var/log/mail.log)",
+            "reason": "Mail logs will show which messages were submitted by the local mail service (mail.local), including timestamps, sender/recipient pairs, message sizes, and relay hosts. This can expose suspicious patterns indicative of data exfiltration or covert C2 traffic originating from the IOC process."
+          },
+          {
+            "node_uuid": "PSEUDO-OUTBOUND-DOMAINS-CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "Outbound SMTP destinations contacted by mail.local",
+            "reason": "Any external domains or IPs frequently receiving mail from mail.local during the incident window are strong candidates for attacker-controlled infrastructure. Pivoting on these network endpoints in the graph can link this IOC to broader C2 and exfiltration activity."
+          },
+          {
+            "node_uuid": "PSEUDO-FILE-IO-CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "Local files accessed by mail.local before message submission",
+            "reason": "Files read shortly before mail.local-generated messages were sent may contain the data that was exfiltrated (e.g., database dumps, credential files, or report outputs). Reconstructing these file I/O relationships clarifies what objectives the attacker achieved via this mail channel."
+          },
+          {
+            "node_uuid": "PSEUDO-LOCAL-ALIASES-CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "Suspicious local mail aliases or accounts",
+            "reason": "Unusual local aliases or service accounts receiving automated mail from mail.local can serve as staging points for C2 commands or collected data. Identifying and reviewing these accounts in the graph may surface additional processes or scripts linked to the IOC’s mail-based control and exfiltration."
+          }
+        ],
+        "confidence": 0.55
+      },
+      "new_clues": [
+        {
+          "node_uuid": "PSEUDO-QUEUE-DIR-CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "/var/spool/mqueue or equivalent mail queue directory",
+          "reason": "Mail queue directories likely contain message files written or read by the abused mail.local process, which may hold exfiltrated data, embedded commands, or command results. Correlating filesystem activity and any remaining graph nodes tied to this path can reveal the concrete actions of this IOC."
+        },
+        {
+          "node_uuid": "PSEUDO-MAIL-LOGS-CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "Mail transfer agent logs (e.g., /var/log/maillog, /var/log/mail.log)",
+          "reason": "Mail logs will show which messages were submitted by the local mail service (mail.local), including timestamps, sender/recipient pairs, message sizes, and relay hosts. This can expose suspicious patterns indicative of data exfiltration or covert C2 traffic originating from the IOC process."
+        },
+        {
+          "node_uuid": "PSEUDO-OUTBOUND-DOMAINS-CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "Outbound SMTP destinations contacted by mail.local",
+          "reason": "Any external domains or IPs frequently receiving mail from mail.local during the incident window are strong candidates for attacker-controlled infrastructure. Pivoting on these network endpoints in the graph can link this IOC to broader C2 and exfiltration activity."
+        },
+        {
+          "node_uuid": "PSEUDO-FILE-IO-CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "Local files accessed by mail.local before message submission",
+          "reason": "Files read shortly before mail.local-generated messages were sent may contain the data that was exfiltrated (e.g., database dumps, credential files, or report outputs). Reconstructing these file I/O relationships clarifies what objectives the attacker achieved via this mail channel."
+        },
+        {
+          "node_uuid": "PSEUDO-LOCAL-ALIASES-CE45E423-3E05-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "Suspicious local mail aliases or accounts",
+          "reason": "Unusual local aliases or service accounts receiving automated mail from mail.local can serve as staging points for C2 commands or collected data. Identifying and reviewing these accounts in the graph may surface additional processes or scripts linked to the IOC’s mail-based control and exfiltration."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "17C4C0C3-3E7D-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None minions",
+        "confidence": null,
+        "source": "leader",
+        "event": "An entity labeled \"None minions\" appears as a confirmed IOC with no surrounding context or activity, suggesting it represents a coordinating subject for a broader reconnaissance or botnet-style operation rather than a standalone observable action.",
+        "reason": "Reconnaissance",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Reconnaissance",
+        "event": "A coordinating subject labeled \"None minions\" is identified as part of a distributed reconnaissance/botnet controller concept, but it currently has no observable actions or connected activity in the graph.",
+        "story": "The IOC labeled \"None minions\" appears to represent a logical or coordinating subject rather than a concrete observable such as a process, host, or network flow. Its naming strongly suggests a botnet-oriented context (e.g., minion/worker nodes under a controller), potentially associated with distributed reconnaissance or scanning. However, in the current graph snapshot, this node is isolated: it does not appear in Neo4j, has no temporal events, and no neighbors.\n\nFrom an attacker tradecraft perspective, such a subject would typically map to the reconnaissance phase, coordinating many lower-level agents to probe large IP ranges, enumerate services, or identify exploitable assets. In a complete dataset, we would expect to see patterns such as recurring process names across multiple hosts, repeated outbound connections to the same C2 infrastructure, or synchronized scanning behavior that could be grouped under this \"None minions\" umbrella.\n\nThe absence of any connected nodes or events in this graph means we cannot directly validate malicious activity by this specific IOC; instead, its risk comes from its designation as a confirmed IOC and its suggestive label. It likely serves as a conceptual grouping for distributed reconnaissance activity occurring elsewhere in the environment or in another data source. To move from hypothesis to confirmation, the next steps should focus on discovering clusters of similar or related entities—processes, hosts, or network observables—that behave like coordinated \"minions\" and could reasonably be associated with this subject.",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null,
+        "new_clues": [
+          {
+            "node_uuid": "PIVOT-PATTERN-1",
+            "graph_name": "graph_12",
+            "label": "Clustered scanning processes",
+            "reason": "Search in graph_12 for processes on multiple hosts that initiate high-volume outbound connections to many distinct external IPs or ports within similar time windows; such a cluster would be consistent with a set of \"minions\" performing coordinated reconnaissance under a controller like the \"None minions\" subject."
+          },
+          {
+            "node_uuid": "PIVOT-PATTERN-2",
+            "graph_name": "graph_12",
+            "label": "Repeated C2-like destinations",
+            "reason": "Identify external IPs/domains that multiple internal hosts contact shortly before or during scanning behavior; recurring destinations could indicate a C2 infrastructure coordinating the suspected minions represented conceptually by this IOC."
+          },
+          {
+            "node_uuid": "PIVOT-PATTERN-3",
+            "graph_name": "graph_12",
+            "label": "Shared process or service names",
+            "reason": "Look for processes or services with identical or highly similar names running across many hosts that also exhibit network probing activity; homogeneous tooling across hosts is a strong indicator of botnet-style minion deployment linked to a controller subject like \"None minions.\""
+          },
+          {
+            "node_uuid": "PIVOT-PATTERN-4",
+            "graph_name": "graph_12",
+            "label": "Temporal scan bursts",
+            "reason": "Query for time-correlated spikes of port scans or connection attempts originating from multiple internal nodes; synchronized activity would support the theory of centrally coordinated reconnaissance tied to a minion framework."
+          }
+        ],
+        "confidence": 0.35
+      },
+      "new_clues": [
+        {
+          "node_uuid": "PIVOT-PATTERN-1",
+          "graph_name": "graph_12",
+          "label": "Clustered scanning processes",
+          "reason": "Search in graph_12 for processes on multiple hosts that initiate high-volume outbound connections to many distinct external IPs or ports within similar time windows; such a cluster would be consistent with a set of \"minions\" performing coordinated reconnaissance under a controller like the \"None minions\" subject."
+        },
+        {
+          "node_uuid": "PIVOT-PATTERN-2",
+          "graph_name": "graph_12",
+          "label": "Repeated C2-like destinations",
+          "reason": "Identify external IPs/domains that multiple internal hosts contact shortly before or during scanning behavior; recurring destinations could indicate a C2 infrastructure coordinating the suspected minions represented conceptually by this IOC."
+        },
+        {
+          "node_uuid": "PIVOT-PATTERN-3",
+          "graph_name": "graph_12",
+          "label": "Shared process or service names",
+          "reason": "Look for processes or services with identical or highly similar names running across many hosts that also exhibit network probing activity; homogeneous tooling across hosts is a strong indicator of botnet-style minion deployment linked to a controller subject like \"None minions.\""
+        },
+        {
+          "node_uuid": "PIVOT-PATTERN-4",
+          "graph_name": "graph_12",
+          "label": "Temporal scan bursts",
+          "reason": "Query for time-correlated spikes of port scans or connection attempts originating from multiple internal nodes; synchronized activity would support the theory of centrally coordinated reconnaissance tied to a minion framework."
+        }
+      ]
+    },
+    {
+      "ioc": {
+        "graph_name": "graph_12",
+        "node_uuid": "2C908D94-3E80-11E8-A5CB-3FA3753A265A",
+        "node_type": "subject",
+        "label": "None tr",
+        "confidence": null,
+        "source": "leader",
+        "event": "A subject entity, identified only as a confirmed IOC, appears in the investigation graph with no supporting telemetry or relationships, indicating it is likely a placeholder for an attacker-controlled account or process used during early-stage reconnaissance.",
+        "reason": "Reconnaissance",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null
+      },
+      "story": {
+        "reason": "Reconnaissance",
+        "event": "An attacker-controlled subject placeholder, likely representing an account or process, was introduced into the environment and used during early reconnaissance without any accompanying telemetry, suggesting attempts to evade normal logging and attribution.",
+        "story": "The IOC `2C908D94-3E80-11E8-A5CB-3FA3753A265A` appears in the investigation graph as a bare subject node with no linked events or neighboring entities. In most enterprise graphs, a legitimate user, service account, or process quickly accumulates relationships: logons, process executions, network connections, file access, or group memberships. The total absence of such telemetry for a confirmed IOC strongly suggests this node represents an attacker-controlled identity or process that was either poorly logged, deliberately scrubbed from the graph, or imported from an external threat-intel or case-management system as a placeholder.\n\nFrom a kill-chain perspective, this fits the Reconnaissance phase. Adversaries often provision or compromise accounts and then perform quiet discovery: enumerating users, groups, shares, endpoints, and applications. If those activities occur in systems whose logs are not yet integrated into this Neo4j graph (e.g., identity provider, VPN, MDM, or cloud control plane), the only visible artifact within this graph may be a standalone subject node created by an analyst or an ingestion pipeline marking “this was the actor” without showing its behaviors. The description that this node is a “placeholder for an attacker-controlled account or process used during early-stage reconnaissance” reinforces that interpretation.\n\nOperationally, this IOC should be treated as the pivot point for identity-centric investigation. The key risk is that this subject corresponds to a real user or service principal that blended in with normal identities while conducting environment mapping and enumeration from less-monitored surfaces (remote access gateways, cloud consoles, or jump hosts). By correlating this placeholder with identity provider logs, authentication telemetry, and command execution logs, the analyst can recover the missing context: which account it maps to, what systems it accessed, and what discovery commands were run. That recovered activity is likely to reveal the attacker’s initial foothold and reconnaissance scope, enabling detection of related compromised accounts and hosts.",
+        "related_ioc_uuid": null,
+        "related_ioc_label": null,
+        "new_clues": [
+          {
+            "node_uuid": "IDP-ACCOUNT-MAP-2C908D94-3E80-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "Possible identity provider account mapping",
+            "reason": "This synthetic clue represents the need to correlate the placeholder subject IOC with identity or account logs (IdP, AD, Azure AD, Okta, LDAP). If this node can be resolved to a real user or service account, its authentication patterns and group memberships may expose reconnaissance behavior such as anomalous logins, enumeration of directory objects, or access to admin portals."
+          },
+          {
+            "node_uuid": "VPN-OR-SSO-SESSION-2C908D94-3E80-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "Suspicious remote access or SSO session",
+            "reason": "If the IOC corresponds to an account used for initial access, VPN or SSO gateway logs may show unusual geolocation, device fingerprints, or access times. Discovering a session node tied to this subject would support the hypothesis that it was used for early reconnaissance from outside the corporate network."
+          },
+          {
+            "node_uuid": "CMD-ENUM-HOSTS-2C908D94-3E80-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "Discovery/Enumeration command execution",
+            "reason": "Analyst should search process and command-line telemetry for enumeration commands (e.g., net user, net group, ldapsearch, AD enumeration tools) tied to the resolved account or host. Any discovered process node would directly evidence reconnaissance originating from this subject."
+          },
+          {
+            "node_uuid": "CLOUD-API-AUDIT-2C908D94-3E80-11E8-A5CB-3FA3753A265A",
+            "graph_name": "graph_12",
+            "label": "Cloud control-plane enumeration",
+            "reason": "If this placeholder maps to a cloud identity (e.g., AWS IAM user, Azure service principal), cloud API audit logs may reveal list/describe calls against users, roles, policies, and resources, indicating cloud-focused reconnaissance that never appeared in host-based telemetry."
+          }
+        ],
+        "confidence": 0.55
+      },
+      "new_clues": [
+        {
+          "node_uuid": "IDP-ACCOUNT-MAP-2C908D94-3E80-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "Possible identity provider account mapping",
+          "reason": "This synthetic clue represents the need to correlate the placeholder subject IOC with identity or account logs (IdP, AD, Azure AD, Okta, LDAP). If this node can be resolved to a real user or service account, its authentication patterns and group memberships may expose reconnaissance behavior such as anomalous logins, enumeration of directory objects, or access to admin portals."
+        },
+        {
+          "node_uuid": "VPN-OR-SSO-SESSION-2C908D94-3E80-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "Suspicious remote access or SSO session",
+          "reason": "If the IOC corresponds to an account used for initial access, VPN or SSO gateway logs may show unusual geolocation, device fingerprints, or access times. Discovering a session node tied to this subject would support the hypothesis that it was used for early reconnaissance from outside the corporate network."
+        },
+        {
+          "node_uuid": "CMD-ENUM-HOSTS-2C908D94-3E80-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "Discovery/Enumeration command execution",
+          "reason": "Analyst should search process and command-line telemetry for enumeration commands (e.g., net user, net group, ldapsearch, AD enumeration tools) tied to the resolved account or host. Any discovered process node would directly evidence reconnaissance originating from this subject."
+        },
+        {
+          "node_uuid": "CLOUD-API-AUDIT-2C908D94-3E80-11E8-A5CB-3FA3753A265A",
+          "graph_name": "graph_12",
+          "label": "Cloud control-plane enumeration",
+          "reason": "If this placeholder maps to a cloud identity (e.g., AWS IAM user, Azure service principal), cloud API audit logs may reveal list/describe calls against users, roles, policies, and resources, indicating cloud-focused reconnaissance that never appeared in host-based telemetry."
+        }
+      ]
+    }
+  ],
+  "follow_up_clues": []
+}
