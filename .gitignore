@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+
+# EPD generated files
+EPD/graphs/
+EPD/model/
+EPD/embedding/
+EPD/profiles/
+EPD/detection_results/
+EPD/logs/
+EPD/cli_logs/
+EPD/utils/__pycache__/

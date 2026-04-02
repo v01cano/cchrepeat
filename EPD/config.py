@@ -4,10 +4,10 @@ import os
 import datetime
 
 DATABASE_DEFAULT_CONFIG = {
-     "host": '*',  # Host machine where the db is located
+     "host": 'localhost',  # Host machine where the db is located
      "user": 'postgres',  # Database user
      "password": 'postgres',  # The password to the database user
-     "port": '8888',  # The port number for Postgres
+     "port": '3888',  # The port number for Postgres
 }
 
 NEO4J_DEFAULT_CONFIG = {

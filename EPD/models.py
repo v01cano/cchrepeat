@@ -32,11 +32,11 @@ class GATModel(nn.Module):
         self.layers = nn.ModuleList()
         
         # 第一层:  in_feats -> hidden_size (多头)
-        self.layers.append(GATConv(in_feats, hidden_size, num_heads=num_heads, activation=F. elu))
-        
+        self.layers.append(GATConv(in_feats, hidden_size, num_heads=num_heads, activation=F.elu))
+
         # 中间层: (hidden_size * num_heads) -> hidden_size (多头)
         for _ in range(num_layers - 1):
-            self.layers. append(GATConv(hidden_size * num_heads, hidden_size, num_heads=num_heads, activation=F. elu))
+            self.layers.append(GATConv(hidden_size * num_heads, hidden_size, num_heads=num_heads, activation=F.elu))
         
         # 输出投影层: (hidden_size * num_heads) -> out_feats
         self.out_proj = nn.Linear(hidden_size * num_heads, out_feats)

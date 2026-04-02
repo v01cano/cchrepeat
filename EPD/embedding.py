@@ -118,7 +118,7 @@ def load_graph(
 ) -> Dict:
     """Load torch graph file and build a DGL graph plus metadata."""
 
-    G_raw = torch.load(graph_path, weights_only=False)
+    G_raw = torch.load(graph_path)
     mapping = {node: idx for idx, node in enumerate(G_raw.nodes())}
     G_nx = nx.relabel_nodes(G_raw, mapping, copy=True)
 
@@ -153,7 +153,7 @@ def load_graph(
 
 def load_graph_nx_only(graph_path: Path) -> nx.MultiDiGraph:
     """Load torch graph file and relabel nodes, returning NetworkX graph only."""
-    G_raw = torch.load(graph_path, weights_only=False)
+    G_raw = torch.load(graph_path)
     mapping = {node: idx for idx, node in enumerate(G_raw.nodes())}
     return nx.relabel_nodes(G_raw, mapping, copy=True)
 
@@ -187,7 +187,7 @@ def load_cached_embeddings(cache_dir: Path, graph_name: str) -> Dict[str, List[f
     cache_path = cache_dir / f"{graph_name}.pt"
     if not cache_path.exists():
         raise FileNotFoundError(f"Embedding cache not found: {cache_path}")
-    payload = torch.load(cache_path, weights_only=False)
+    payload = torch.load(cache_path)
     nodes = payload.get("nodes", [])
     cache_map: Dict[str, List[float]] = {}
     for node in nodes:

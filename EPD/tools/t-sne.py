@@ -81,7 +81,7 @@ def _load_all(paths: Iterable[Path]) -> Tuple[np.ndarray, List[str]]:
     all_vecs: List[np.ndarray] = []
     all_labels: List[str] = []
     for path in paths:
-        payload = torch.load(path, weights_only=False)
+        payload = torch.load(path)
         vecs, labels = _extract_vectors(payload)
         all_vecs.append(vecs)
         all_labels.extend(labels)

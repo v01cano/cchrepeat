@@ -61,7 +61,7 @@ def load_cached_graph_nodes(cache_dir: Path, graph_names: List[str]) -> Dict[str
         if not cache_path.exists():
             print(f"Warning: Embedding cache not found, skipping: {cache_path}")
             continue
-        payload = torch.load(cache_path, weights_only=False)
+        payload = torch.load(cache_path)
         nodes = payload.get("nodes", [])
         result[graph_name] = nodes
     return result

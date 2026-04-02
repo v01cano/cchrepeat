@@ -78,7 +78,7 @@ def export_graph_embeddings(
     for idx, graph_path in enumerate(graph_paths, start=1):
         graph_name = os.path.basename(graph_path)
         try:
-            G_raw = torch.load(graph_path, weights_only=False)
+            G_raw = torch.load(graph_path)
             mapping = {node: i for i, node in enumerate(G_raw.nodes())}
             G_nx = nx.relabel_nodes(G_raw, mapping, copy=True)
 
@@ -277,7 +277,7 @@ def load_and_preprocess_graph(
     use_stat_feat: bool = False,
 ) -> Dict:
     '''Load a graph, build capped positive pairs, and keep tensors on CPU.'''
-    G_raw = torch.load(graph_path, weights_only=False)
+    G_raw = torch.load(graph_path)
     mapping = {node: idx for idx, node in enumerate(G_raw.nodes())}
     G_nx = nx.relabel_nodes(G_raw, mapping, copy=True)
 
