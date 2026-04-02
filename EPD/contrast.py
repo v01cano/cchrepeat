@@ -313,7 +313,7 @@ def load_and_preprocess_graph(
     # 添加自环（只执行一次，避免训练时重复添加）
     G_dgl = dgl.add_self_loop(G_dgl)
 
-    return {'graph': G_dgl, 'pos_pairs': pos_pairs, 'name': graph_path}
+    return {'graph': G_dgl, 'pos_pairs': pos_pairs, 'name': graph_path, 'nx_graph': G_nx}
 
 
 def _sample_negative_indices(
@@ -450,6 +450,257 @@ def evaluate_similarity(
     print(f'Avg negative cosine similarity: {avg_neg:.4f}')
     model.train()
     return avg_pos, avg_neg
+
+
+# ========== 层次化对比学习 (Stage 2) ==========
+
+def discover_clusters(
+    model: nn.Module,
+    dataset: List[Dict],
+    n_clusters: Optional[int],
+    device: torch.device,
+) -> Tuple[Dict[str, int], int]:
+    """
+    用Stage 1训练好的模型生成嵌入，仅对subject类按进程名聚合质心，
+    再用层次聚类(Agglomerative Clustering)自动发现功能簇。
+    返回: (class_key -> cluster_id 映射, 实际簇数)  仅包含subject类
+    """
+    from sklearn.cluster import AgglomerativeClustering
+    from sklearn.metrics import silhouette_score
+
+    model.eval()
+    class_embeddings: Dict[str, List[np.ndarray]] = defaultdict(list)
+
+    with torch.no_grad():
+        for sample in tqdm(dataset, desc="Generating embeddings for clustering"):
+            graph = sample['graph']
+            G_nx = sample['nx_graph']
+            graph_gpu = graph.to(device)
+            embeddings = F.normalize(model(graph_gpu, graph_gpu.ndata['feat']), dim=1)
+            emb_np = embeddings.cpu().numpy()
+            del graph_gpu
+
+            groups = build_similarity_groups(G_nx)
+            for group_key, node_ids in groups.items():
+                # 只收集subject类
+                if not group_key.startswith("subject::"):
+                    continue
+                for nid in node_ids:
+                    if nid < len(emb_np):
+                        class_embeddings[group_key].append(emb_np[nid])
+
+    model.train()
+
+    # 计算每个subject类的质心
+    class_centers = {}
+    for key, vecs in class_embeddings.items():
+        if vecs:
+            class_centers[key] = np.mean(vecs, axis=0)
+
+    if len(class_centers) <= 2:
+        return {k: 0 for k in class_centers}, 1
+
+    keys = sorted(class_centers.keys())
+    centers_matrix = np.array([class_centers[k] for k in keys], dtype=np.float32)
+
+    if n_clusters is None:
+        # 层次聚类 + silhouette score自动选最佳簇数
+        max_k = min(len(keys) - 1, 20)
+        best_k, best_score = 2, -1.0
+        for k in range(2, max_k + 1):
+            ac = AgglomerativeClustering(n_clusters=k, linkage='ward')
+            labels = ac.fit_predict(centers_matrix)
+            score = silhouette_score(centers_matrix, labels)
+            if score > best_score:
+                best_score = score
+                best_k = k
+        n_clusters = best_k
+        print(f"Auto-selected {n_clusters} clusters (silhouette={best_score:.4f})")
+    else:
+        n_clusters = min(n_clusters, len(keys) - 1)
+
+    ac = AgglomerativeClustering(n_clusters=n_clusters, linkage='ward')
+    labels = ac.fit_predict(centers_matrix)
+    class_to_cluster = {k: int(labels[i]) for i, k in enumerate(keys)}
+    return class_to_cluster, n_clusters
+
+
+def compute_node_cluster_labels(
+    G_nx: nx.MultiDiGraph,
+    class_to_cluster: Dict[str, int],
+) -> torch.Tensor:
+    """
+    为图中每个节点计算簇标签。
+    subject节点: 根据 class_to_cluster 映射得到簇ID
+    file/netflow节点: 标记为 -1 (不参与簇级降权)
+    返回: (N,) 的int tensor
+    """
+    groups = build_similarity_groups(G_nx)
+    # 反向映射: node_id -> group_key
+    node_to_group: Dict[int, str] = {}
+    for group_key, node_ids in groups.items():
+        for nid in node_ids:
+            node_to_group[nid] = group_key
+
+    num_nodes = G_nx.number_of_nodes()
+    labels = torch.full((num_nodes,), -1, dtype=torch.long)
+    for nid in range(num_nodes):
+        group_key = node_to_group.get(nid)
+        if group_key and group_key.startswith("subject::"):
+            cluster_id = class_to_cluster.get(group_key, -1)
+            labels[nid] = cluster_id
+    return labels
+
+
+def hierarchical_info_nce_loss(
+    embeddings: torch.Tensor,
+    pos_pairs: torch.Tensor,
+    node_cluster: torch.Tensor,
+    alpha: float = 0.3,
+    temperature: float = 0.2,
+    negatives_per_pos: int = 64,
+) -> torch.Tensor:
+    """
+    路线A：带权重的InfoNCE损失。
+    对簇内负样本(同簇不同进程)的排斥力乘以α降权，
+    对簇间负样本(不同簇)保持正常排斥力。
+
+    L = -log( exp(φ_ip) / (exp(φ_ip) + Σ_intra α·exp(φ_in) + Σ_inter exp(φ_in)) )
+
+    当 α=1 时退化为原始InfoNCE，当 α=0 时完全忽略簇内负样本。
+    """
+    if pos_pairs.numel() == 0:
+        return torch.tensor(0.0, device=embeddings.device)
+
+    z = F.normalize(embeddings, dim=1)
+    anchors = pos_pairs[:, 0]
+    positives = pos_pairs[:, 1]
+
+    anchor_emb = z[anchors]
+    pos_emb = z[positives]
+    pos_logits = (anchor_emb * pos_emb).sum(dim=1, keepdim=True) / temperature
+
+    # 采样负样本
+    neg_indices = _sample_negative_indices(z.shape[0], anchors, positives, negatives_per_pos)
+    neg_emb = z[neg_indices.reshape(-1)].view(anchors.shape[0], negatives_per_pos, -1)
+    neg_logits = (anchor_emb.unsqueeze(1) * neg_emb).sum(dim=2) / temperature
+
+    # 判断每个负样本是簇内还是簇间
+    anchor_clusters = node_cluster[anchors]          # (P,)
+    neg_clusters = node_cluster[neg_indices]          # (P, negatives_per_pos)
+
+    # 簇内负样本: anchor和negative在同一簇，且都是有效subject节点(>=0)
+    is_intra = ((anchor_clusters.unsqueeze(1) == neg_clusters)
+                & (anchor_clusters.unsqueeze(1) >= 0)
+                & (neg_clusters >= 0))
+
+    # α·exp(φ) = exp(φ + log(α))，对簇内负样本的logit加上log(α)实现降权
+    log_weights = torch.zeros_like(neg_logits)
+    if alpha > 0:
+        log_weights[is_intra] = np.log(alpha)
+    else:
+        # α=0: 将簇内负样本的logit设为极大负值，使其贡献趋近于0
+        log_weights[is_intra] = -1e9
+
+    weighted_neg_logits = neg_logits + log_weights
+
+    logits = torch.cat([pos_logits, weighted_neg_logits], dim=1)
+    labels = torch.zeros(logits.shape[0], dtype=torch.long, device=embeddings.device)
+    return F.cross_entropy(logits, labels)
+
+
+def train_hierarchical(
+    model: nn.Module,
+    dataset: List[Dict],
+    class_to_cluster: Dict[str, int],
+    n_clusters: Optional[int],
+    num_epochs: int = 60,
+    lr: float = 5e-5,
+    alpha: float = 0.3,
+    temperature: float = 0.2,
+    pos_batch_size: int = 16384,
+    negatives_per_pos: int = 32,
+    recluster_every: int = 15,
+    device: Optional[torch.device] = None,
+) -> Dict[str, int]:
+    """
+    路线A的层次化对比训练（主训练阶段）。
+
+    使用单一加权InfoNCE损失，对簇内负样本降权α：
+    - 同进程名 → 正样本，拉近
+    - 同簇不同进程 → 弱负样本，排斥力 ×α
+    - 不同簇 → 强负样本，排斥力 ×1
+
+    每隔 recluster_every 个epoch重新聚类更新簇标签。
+    返回: 最终稳定的 class_to_cluster 映射
+    """
+    print(f"\n{'=' * 70}")
+    print("Stage 2: Hierarchical Contrastive Training (Route A)")
+    print("=" * 70)
+    print(f"  Epochs: {num_epochs}")
+    print(f"  Alpha (intra-cluster downweight): {alpha}")
+    print(f"  Learning rate: {lr}")
+    print(f"  Re-cluster every: {recluster_every} epochs")
+
+    # 预计算每个图的节点簇标签
+    print("Computing node cluster labels...")
+    for sample in dataset:
+        sample['node_cluster'] = compute_node_cluster_labels(
+            sample['nx_graph'], class_to_cluster
+        )
+
+    optimizer = optim.Adam(model.parameters(), lr=lr)
+    device = device or torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
+    prev_cluster = dict(class_to_cluster)
+
+    for epoch in range(num_epochs):
+        # 周期性重新聚类
+        if epoch > 0 and epoch % recluster_every == 0:
+            print(f"\n  [Epoch {epoch}] Re-clustering subject embeddings...")
+            class_to_cluster, actual_k = discover_clusters(model, dataset, n_clusters, device)
+            # 检查簇标签是否稳定
+            changed = sum(1 for k in class_to_cluster if class_to_cluster.get(k) != prev_cluster.get(k))
+            print(f"  Updated to {actual_k} clusters ({changed} classes changed cluster)")
+            # 更新节点簇标签
+            for sample in dataset:
+                sample['node_cluster'] = compute_node_cluster_labels(
+                    sample['nx_graph'], class_to_cluster
+                )
+            prev_cluster = dict(class_to_cluster)
+
+        random.shuffle(dataset)
+        total_loss = 0.0
+        steps = 0
+        for sample in dataset:
+            pos_pairs = sample['pos_pairs']
+            if pos_pairs.numel() == 0:
+                continue
+            graph_gpu = sample['graph'].to(device)
+            node_cluster = sample['node_cluster'].to(device)
+
+            for start in range(0, pos_pairs.shape[0], pos_batch_size):
+                batch_pairs = pos_pairs[start:start + pos_batch_size].to(device)
+                optimizer.zero_grad()
+                embeddings = model(graph_gpu, graph_gpu.ndata['feat'])
+                loss = hierarchical_info_nce_loss(
+                    embeddings, batch_pairs, node_cluster,
+                    alpha=alpha, temperature=temperature,
+                    negatives_per_pos=negatives_per_pos,
+                )
+                loss.backward()
+                optimizer.step()
+                total_loss += loss.item()
+                steps += 1
+
+            del graph_gpu
+        if device.type == 'cuda':
+            torch.cuda.empty_cache()
+        if steps == 0:
+            continue
+        if (epoch + 1) % 10 == 0 or epoch == 0:
+            print(f'Epoch {epoch + 1}/{num_epochs} - Hierarchical loss: {total_loss / steps:.4f}')
+
+    return class_to_cluster
 
 
 def main(
@@ -619,17 +870,62 @@ def main(
     print(f"  Total parameters: {total_params:,}")
     
     if mode == 'train':
-        train_contrastive(
-            model,
-            available_train,
-            num_epochs=100,
-            lr=5e-5,
-            temperature=0.2,
-            pos_batch_size=16384,
-            negatives_per_pos=32,
-            device=device,
-        )
-        
+        use_hier = getattr(cli_args, "use_hierarchical", False)
+
+        if use_hier:
+            # ===== 层次化训练流程 =====
+            warmup_epochs = cli_args.warmup_epochs
+            hier_epochs = cli_args.hierarchical_epochs
+
+            # Stage 0: 预热训练（原始InfoNCE，较少epoch，仅获得初步嵌入用于聚类）
+            print(f"\n{'=' * 70}")
+            print(f"Stage 0: Warm-up Training ({warmup_epochs} epochs)")
+            print(f"{'=' * 70}")
+            train_contrastive(
+                model, available_train,
+                num_epochs=warmup_epochs,
+                lr=5e-5, temperature=0.2,
+                pos_batch_size=16384, negatives_per_pos=32,
+                device=device,
+            )
+
+            # Stage 1: 功能簇发现
+            print(f"\n{'=' * 70}")
+            print("Stage 1: Functional Cluster Discovery")
+            print("=" * 70)
+            class_to_cluster, actual_k = discover_clusters(
+                model, available_train,
+                n_clusters=cli_args.n_clusters,
+                device=device,
+            )
+            print(f"Discovered {actual_k} functional clusters from subject embeddings")
+            from collections import Counter
+            cluster_counts = Counter(class_to_cluster.values())
+            for cid in sorted(cluster_counts.keys()):
+                members = [k for k, v in class_to_cluster.items() if v == cid]
+                print(f"  Cluster {cid} ({len(members)} classes): {members[:8]}{'...' if len(members) > 8 else ''}")
+
+            # Stage 2: 层次化对比训练（主训练阶段，路线A加权InfoNCE）
+            class_to_cluster = train_hierarchical(
+                model, available_train, class_to_cluster,
+                n_clusters=cli_args.n_clusters,
+                num_epochs=hier_epochs,
+                lr=5e-5, alpha=cli_args.alpha,
+                temperature=0.2,
+                pos_batch_size=16384, negatives_per_pos=32,
+                recluster_every=cli_args.recluster_every,
+                device=device,
+            )
+        else:
+            # ===== 原始训练流程（无层次化）=====
+            train_contrastive(
+                model, available_train,
+                num_epochs=100,
+                lr=5e-5, temperature=0.2,
+                pos_batch_size=16384, negatives_per_pos=32,
+                device=device,
+            )
+
         # 保存模型
         model_path = config.get_contrast_model_path(cli_args)
         torch.save(model.state_dict(), model_path)

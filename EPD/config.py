@@ -359,6 +359,15 @@ def get_runtime_required_args(return_unknown_args=False, args=None):
     parser.add_argument("--profiles-output", type=str, default=None, help="Directory to save generated class profiles.")
     parser.add_argument("--detection-output", type=str, default=None, help="Directory to save detection results.")
     
+    # Hierarchical detection options
+    parser.add_argument("--use-hierarchical", action="store_true", help="Enable hierarchical (process-level + cluster-level) detection.")
+    parser.add_argument("--n-clusters", type=int, default=None, help="Number of functional clusters for hierarchical detection (auto if None).")
+    parser.add_argument("--alpha", type=float, default=0.3, help="Intra-cluster negative downweighting coefficient (0=ignore, 1=original InfoNCE).")
+    parser.add_argument("--warmup-epochs", type=int, default=40, help="Number of warm-up epochs with original InfoNCE before hierarchical training.")
+    parser.add_argument("--hierarchical-epochs", type=int, default=60, help="Number of epochs for hierarchical contrastive training (Route A).")
+    parser.add_argument("--recluster-every", type=int, default=15, help="Re-cluster subject embeddings every T epochs during hierarchical training.")
+    parser.add_argument("--cluster-outlier-percent", type=float, default=5.0, help="Allowed outlier percentage for cluster-level profiles.")
+
     # Demo mode options
     parser.add_argument("--demo-mode", action="store_true", help="Run in demo mode with minimal graphs for quick testing.")
     parser.add_argument("--demo-train-limit", type=int, default=1, help="Number of graphs to use for training in demo mode.")

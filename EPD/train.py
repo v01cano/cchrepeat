@@ -4,7 +4,8 @@ train.py - 训练阶段：从Neo4j数据库构建类画像并保存到本地文�
 职责：
 1. 从Neo4j批量获取训练图的节点嵌入
 2. 构建类画像（超球面中心和半径）
-3. 保存画像到本地JSON文件，供detect.py快速加载
+3. （可选）层次化检测：对类画像聚类，构建功能簇级画像
+4. 保存画像到本地JSON文件，供detect.py快速加载
 """
 
 import json
@@ -177,14 +178,107 @@ def build_class_profiles(
     return profiles
 
 
-def save_profiles(profiles: Dict[str, Dict], graph_names: List[str], output_path: Path, metadata: Dict = None) -> None:
-    """保存类画像到JSON文件"""
+# ========== 层次化聚类 ==========
+
+def cluster_class_profiles(
+    profiles: Dict[str, Dict],
+    n_clusters: Optional[int] = None,
+) -> Tuple[Dict[str, int], int]:
+    """
+    仅对subject类画像的质心向量进行层次聚类(Agglomerative Clustering)，发现功能簇。
+    file和netflow类不参与聚类。
+    返回: (class_to_cluster映射, 实际簇数)  仅包含subject类的映射
+    """
+    from sklearn.cluster import AgglomerativeClustering
+    from sklearn.metrics import silhouette_score
+
+    # 只筛选subject类
+    subject_keys = sorted([k for k in profiles.keys() if k.startswith("subject::")])
+    if len(subject_keys) <= 2:
+        return {k: 0 for k in subject_keys}, 1
+
+    centers = np.array([profiles[k]["center"] for k in subject_keys], dtype=np.float32)
+
+    if n_clusters is None:
+        # 层次聚类 + silhouette score自动选最佳簇数
+        max_k = min(len(subject_keys) - 1, 20)
+        best_k = 2
+        best_score = -1.0
+        for k in range(2, max_k + 1):
+            ac = AgglomerativeClustering(n_clusters=k, linkage='ward')
+            labels = ac.fit_predict(centers)
+            score = silhouette_score(centers, labels)
+            if score > best_score:
+                best_score = score
+                best_k = k
+        n_clusters = best_k
+        print(f"Auto-selected {n_clusters} clusters (silhouette={best_score:.4f})")
+    else:
+        n_clusters = min(n_clusters, len(subject_keys) - 1)
+
+    ac = AgglomerativeClustering(n_clusters=n_clusters, linkage='ward')
+    labels = ac.fit_predict(centers)
+    class_to_cluster = {k: int(labels[i]) for i, k in enumerate(subject_keys)}
+    return class_to_cluster, n_clusters
+
+
+def build_cluster_profiles(
+    class_vectors: Dict[str, List[np.ndarray]],
+    class_to_cluster: Dict[str, int],
+    outlier_percent: float,
+) -> Dict[int, Dict]:
+    """
+    基于聚类结果构建簇级画像（超球面中心和半径）
+    仅处理subject类（class_to_cluster中只包含subject类的映射）
+    """
+    # 按簇聚合所有subject类的原始向量
+    cluster_vecs: Dict[int, List[np.ndarray]] = defaultdict(list)
+    cluster_class_keys: Dict[int, List[str]] = defaultdict(list)
+    for class_key, cluster_id in class_to_cluster.items():
+        if class_key in class_vectors:
+            cluster_vecs[cluster_id].extend(class_vectors[class_key])
+            cluster_class_keys[cluster_id].append(class_key)
+
+    quantile = 1.0 - max(0.0, min(float(outlier_percent), 100.0)) / 100.0
+    quantile = min(max(quantile, 0.0), 1.0)
+
+    cluster_profiles: Dict[int, Dict] = {}
+    for cluster_id, vecs in tqdm(cluster_vecs.items(), desc="Building cluster profiles"):
+        if not vecs:
+            continue
+        stacked = np.vstack(vecs)
+        center = stacked.mean(axis=0)
+        distances = np.linalg.norm(stacked - center, axis=1)
+        radius = float(np.quantile(distances, quantile)) if distances.size > 0 else 0.0
+        cluster_profiles[cluster_id] = {
+            "center": center.astype(float).tolist(),
+            "radius": max(radius, 0.0),
+            "count": int(stacked.shape[0]),
+            "member_classes": sorted(cluster_class_keys[cluster_id]),
+        }
+    return cluster_profiles
+
+
+def save_profiles(
+    profiles: Dict[str, Dict],
+    graph_names: List[str],
+    output_path: Path,
+    metadata: Dict = None,
+    class_to_cluster: Dict[str, int] = None,
+    cluster_profiles: Dict = None,
+) -> None:
+    """保存类画像到JSON文件，可选保存层次化聚类信息"""
     payload = {
         "train_graphs": graph_names,
         "profiles": profiles,
     }
     if metadata:
         payload["metadata"] = metadata
+    if class_to_cluster is not None:
+        payload["class_to_cluster"] = class_to_cluster
+    if cluster_profiles is not None:
+        # JSON key 必须是字符串
+        payload["cluster_profiles"] = {str(k): v for k, v in cluster_profiles.items()}
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
@@ -239,12 +333,34 @@ def main() -> None:
     
     if not profiles:
         raise RuntimeError("No class profiles were generated from the training graphs.")
-    
+
+    # ===== 层次化聚类（可选） =====
+    c2c = None
+    c_profiles = None
+    if cli_args.use_hierarchical:
+        print(f"\n{'=' * 60}")
+        print(f"Hierarchical Mode - Clustering Class Profiles")
+        print(f"{'=' * 60}")
+        c2c, actual_k = cluster_class_profiles(profiles, cli_args.n_clusters)
+        print(f"Clustered {len(profiles)} classes into {actual_k} functional clusters")
+
+        # 打印每个簇的成员
+        from collections import Counter
+        cluster_counts = Counter(c2c.values())
+        for cid in sorted(cluster_counts.keys()):
+            members = [k for k, v in c2c.items() if v == cid]
+            print(f"  Cluster {cid} ({len(members)} classes): {members[:5]}{'...' if len(members) > 5 else ''}")
+
+        c_profiles = build_cluster_profiles(
+            vectors, c2c, cli_args.cluster_outlier_percent
+        )
+        print(f"Built {len(c_profiles)} cluster-level profiles")
+
     profiles_path = Path(os.path.join(
-        config.get_profiles_output_path(cli_args), 
+        config.get_profiles_output_path(cli_args),
         f"class_profiles_{cli_args.dataset}{cli_args.db_suffix}.json"
     ))
-    
+
     metadata = {
         "min_count": cli_args.min_count,
         "outlier_percent": cli_args.class_outlier_percent,
@@ -252,16 +368,22 @@ def main() -> None:
         "db_suffix": cli_args.db_suffix,
         "use_local_embeddings": bool(cli_args.use_local_embeddings),
         "embedding_cache": config.get_embedding_cache_path(cli_args),
+        "hierarchical": bool(cli_args.use_hierarchical),
     }
-    
+    if cli_args.use_hierarchical:
+        metadata["n_clusters"] = actual_k
+        metadata["cluster_outlier_percent"] = cli_args.cluster_outlier_percent
+
     print(f"Saving class profiles to {profiles_path} ...")
-    save_profiles(profiles, train_graphs, profiles_path, metadata)
-    
-    print(f"=" * 60)
+    save_profiles(profiles, train_graphs, profiles_path, metadata,
+                  class_to_cluster=c2c, cluster_profiles=c_profiles)
+
+    print(f"{'=' * 60}")
     print(f"Training Complete!")
-    print(f"=" * 60)
+    print(f"{'=' * 60}")
     print(f"Saved {len(profiles)} class profiles to {profiles_path}")
-    print(f"Profile file can be used by detect.py with --profiles-input flag")
+    if cli_args.use_hierarchical:
+        print(f"Includes {len(c_profiles)} cluster-level profiles for hierarchical detection")
 
 
 if __name__ == "__main__":

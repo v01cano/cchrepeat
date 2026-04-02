@@ -40,22 +40,24 @@ if cli_args.db_suffix is None or len(cli_args.db_suffix.strip()) == 0:
 
 # ========== 画像加载 ==========
 
-def load_profiles(profiles_path: Path) -> Tuple[Dict[str, Dict], List[str], Dict]:
+def load_profiles(profiles_path: Path) -> Tuple[Dict[str, Dict], List[str], Dict, Optional[Dict[str, int]], Optional[Dict[str, Dict]]]:
     """
-    加载预训练的类画像文件
-    返回: (profiles, train_graphs, metadata)
+    加载预训练的类画像文件（含可选的层次化聚类信息）
+    返回: (profiles, train_graphs, metadata, class_to_cluster, cluster_profiles)
     """
     if not profiles_path.exists():
         raise FileNotFoundError(f"Profiles file not found: {profiles_path}")
-    
+
     with profiles_path.open("r", encoding="utf-8") as f:
         payload = json.load(f)
-    
+
     profiles = payload.get("profiles", {})
     train_graphs = payload.get("train_graphs", [])
     metadata = payload.get("metadata", {})
-    
-    return profiles, train_graphs, metadata
+    class_to_cluster = payload.get("class_to_cluster", None)
+    cluster_profiles = payload.get("cluster_profiles", None)
+
+    return profiles, train_graphs, metadata, class_to_cluster, cluster_profiles
 
 
 def build_faiss_index(profiles: Dict[str, Dict]) -> Tuple[faiss.IndexFlatL2, List[str]]:
@@ -163,67 +165,122 @@ def classify_nodes(
     graph_name: str,
     profiles: Dict[str, Dict],
     center_cache: Dict[str, np.ndarray],
+    class_to_cluster: Optional[Dict[str, int]] = None,
+    cluster_profiles: Optional[Dict[str, Dict]] = None,
+    cluster_center_cache: Optional[Dict[str, np.ndarray]] = None,
 ) -> List[Dict]:
     """
-    分类节点，基于 (distance / radius - 1) 的异常分数判定异常
+    三层身份体系下的层次化检测：
+
+    对于subject节点，执行以下判定逻辑：
+    1. d_instance = ||z_j - μ_ĉ||, c* = argmin_c ||z_j - μ_c||
+    2. IF d_instance ≤ R_ĉ AND c* == ĉ → 正常 (Instance-level通过)
+    3. ELIF G(c*) == G(ĉ) AND ||z_j - μ_{G(ĉ)}|| ≤ R_{G(ĉ)} → 正常 (Cluster-level容忍)
+    4. ELSE → 异常 (跨簇偏离)
+
+    对于file/netflow节点，沿用原始的单层检测（不参与簇级容忍）。
     """
+    use_hierarchical = (class_to_cluster is not None
+                        and cluster_profiles is not None
+                        and cluster_center_cache is not None)
     results: List[Dict] = []
     if not class_keys:
         return results
-    
+
     for node in nodes:
         embedding = node.get("embedding")
         if not embedding:
             continue
-        
+
         vec = to_vector(embedding)
         node_uuid = node.get("node_uuid") or ""
+        node_type = (node.get("node_type") or "").lower()
         actual_class = derive_class_key(node.get("node_type"), node.get("label"))
-        
-        # 使用FAISS找到最近的类中心
-        distances, indices = index.search(vec.reshape(1, -1), 1)
-        nearest_idx = int(indices[0][0])
-        predicted_class = class_keys[nearest_idx]
-        
+        is_subject = (node_type == "subject")
+
+        # 使用FAISS找到最近的类中心 c*
+        distances_faiss, indices_faiss = index.search(vec.reshape(1, -1), 1)
+        nearest_idx = int(indices_faiss[0][0])
+        predicted_class = class_keys[nearest_idx]  # c*
+
         # 如果actual_class不在画像中，直接标记为异常（未知类）
         if actual_class and actual_class not in profiles:
             result = "anomaly"
             distance = float("inf")
             radius = float("nan")
             anomaly_score = None
+            level = "unknown_class"
         else:
-            # 使用actual_class的画像进行判定
-            reference_class = actual_class if actual_class else predicted_class
-            profile = profiles.get(reference_class)
-            
-            if profile and reference_class in center_cache:
-                center_vec = center_cache[reference_class]
+            # ===== Level 1: Instance-level 检查 =====
+            claimed_class = actual_class if actual_class else predicted_class  # ĉ
+            profile = profiles.get(claimed_class)
+
+            if profile and claimed_class in center_cache:
+                center_vec = center_cache[claimed_class]
                 distance = float(np.linalg.norm(vec - center_vec))
                 radius = float(profile.get("radius", 0.0))
                 if radius <= 0:
                     anomaly_score = float("inf")
                 else:
                     anomaly_score = distance / radius - 1.0
-                result = "anomaly" if anomaly_score > 0 else "normal"
+
+                if anomaly_score <= 0:
+                    # 在类画像超球内 → 直接正常（无论c*是否等于ĉ）
+                    # 节点的行为在其声称身份的正常范围内，无需进一步检查
+                    result = "normal"
+                    level = "instance"
+                elif use_hierarchical and is_subject:
+                    # ===== Level 2: Cluster-level 容忍（仅subject） =====
+                    cluster_claimed = class_to_cluster.get(claimed_class)     # G(ĉ)
+                    cluster_predicted = class_to_cluster.get(predicted_class)  # G(c*)
+
+                    if (cluster_claimed is not None
+                            and cluster_predicted is not None
+                            and cluster_claimed == cluster_predicted):
+                        # G(c*) == G(ĉ)：最近类和声称类在同一功能簇
+                        cluster_key = str(cluster_claimed)
+                        if cluster_key in cluster_profiles and cluster_key in cluster_center_cache:
+                            c_center = cluster_center_cache[cluster_key]
+                            c_distance = float(np.linalg.norm(vec - c_center))
+                            c_radius = float(cluster_profiles[cluster_key].get("radius", 0.0))
+                            if c_radius > 0 and (c_distance / c_radius - 1.0) <= 0:
+                                # 在簇级超球内 → 簇内正常变异，容忍
+                                result = "normal"
+                                level = "cluster"
+                            else:
+                                # 超出簇级超球 → 异常
+                                result = "anomaly"
+                                level = "both"
+                        else:
+                            result = "anomaly"
+                            level = "both"
+                    else:
+                        # G(c*) ≠ G(ĉ)：跨簇偏离 → 异常
+                        result = "anomaly"
+                        level = "cross_cluster"
+                else:
+                    # 非层次化模式 或 非subject节点，超出类画像直接异常
+                    result = "anomaly"
+                    level = "instance"
             else:
                 distance = float("inf")
                 radius = float("nan")
                 anomaly_score = None
                 result = "anomaly"
-        
+                level = "no_profile"
+
         results.append({
             "graph_name": graph_name,
             "node_uuid": node_uuid,
             "node_type": node.get("node_type") or "",
             "label": node.get("label") or "",
-            # "expected_class": actual_class or "",
-            # "predicted_class": predicted_class,
             "distance": distance,
             "radius": radius,
             "anomaly_score": anomaly_score,
             "result": result,
+            "level": level,
         })
-    
+
     return results
 
 
@@ -239,12 +296,11 @@ def save_results(rows: List[Dict], normal_path: Path, anomaly_path: Path) -> Non
         "node_uuid",
         "node_type",
         "label",
-        # "expected_class",
-        # "predicted_class",
         "distance",
         "radius",
         "anomaly_score",
         "result",
+        "level",
     ]
 
     def _export(target_rows: List[Dict], path: Path) -> None:
@@ -288,11 +344,26 @@ def main() -> None:
     ))
     
     print(f"Loading profiles from {profiles_path} ...")
-    profiles, train_graphs, metadata = load_profiles(profiles_path)
+    profiles, train_graphs, metadata, class_to_cluster, cluster_profiles_raw = load_profiles(profiles_path)
     print(f"Loaded {len(profiles)} class profiles (trained on {len(train_graphs)} graphs)")
     if metadata:
         print(f"Training metadata: min_count={metadata.get('min_count')}, "
               f"outlier_percent={metadata.get('outlier_percent')}")
+
+    # 层次化检测信息
+    use_hierarchical = (cli_args.use_hierarchical
+                        and class_to_cluster is not None
+                        and cluster_profiles_raw is not None)
+    cluster_center_cache = None
+    if use_hierarchical:
+        cluster_center_cache = {
+            k: np.asarray(v["center"], dtype=np.float32)
+            for k, v in cluster_profiles_raw.items()
+        }
+        print(f"Hierarchical mode: {len(cluster_profiles_raw)} cluster-level profiles loaded")
+    elif cli_args.use_hierarchical:
+        print("Warning: --use-hierarchical specified but no cluster data in profile file. Falling back to flat detection.")
+        use_hierarchical = False
 
     # 构建FAISS索引
     print("Building FAISS index from class profiles...")
@@ -331,8 +402,11 @@ def main() -> None:
         start_time = time.perf_counter()
         
         detection_rows = classify_nodes(
-            target_nodes, index, class_keys, target_graph, 
-            profiles, center_cache
+            target_nodes, index, class_keys, target_graph,
+            profiles, center_cache,
+            class_to_cluster=class_to_cluster if use_hierarchical else None,
+            cluster_profiles=cluster_profiles_raw if use_hierarchical else None,
+            cluster_center_cache=cluster_center_cache if use_hierarchical else None,
         )
         
         detection_time = time.perf_counter() - start_time
@@ -363,6 +437,19 @@ def main() -> None:
     print(f"=" * 60)
     print(f"Processed {len(target_graphs)} graphs, {len(all_detection_rows)} nodes total.")
     print(f"Normal: {len(all_detection_rows) - total_anomalies}, Anomalies: {total_anomalies}")
+    if use_hierarchical:
+        from collections import Counter
+        level_counts = Counter(row.get("level") for row in all_detection_rows)
+        from collections import Counter
+        normal_levels = Counter(row.get("level") for row in all_detection_rows if row["result"] == "normal")
+        anomaly_levels = Counter(row.get("level") for row in all_detection_rows if row["result"] == "anomaly")
+        print(f"\nHierarchical Detection Breakdown:")
+        print(f"  Normal (instance-level):  {normal_levels.get('instance', 0)}")
+        print(f"  Normal (cluster-level):   {normal_levels.get('cluster', 0)} (tolerated by functional cluster)")
+        print(f"  Anomaly (instance-level): {anomaly_levels.get('instance', 0)} (file/netflow exceeding class profile)")
+        print(f"  Anomaly (both levels):    {anomaly_levels.get('both', 0)} (subject exceeding both class+cluster)")
+        print(f"  Anomaly (cross-cluster):  {anomaly_levels.get('cross_cluster', 0)} (subject cross-cluster deviation)")
+        print(f"  Anomaly (unknown class):  {anomaly_levels.get('unknown_class', 0)}")
     print(f"\nPerformance Statistics:")
     print(f"  Total Detection Time: {total_detection_time:.2f}s")
     print(f"  Average Time per Graph: {total_detection_time / len(target_graphs):.2f}s")
