@@ -174,16 +174,21 @@ def build_similarity_groups_cmd(
         elif node_type == 'netflow':
             dst_port = extract_dst_port(label)
             src_port = extract_src_port(label)
-            if not dst_port or not src_port or int(src_port) == -1:
+            if not dst_port or not src_port:
                 continue
-            if int(src_port) < int(dst_port):
+            try:
+                sp, dp = int(src_port), int(dst_port)
+            except ValueError:
+                continue
+            if sp == -1:
+                continue
+            if sp < dp:
                 key = f'netflow::{src_port}'
             else:
                 key = f'netflow::{dst_port}'
             groups[key].append(node_id)
         elif node_type == 'file':
             if label and label.lower() != 'none':
-                # file_name = os.path.basename(label)
                 if label.startswith("/"):
                     file_base = label.split("/")[1]
                 else:
@@ -208,16 +213,21 @@ def build_similarity_groups_path(
         elif node_type == 'netflow':
             dst_port = extract_dst_port(label)
             src_port = extract_src_port(label)
-            if not dst_port or not src_port or int(src_port) == -1:
+            if not dst_port or not src_port:
                 continue
-            if int(src_port) < int(dst_port):
+            try:
+                sp, dp = int(src_port), int(dst_port)
+            except ValueError:
+                continue
+            if sp == -1:
+                continue
+            if sp < dp:
                 key = f'netflow::{src_port}'
             else:
                 key = f'netflow::{dst_port}'
             groups[key].append(node_id)
         elif node_type == 'file':
             if label and label.lower() != 'none':
-                # file_name = os.path.basename(label)
                 if label.startswith("/"):
                     file_base = label.split("/")[1]
                 else:
@@ -237,19 +247,26 @@ def build_similarity_groups(
 def build_similarity_pairs(
     G_nx: nx.MultiDiGraph,
     max_pairs_per_node: int = DEFAULT_MAX_PAIRS_PER_NODE,
+    max_group_size: int = 2000,
     seed: Optional[int] = None,
 ) -> Set[Tuple[int, int]]:
-    '''Generate capped positive node pairs based on heuristic grouping.'''
+    '''Generate capped positive node pairs based on heuristic grouping.
+
+    For groups larger than max_group_size, randomly sample members first
+    to avoid O(N^2) blowup on very large groups (e.g., OpTC datasets).
+    '''
     rng = random.Random(seed)
     groups = build_similarity_groups(G_nx)
-    
+
     pair_set: Set[Tuple[int, int]] = set()
-    # for members in groups.values():
     for members in tqdm(groups.values(), desc="Processing groups", unit="group"):
         uniq = list(dict.fromkeys(members))
         if len(uniq) < 2:
             continue
-        # rng.shuffle(uniq)
+        # Cap group size to avoid O(N^2) explosion
+        if len(uniq) > max_group_size:
+            rng.shuffle(uniq)
+            uniq = uniq[:max_group_size]
         for idx, anchor in enumerate(uniq):
             candidates = uniq[:idx] + uniq[idx + 1:]
             if not candidates:

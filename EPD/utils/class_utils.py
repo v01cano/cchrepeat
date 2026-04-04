@@ -74,7 +74,11 @@ def derive_class_key(node_type: Optional[str], raw_label: Optional[str]) -> Opti
         dst_port = extract_dst_port(label)
         src_port = extract_src_port(label)
         if dst_port and src_port:
-            if int(src_port) == -1 or int(dst_port) < int(src_port):
+            try:
+                sp, dp = int(src_port), int(dst_port)
+            except ValueError:
+                return None
+            if sp == -1 or dp < sp:
                 return f'netflow::{dst_port}'
             else:
                 return f'netflow::{src_port}'

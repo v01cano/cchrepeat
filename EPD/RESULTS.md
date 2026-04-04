@@ -41,11 +41,32 @@
 | Precision | 0.0036 | 0.0014 | -61% |
 | F1 | 0.0070 | 0.0027 | -61% |
 
+### optc_051
+
+| Metric | Baseline | Hierarchical | Change |
+|--------|----------|-------------|--------|
+| TP | 79 | 79 | 0 |
+| FP | 17,270 | 16,912 | **-358 (-2%)** |
+| FN | 35 | 35 | 0 |
+| Recall | 0.6930 | 0.6930 | 0% |
+| Precision | 0.0046 | 0.0046 | 0% |
+| F1 | 0.0090 | 0.0092 | +2% |
+
+Note: 16,715 of 17,031 anomalies are unknown_class (processes unseen in training). Hierarchical tolerance cannot help with these — only 30 nodes were rescued by cluster-level tolerance.
+
 ## Summary
+
+| Dataset | FP Change | Recall Change | F1 Change |
+|---------|----------|--------------|-----------|
+| cadets_e3 | **-24%** | -1.4% | **+24%** |
+| theia_e3 | **-14%** | **+7.6%** | **+31%** |
+| theia_e5 | -14% | -8.6% | -61% |
+| optc_051 | -2% | 0% | +2% |
 
 - **cadets_e3**: FP reduced 24%, F1 improved 24%, Recall stable
 - **theia_e3**: FP reduced 14%, F1 improved 31%, Recall improved 7.6%
 - **theia_e5**: FP reduced 14%, but Recall dropped significantly (few TPs in baseline)
+- **optc_051**: FP reduced 2%, Recall preserved. Limited improvement due to dominant unknown_class anomalies.
 
 ## Pending
 - cadets_e5: graph construction in progress (275GB database)
